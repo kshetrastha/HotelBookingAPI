@@ -1,0 +1,63 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.Allotment
+@model RatePlaneAllotmentDetail
+@inject IUtilitiesService utilitiesService
+
+<div class="row">
+    <div class="table-responsive">
+        <table class="table customize-table table-hover mb-0 v-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>&nbsp;</th>
+                    @for (int i = 0; i < Model.AllotmentList.Count(); i++)
+                    {
+                        <th class="text-center ">
+                            <div class="form-check">
+                                @Html.CheckBox("allotmentCheck", new { @class = "form-check-input mt-4" })
+
+                            </div>
+                            @Model.AllotmentList[i].Name
+                        </th>
+                        @* <th class="text-center">@Model.AllotmentList[i].Name</th> *@
+                    }
+                    <th class="text-center">
+                        <div class="form-check">
+                            @Html.CheckBox("checkShared", new { @class = "form-check-input mt-4", id = "checkShared" })
+                        </div>
+                        Shared
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>Allotment</th>
+                    @for (int i = 0; i < Model.AllotmentList.Count(); i++)
+                    {
+                        <input type="hidden" asp-for="@Model.AllotmentList[i].Id" />
+                        <input type="hidden" asp-for="@Model.AllotmentList[i].BeddingRoomTypeMatrixId" />
+                        <td>@Html.TextBoxFor(m => m.AllotmentList[i].Allotments, new { @class = "form-control" })</td>
+                    }
+                    <td>@Html.TextBoxFor(m => m.SharedAllotment, new { @class = "form-control", @readonly = "readonly" })</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="pt-3 row">
+    <div class="col-sm-6">
+        <button class="btn btn-info waves-effect" type="button" onclick="showRatePlanList()">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            Back
+        </button>
+    </div>
+    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateAllotment)))
+    {
+        <div class="d-flex justify-content-end col-sm-6">
+            <button class="btn btn-info waves-effect" type="button" id="submitAllotmentButton">
+                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+            </button>
+        </div>
+    }
+
+</div>

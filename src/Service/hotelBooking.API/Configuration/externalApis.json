@@ -1,0 +1,21 @@
+{
+  "TravelPrologueSettings": {
+    "BaseUrl": " https://apitps.tripaffiliates.com/api/",
+    "Token": "AA5DT94IX074K2MW54FF",
+    "TimeoutSeconds": 60,
+    "SubToken": "",
+    "Endpoints": {
+      "GetCities": "MSFHotelStaticData/GetCities",
+      "GetHotels": "MSFHotelStaticData/GetHotels",
+      "GetHotelList": "MSFHotels/GetHotelList",
+      "GetDetailByHotelId": "MSFHotels/GetDetailByHotelID",
+      "GetHotelsContent": "MSFHotelStaticData/GetHotelsContent",
+      "GetHotelRooms": "MSFHotelStaticData/GetHotelRooms",
+      "GetHotelRateplans": "MSFHotelStaticData/GetHotelRateplans",
+      "GetRateRules": "MSFHotels/GetRateRules",
+      "Book": "MSFHotels/Book",
+      "Cancel": "MSFHotels/Cancel",
+      "GetBooking": "MSFHotels/GetBooking"
+    }
+  }
+}

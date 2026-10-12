@@ -1,0 +1,82 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.Cancellation
+@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@using Application.ServiceExtension
+
+@model List<HotelCancellationDetailModel>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-hover mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th></th>
+                        <th>Policy Name</th>
+                        <th>Room Category</th>
+                        <th>Penality Type </th>
+                        <th>Period</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var cancellation in Model)
+                        {
+                            @Html.HiddenFor(x => cancellation.HotelRoomTypeId)
+                            <tr>
+                                <td>
+                                    <div class="">
+                                        <input type="checkbox" id="@cancellation.Id" class="material-inputs filled-in chk-col-light-blue" name="selectedCheckbox" value="@cancellation.Id" data-id="@cancellation.Id">
+                                        <label for="@cancellation.Id"></label>
+                                    </div>
+                                </td>
+                                <td>@cancellation.Name</td>
+                                <td>@cancellation.RoomTypeName</td>
+                                <td>@cancellation.PenaltyType.ToString()</td>
+                                <td>@(cancellation.StartDate.FormatDate() + " - " + cancellation.EndDate.FormatDate())</td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            <li>
+                                                <a href="javascript:void(0);" onclick="editHotelCancellationDetail('@cancellation.Id')"
+                                                   class="btn btn-light-primary dropdown-item">
+                                                    Edit
+                                                </a> 
+                                                <a href="javascript:void(0);" onclick="overrideHotelCancellationDetail('@cancellation.Id')"
+                                                   class="btn btn-light-primary dropdown-item">
+                                                    Override
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" onclick="deleteHotelCancellationDetail('@cancellation.Id')"
+                                                   class="btn btn-light-primary dropdown-item">
+                                                    Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-center" colspan="5">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

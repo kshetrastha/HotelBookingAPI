@@ -1,0 +1,358 @@
+﻿using hotelBooking.Application.Common.AppSession;
+using hotelBooking.Application.Common.Caching;
+using hotelBooking.Application.Common.Model;
+using hotelBooking.Application.Contracts.Persistence.Base;
+using hotelBooking.Application.Contracts.Persistence.Forex;
+using hotelBooking.Application.Features.TravelPrologue.Queries.GetHotelList;
+using hotelBooking.Domain.Entities.Client.DataTransferObjects;
+using hotelBooking.Shared.ResponseMessage;
+using MediatR;
+
+namespace hotelBooking.Application.Features.Client.Queries.GetSearchHotel;
+
+public class HotelSearchQueryHandler : IRequestHandler<HotelSearchQuery, ResponseModel<SearchHotelPaginatedDto>>
+{
+    private const int PageSize = 10;
+    private int DataCount = 0;
+    private const string AtcSupplier = "ATC";
+    private const string ChariotSupplier = "CHARIOT";
+    private const string TravelAffiliate = "TRAVEL AFFILIATE";
+    public bool ATCExhausted = false;
+    public bool ChariotExhausted = false;
+    public bool TravelPrologueExhausted = false;
+    public int ATCCount = 0;
+    public int TotalCount = 0;
+    public int ChariotCount = 0;
+    public int TravelAffiliateCount = 0;
+    public string? requestId = string.Empty;
+
+    public bool ATCStarted = false;
+    public bool ChariotStarted = false;
+    public bool TPStarted = false;
+
+    private readonly IRepositoryManager _repository;
+    private readonly ICurrentUser _currentUser;
+    private readonly IMediator _mediator;
+    private readonly ICacheService _cache;
+    private readonly IRequestCurrencyService _currency;
+
+    public HotelSearchQueryHandler(IRepositoryManager repository, ICurrentUser currentUser, IMediator mediator, ICacheService cache, IRequestCurrencyService currency)
+    {
+        _repository = repository;
+        _currentUser = currentUser;
+        _mediator = mediator;
+        _cache = cache;
+        _currency = currency;
+    }
+
+    public async Task<ResponseModel<SearchHotelPaginatedDto>> Handle(HotelSearchQuery request, CancellationToken cancellationToken)
+    {
+        #region preperation
+        var result = new SearchHotelPaginatedDto();
+        result.DataList ??= new List<SearchDetailDto>();
+        requestId = request.RequestId;
+        if (string.IsNullOrEmpty(requestId))
+        {
+            requestId = Guid.NewGuid().ToString();
+        }
+        var key = $"HotelSearchReq_{request.City}_{requestId}";
+        var cacheRequest = await _cache.GetAsync<HotelSearchQuery?>(key, cancellationToken);
+        if (cacheRequest != null)
+        {
+            request.ATCExhausted = cacheRequest.ATCExhausted;
+            request.ChariotExhausted = cacheRequest.ChariotExhausted;
+            request.TravelPrologueExhausted = cacheRequest.TravelPrologueExhausted;
+
+            request.ATCCount = cacheRequest.ATCCount;
+            request.ChariotCount = cacheRequest.ChariotCount;
+            request.TravelAffiliateCount = cacheRequest.TravelAffiliateCount;
+
+            request.ATCStarted = cacheRequest.ATCStarted;
+            request.ChariotStarted = cacheRequest.ChariotStarted;
+            request.TPStarted = cacheRequest.TPStarted;
+
+        }
+        ATCExhausted = request.ATCExhausted;
+        ChariotExhausted = request.ChariotExhausted;
+        TravelPrologueExhausted = request.TravelPrologueExhausted;
+
+        ATCStarted = request.ATCStarted;
+        ChariotStarted = request.ChariotStarted;
+        TPStarted = request.TPStarted;
+
+        ATCCount = request.ATCCount;
+        ChariotCount = request.ChariotCount;
+        TravelAffiliateCount = request.TravelAffiliateCount;
+        #endregion
+
+        #region Ordering and Data search main Logic
+        var orderedSuppliers = await _repository.hotelSupplierSettingsRepository.GetAsync(
+                orderBy: query => query.OrderBy(x => x.PrecedenceOrder), includes: null,
+                trackChanges: false);
+        foreach (var supp in orderedSuppliers)
+        {
+            if (supp.SupplierName.ToUpper() == AtcSupplier && !ATCExhausted
+                && (!ChariotStarted || ChariotExhausted)
+                && (!TPStarted || TravelPrologueExhausted)
+                )
+            {
+                ATCStarted = true;
+                var data = await _repository.hotelSearchService.GetData(request);
+                foreach (var dt in data.DataList)
+                {
+                    dt.Amount = (double)(await _currency.ConvertToCurrent("MYR", (decimal)dt.Amount));
+                    dt.Currency = _currency.Current.Currency;
+                }
+                result.DataList.AddRange(data.DataList);
+                ATCCount += data.DataList.Count();
+                if (data.TotalRow >= ATCCount)
+                {
+                    ATCExhausted = true;
+                }
+                DataCount += data.DataList.Count();
+                TotalCount += data.TotalRow;
+            }
+            else if (supp.SupplierName.ToUpper() == ChariotSupplier && !ChariotExhausted
+                 && (!ATCStarted || ATCExhausted)
+                && (!TPStarted || TravelPrologueExhausted)
+                )
+            {
+                ChariotStarted = true;
+                var tpHotels = new List<SearchDetailDto>();
+
+                if (!string.IsNullOrWhiteSpace(request.City))
+                {
+                    tpHotels = await GetTravelAffiliateHotelsAsync(request, true);
+                    result.DataList.AddRange(tpHotels);
+                }
+            }
+            else if (supp.SupplierName.ToUpper() == TravelAffiliate && !TravelPrologueExhausted
+                 && (!ChariotStarted || ChariotExhausted)
+                && (!ATCStarted || ATCExhausted)
+                )
+            {
+                TPStarted = true;
+                var tpHotels = new List<SearchDetailDto>();
+
+                if (!string.IsNullOrWhiteSpace(request.City))
+                {
+                    tpHotels = await GetTravelAffiliateHotelsAsync(request, false);
+                    result.DataList.AddRange(tpHotels);
+
+                }
+            }
+        }
+        #endregion
+
+        #region return and caching Logic
+        result.ExternalSurcharges = await _repository.externalHotelSurchaseRepository.GetAllActive();
+        result.TotalRow = TotalCount;
+
+        request.ATCExhausted = result.ATCExhausted = ATCExhausted;
+        request.ChariotExhausted = result.ChariotExhausted = ChariotExhausted;
+        request.TravelPrologueExhausted = result.TravelPrologueExhausted = TravelPrologueExhausted;
+        request.ATCCount = result.ATCCount = ATCCount;
+        request.ChariotCount = result.ChariotCount = ChariotCount;
+        request.TravelAffiliateCount = result.TravelAffiliateCount = TravelAffiliateCount;
+        request.RequestId = result.RequestId = requestId;
+
+        request.ATCStarted = ATCStarted;
+        request.ChariotStarted = ChariotStarted;
+        request.TPStarted = TPStarted;
+
+
+        await _cache.RemoveAsync(key, cancellationToken);
+        await _cache.SetAsync(key, request, null, cancellationToken);
+        #endregion
+
+      
+
+
+        return new ResponseModel<SearchHotelPaginatedDto>()
+        {
+            Data = result,
+            Succeeded = true,
+            Message = MessageConstants.Fetched
+        };
+    }
+
+    #region API call and transformation logic for travel affiliate hotels
+    private async Task<List<SearchDetailDto>> GetTravelAffiliateHotelsAsync(HotelSearchQuery request, bool IsChariot)
+    {
+        var city = await _repository.regionRepository.getCityByName(request.City!);
+        if (city == null || !city.TravelAffiliatesId.HasValue || city.TravelAffiliatesId <= 0)
+        {
+            return new List<SearchDetailDto>();
+        }
+
+        var nationality = "SG";
+        if (request.Nationality != null)
+        {
+            var countryDetails = await _repository.regionRepository.GetCountryById(request.Nationality.Value);
+            nationality = countryDetails?.Alpha2Code ?? "SG";
+        }
+
+        var hotelList = new List<SearchDetailDto>();
+
+        for (var i = DataCount; i < PageSize; i++)
+        {
+            var travelPrologueData = await _mediator.Send(new GetTPHotelListQuery
+            {
+                CheckInDate = request.CheckInDate,
+                CheckOutDate = request.CheckOutDate,
+                PAX = request.PAX.Select(a => new SearchPAXModel
+                {
+                    Adult = a.Adult,
+                    Child = a.Child,
+                    RoomNumber = a.RoomNumber,
+                    ChildAges = a.ChildAges
+                }).ToList(),
+                City = city.TravelAffiliatesId.Value,
+                Nationality = nationality,
+                RequestId = requestId,
+                IsChariot = IsChariot,
+                CityName = city.CityName
+            });
+            requestId = travelPrologueData?.Data?.RequestId;
+            TotalCount += travelPrologueData?.Data?.Total ?? 0;
+            if (IsChariot)
+                ChariotExhausted = travelPrologueData?.Data?.IsExhausted ?? false;
+            else
+                TravelPrologueExhausted = travelPrologueData?.Data?.IsExhausted ?? false;
+
+            if (travelPrologueData?.Succeeded != true ||
+                travelPrologueData.Data?.IsSuccess != true ||
+                travelPrologueData.Data.Hotels == null ||
+                !travelPrologueData.Data.Hotels.Any())      
+            {
+                continue;
+            }
+
+            var uniqueHotels = travelPrologueData.Data.Hotels
+     .GroupBy(h => new { h.TPHotelID, h.RoomId })
+     .Select(g => g.First())
+     .ToList();
+
+            var hotelDtos = await Task.WhenAll(uniqueHotels.Select(async hotel => new SearchDetailDto
+            {
+                TpHotelId = hotel.TPHotelID,
+                ThirdParty = true,
+                Star = (int)hotel.StarRating,
+                Name = hotel.HotelName,
+                CityName = hotel.City,
+                CountryName = hotel.Country,
+                FileURL = hotel.Images?.FirstOrDefault()?.URL ?? string.Empty,
+                Facilities = hotel.Promotions.Select(p => new FacilitiesSearchDto
+                {
+                    Name = p,
+                    Price = null,
+                    IsPaid = false
+                }).ToList(),
+                Amount = (double)(await _currency.ConvertToCurrent(hotel.Currency, (decimal)hotel.TotalCostInclusive)),
+                Currency = _currency.Current.Currency,
+                IsChariot = IsChariot
+            }));
+
+            hotelList.AddRange(hotelDtos);
+            i += uniqueHotels.Count;
+        }
+        if (IsChariot)
+            ChariotCount += hotelList.Count();
+        else
+            TravelAffiliateCount += hotelList.Count();
+        DataCount += hotelList.Count();
+        return hotelList;
+
+    }
+
+
+    private async Task<List<SearchDetailDto>> GetInternalTravelAffiliateHotelsAsync(HotelSearchQuery request, bool IsChariot)
+    {
+        var city = await _repository.regionRepository.getCityByName(request.City!);
+        if (city == null || !city.TravelAffiliatesId.HasValue || city.TravelAffiliatesId <= 0)
+        {
+            return new List<SearchDetailDto>();
+        }
+
+        var nationality = "SG";
+        if (request.Nationality != null)
+        {
+            var countryDetails = await _repository.regionRepository.GetCountryById(request.Nationality.Value);
+            nationality = countryDetails?.Alpha2Code ?? "SG";
+        }
+
+        var hotelList = new List<SearchDetailDto>();
+
+        for (var i = DataCount; i < PageSize; i++)
+        {
+            var travelPrologueData = await _mediator.Send(new GetTPHotelListQuery
+            {
+                CheckInDate = request.CheckInDate,
+                CheckOutDate = request.CheckOutDate,
+                PAX = request.PAX.Select(a => new SearchPAXModel
+                {
+                    Adult = a.Adult,
+                    Child = a.Child,
+                    RoomNumber = a.RoomNumber,
+                    ChildAges = a.ChildAges
+                }).ToList(),
+                City = city.TravelAffiliatesId.Value,
+                Nationality = nationality,
+                RequestId = requestId,
+                IsChariot = IsChariot
+            });
+            requestId = travelPrologueData?.Data?.RequestId;
+            TotalCount += travelPrologueData?.Data?.Total ?? 0;
+            if (IsChariot)
+                ChariotExhausted = travelPrologueData?.Data?.IsExhausted ?? false;
+            else
+                TravelPrologueExhausted = travelPrologueData?.Data?.IsExhausted ?? false;
+
+            if (travelPrologueData?.Succeeded != true ||
+                travelPrologueData.Data?.IsSuccess != true ||
+                travelPrologueData.Data.Hotels == null ||
+                !travelPrologueData.Data.Hotels.Any())
+            {
+                continue;
+            }
+
+            var uniqueHotels = travelPrologueData.Data.Hotels
+     .GroupBy(h => new { h.TPHotelID, h.RoomId })
+     .Select(g => g.First())
+     .ToList();
+
+            var hotelDtos = await Task.WhenAll(uniqueHotels.Select(async hotel => new SearchDetailDto
+            {
+                TpHotelId = hotel.TPHotelID,
+                ThirdParty = true,
+                Star = (int)hotel.StarRating,
+                Name = hotel.HotelName,
+                CityName = hotel.City,
+                CountryName = hotel.Country,
+                FileURL = hotel.Images?.FirstOrDefault()?.URL ?? string.Empty,
+                Facilities = hotel.Promotions.Select(p => new FacilitiesSearchDto
+                {
+                    Name = p,
+                    Price = null,
+                    IsPaid = false
+                }).ToList(),
+                Amount = (double)(await _currency.ConvertToCurrent(hotel.Currency, (decimal)hotel.TotalCostInclusive)),
+                Currency = _currency.Current.Currency,
+                IsChariot = IsChariot
+            }));
+
+            hotelList.AddRange(hotelDtos);
+            i += uniqueHotels.Count;
+        }
+        if (IsChariot)
+            ChariotCount += hotelList.Count();
+        else
+            TravelAffiliateCount += hotelList.Count();
+        DataCount += hotelList.Count();
+        return hotelList;
+
+    }
+
+
+    #endregion
+}

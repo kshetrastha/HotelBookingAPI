@@ -1,0 +1,177 @@
+﻿@using HotelBooking_Client.Enum
+@using HotelBooking_Client.Models.Hotel
+@model HotelDetailSearchDto
+@{
+    var popularLandmarks = Model.PopularLandmarks.Where(x => x.Type == (int)LandmarkEnum.PopularLandmark).ToList();
+    var minPrice = Model.BeddingList.Any() ? Model.BeddingList.Min(x => x.Rates.Min(x => x.Amount)) : 0;
+}
+<section class="pt-30">
+    <div class="container">
+        <div class="row y-gap-30">
+
+            <div class="col-xl-8">
+                <div class="row y-gap-40">
+
+                    <div id="overview" class="col-12">
+                        <h3 class="text-22 fw-500 border-top-light">Overview</h3>
+                        <p class="text-dark-1 text-15 mt-10">
+                            @Html.Raw(Model.Description)
+                            @if (!String.IsNullOrWhiteSpace(Model.HotelStrength))
+                            {
+                                <br />
+                                @Html.Raw(Model.HotelStrength)
+                            }
+                        </p>
+                    </div>
+
+                    @if (Model.Facilities != null && Model.Facilities.Any())
+                    {
+                        <div class="col-12">
+                            <h3 class="text-22 fw-500 border-top-light">Most Popular Facilities</h3>
+                            <div class="row y-gap-10 pt-10">
+                                @foreach (var fac in Model.Facilities)
+                                {
+                                    <div class="col-md-5">
+                                        <div class="d-flex x-gap-15 y-gap-15 items-center">
+                                            <i class="fa-solid fa-check" style="color: #63E6BE;"></i>
+                                            <div class="text-15"> @fac.Name </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ImportantNotes))
+                    {
+                        <div id="overview" class="col-12">
+                            <h3 class="text-22 fw-500 border-top-light">Important Notes</h3>
+                            <p class="text-dark-1 text-15 mt-20">
+                                @Html.Raw(Model.ImportantNotes)
+                            </p>
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+
+
+            <div class="col-xl-4">
+
+                <div class="ml-50 lg:ml-0">
+                    <div class="px-30 py-30 border-light rounded-4 shadow-4">
+                        <div class="d-flex items-center justify-between">
+                            @if (minPrice > 0)
+                            {
+                                <div class="">
+                                    <span class="text-20 fw-500">MYR @minPrice</span>
+                                    <span class="text-14 text-light-1 ml-5">nights</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="row y-gap-20 pt-30" id="searchDetailForm">
+                            @Html.HiddenFor(x => x.Id)
+                            @Html.HiddenFor(x => x.CityName)
+                            <div class="col-12">
+
+                                <div class="searchMenu-date px-20 py-10 border-light rounded-4">
+
+                                    <div data-x-dd-click="searchMenu-date">
+                                        <h4 class="text-15 fw-500 ls-2 lh-16">Check in - Check out</h4>
+
+                                        <div class="text-15 text-light-1 ls-2 lh-16">
+                                            <input asp-for="DateRange" type="text" name="daterange" value="Pick Your" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+                                <div class="px-20 py-10 border-light rounded-4 searchMenu-guests lg:py-20 lg:px-0 js-form-dd search-form-counters">
+
+                                    <div data-x-dd-click="searchMenu-guests">
+                                        <h4 class="text-15 fw-500 ls-2 lh-16">Guest</h4>
+
+                                        <div class="text-15 text-light-1 ls-2 lh-16">
+                                            <span class="search-count-adult">@Model.Adult</span> adults
+                                            -
+                                            <span class="search-count-child">@Model.Child</span> child
+                                            -
+                                            <span class="search-count-room">@Model.Room</span> room
+                                        </div>
+                                    </div>
+
+
+                                    <div class="searchMenu-guests__field shadow-2" data-x-dd="searchMenu-guests" data-x-dd-toggle="-is-active">
+                                        <div class="bg-white px-20 py-20 rounded-4">
+                                            <div class="row y-gap-10 justify-between items-center">
+                                                <div class="col-auto">
+                                                    <div class="text-18 fw-500">Room</div>
+                                                </div>
+
+                                                <div class="col-auto">
+                                                    <div class="d-flex items-center search-counter" data-value-change=".search-count-room">
+                                                        <button data-type="room" class="button -outline-blue-1 text-blue-1 size-38 rounded-4 search-down">
+                                                            <i class="icon-minus text-12"></i>
+                                                        </button>
+
+                                                        <div class="flex-center size-20 ml-15 mr-15">
+                                                            <div class="text-15 search-count">@Model.Room</div>
+                                                        </div>
+
+                                                        <button data-type="room" class="button -outline-blue-1 text-blue-1 size-38 rounded-4 search-up">
+                                                            <i class="icon-plus text-12"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="paxListDiv">
+                                                @foreach (var pax in Model.PAX)
+                                                {
+                                                    @await Html.PartialAsync("_partialRoomPaxDetail", pax)
+                                                }
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button id="searchHotelDetail" class="button -dark-1 px-35 h-60 col-12 bg-blue-1 text-white">
+                                    Check availability
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    @if (popularLandmarks != null && popularLandmarks.Any())
+                    {
+                        <div class="px-30 py-30 border-light rounded-4 mt-30">
+                            <div class="text-15 fw-500">Popular landmarks</div>
+                            @foreach (var pop in popularLandmarks)
+                            {
+                                <div class="d-flex justify-between pt-10">
+                                    <div class="text-14">@pop.Name</div>
+                                    <div class="text-14 text-light-1">@pop.Distance km</div>
+                                </div>
+                            }
+
+                            @* <a href="#" class="d-block text-14 fw-500 underline text-blue-1 mt-10">Show More</a>*@
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>

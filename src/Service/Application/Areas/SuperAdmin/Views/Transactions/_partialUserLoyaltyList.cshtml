@@ -1,0 +1,103 @@
+﻿@using Application.Models.SuperAdmin.Booking.UserBooking
+@model LoyaltyPaginationModel
+
+<div class="row">
+
+    <div class="row mb-3">
+        <div class="col-md-1 ms-auto">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Service </th>
+                            <th>Name </th>
+                            <th>User</th>
+                            <th>Total Amount</th>
+                            <th>Discount </th>
+                            <th>Amount Paid</th>
+                            <th>Point Used</th>
+                            <th>Point Gained</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            @foreach (var booking in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.Type</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.ServiceName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.UserName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.TotalAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.DiscountAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.PaidAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.PointUsed</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.PointGained</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="9"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="amenitiesPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

@@ -1,0 +1,185 @@
+﻿@using Application.Models.SuperAdmin.Coupon.CouponDetail
+@inject IUtilitiesService _utilitiesService
+@model CouponDetailWithService
+
+@{
+    ViewData["Title"] = "Coupon";
+    string titleText = Model.Id == new Guid() ? "Create" : "Update";
+}
+<style>
+    #serviceListDiv .border {
+        padding: 10px;
+        border: 1px solid #eee;
+    }
+
+    #serviceListDiv .card-header .form-check .form-check-input {
+        background-color: #fff;
+        border: 1px solid #ccc;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Coupon</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="/SuperAdmin/Coupon">Coupon</a>
+            </li>
+            <li class="breadcrumb-item active">@titleText</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <formhelper method="post" action="@Url.Action(titleText,"Coupon")" id="createDataForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        @Html.HiddenFor(x=> x.Id)
+                        @Html.HiddenFor(x=> x.HotelIds)
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label>Code</label>
+                                    <input asp-for="Code" type="text" class="form-control" placeholder="Coupon Code" />
+                                    <span asp-validation-for="Code" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-1">
+                                    <label>Amount Type</label>
+                                    @Html.DropDownListFor(model => model.DiscountType, _utilitiesService.AmountTypeDropdown(),new { @class = "form-control" })
+                                    <span asp-validation-for="DiscountType" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Amount</label>
+                                    <input asp-for="DiscountAmount" type="number" step="any" class="form-control" placeholder="Transfer Code" />
+                                    <span asp-validation-for="DiscountAmount" class="text-danger"></span>
+                                </div>
+                                @if (Model.Id != new Guid())
+                                {
+                                    <div class="col-md-2 mt-4">
+                                        <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" />
+                                        <label for="IsActive">Active</label>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <label>Start Date</label>
+                                    <input asp-for="StartDate" type="text" class="form-control" placeholder="Start Date" />
+                                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>End Date</label>
+                                    <input asp-for="EndDate" type="text" class="form-control" placeholder="End Date" />
+                                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <label>Maximum Usage</label>
+                                    <input asp-for="MaximumUsageLimit" type="number" class="form-control" placeholder="Maximum Usage" />
+                                    <span asp-validation-for="MaximumUsageLimit" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Per User Limit</label>
+                                    <input asp-for="PerUserLimit" type="number" class="form-control" placeholder="Per User Limit" />
+                                    <span asp-validation-for="PerUserLimit" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Min Order Amount</label>
+                                    <input asp-for="MinOrderAmount" type="number" step="any" class="form-control" placeholder="Min Order Amount" />
+                                    <span asp-validation-for="MinOrderAmount" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Max Order Amount</label>
+                                    <input asp-for="MaxOrderAmount" type="number" step="any" class="form-control" placeholder="Max Order Amount" />
+                                    <span asp-validation-for="MaxOrderAmount" class="text-danger"></span>
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Description</label>
+                                    <textarea asp-for="Description" type="text" class="form-control" placeholder="Description"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4 mt-4">
+                                    <input type="checkbox" asp-for="IsForAllPurhase" class="material-inputs filled-in chk-col-light-blue" />
+                                    <label for="IsForAllPurhase">Is For All Purhase?</label>
+                                </div>
+                            </div>
+
+
+                            <div id="serviceListDiv" class="col-md-12 mb-3" @(Model.IsForAllPurhase ? "style =display:none;" :"")>
+                                <div class="border">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="d-flex card-header align-items-center">
+                                                <div class="m-2">
+                                                    <input id="hotelSearchInput" type="text" class="form-control" placeholder="Search Hotel" />
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input primary" type="checkbox" id="checkAllHotel">
+                                                    <label class="form-check-label" for="checkAllHotel">Select / Unselect All</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input id="selectedHotelInput" class="form-check-input primary" type="checkbox">
+                                                    <label id="selectedHotelList" class="form-check-label" for="selectedHotelInput">
+                                                        Selected List (@(Model.HotelIds?.Count ?? 0))
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mt-2">
+                                            <div class="row" id="hotelSearchDiv">
+                                                @foreach (var item in Model.HotelList)
+                                                {
+                                                    <div class="col-md-3 hotel-item">
+                                                        <input class="form-check-input hotelCheckBoxData" type="checkbox"
+                                                               id="@item.Id" value="@item.Id">
+                                                        <label class="form-check-label" for="@item.Id">@item.Name</label>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-sm-12">
+                            <button id="createPackageButton" class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </formhelper>
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/coupon/couponhotelcommon.js"></script>
+    <script src="~/pagescript/superadmin/coupon/create.js"></script>
+    <script>
+        $(document).ready(function () {
+            var cc = new CouponCreate();
+            cc.selectedHotel = @Json.Serialize(Model.HotelIds)
+            cc.init();
+        });
+    </script>
+}

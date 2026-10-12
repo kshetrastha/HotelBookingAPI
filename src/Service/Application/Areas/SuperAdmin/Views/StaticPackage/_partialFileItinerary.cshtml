@@ -1,0 +1,43 @@
+﻿@using Application.Models.SuperAdmin.Package
+@model PackageItineraryDto
+
+<div class="row">
+    <div class="col-md-12 m-2">
+
+        <formhelper enctype="multipart/form-data" method="post" action="@Url.Action("UpdateItinerary","StaticPackage")" id="updateFileItineraryForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+            <input type="hidden" id="StaticDetailId" name="StaticDetailId" value="@Model.StaticDetailId" />
+            <input type="hidden" id="FileDetailId" name="FileDetailId" value="@Model.FileDetailId" />
+            <input type="hidden" id="Description" name="Description" value="@Model.Description" />
+
+            <div class="row">
+
+                <div class="row mb-1">
+                    @if (!string.IsNullOrEmpty(Model.FileURL))
+                    {
+                        var fileURL = $"{Model.Origin}/{Model.FileURL}";
+                        <img src="@fileURL" alt="image" class="col-12 rounded-8" style="height: 200px;width: 250px;">
+                    }
+
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label class="col-form-label">Select File</label>
+                            <input asp-for="File" class="form-control" />
+                            <span asp-validation-for="File" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        </formhelper>
+
+    </div>
+</div>

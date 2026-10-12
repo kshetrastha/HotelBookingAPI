@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+        }
+
+        table tr td, table tr th {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <table class="body" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td class="container" style="max-width:1000px;">
+                <div class="content">
+                    <table class="main">
+                        <tr style="background-color: #13357B;">
+                            <td style="padding: 12px 30px;">
+                                <img src="https://mwy.dreamnet.my/assets/img/logo.png" alt="" width="100" height="35" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="wrapper" style="padding:30px 20px 30px 20px;">
+                                <table border="0" cellspacing="0" cellpadding="0" style="width: 100%;">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px; margin-bottom: 20px; margin-top: 5px;">
+                                                    Dear Admin,
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    New booking from user "@Model.UserName". Please find the details of booking below:
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Booking ID: <strong>@Model.BookingNumber</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Route: <strong>@Model.From - @Model.To</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Time: <strong>@Model.Time</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Booking Status: <strong>@Model.BookingStatus</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Guest Name: <strong>@Model.ContactPerson.FullName</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Email: <strong>@Model.ContactPerson.Email</strong>
+                                                </p>
+                                                <p style="font-size: 16px; color: #333; line-height: 22px;margin-bottom: 5px; margin-top: 5px;">
+                                                    Date: <strong>@Model.CheckInDate</strong>
+                                                </p>
+
+                                                <p style="margin-top: 20px;">
+                                                    <strong> Price details: </strong>
+                                                </p>
+
+                                                <p style="margin-top: 20px;">
+                                                    Payment Status: <strong>@Model.PaymentStatus</strong>
+                                                </p>
+                                                <p style="margin-bottom: 10px;">
+                                                    Total amount: <strong>@Model.TotalAmount</strong>
+                                                </p>
+                                                <p style="margin-bottom: 10px;">
+                                                    Discounted amount: <strong>@Model.DiscountAmount</strong>
+                                                </p>
+                                                <p style="margin-bottom: 10px;">
+                                                    Amount Paid: <strong>@Model.AmountPaid</strong>
+                                                </p>
+                                                <p style="margin: 20px 0;">Thank you</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="footer">
+                        <table border="0" cellspacing="0" cellpadding="0" style="width:100%; background-color: #13357B;">
+                            <tbody>
+                                <tr>
+                                    <td style="padding-bottom: 5px; color: #fff; padding-top: 5px; font-size: 13px;">
+                                        ***** This notice is automatically generated
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: #fff; padding-bottom: 5px; font-size: 13px">
+                                        ***** PLEASE DO NOT RESPOND TO THIS EMAIL
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table border="0" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td class="content-block" style="padding-top: 5px; font-size: 12px;">
+                                        Copyrights &copy; Malaysia Welcomes You
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

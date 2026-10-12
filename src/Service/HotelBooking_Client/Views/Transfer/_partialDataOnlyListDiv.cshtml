@@ -1,0 +1,92 @@
+﻿@using HotelBooking_Client.Models.Transfer
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model TransferPaginationModel
+
+@if (Model.DataList != null && Model.DataList.Any())
+    @foreach (var item in Model.DataList)
+    {
+        var detailUrl = Url.Action("Detail", "Transfer", new
+        {
+            Id = item.Id,
+            CheckInDate = Model.CheckInDate,
+            Adult = Model.Adult,
+            Child = Model.Child,
+            From = Model.From,
+            FromName = Model.FromName,
+            ToName = Model.ToName,
+            To = Model.To,
+            CheckInTime = Model.CheckInTime
+        });
+        <div class="col-12">
+            <div class="border-top-light pt-30">
+                <div class="row x-gap-20 y-gap-20">
+                    <div class="col-md-auto">
+                        <div class="relative d-flex">
+                            <div class="cardImage ratio ratio-1:1 w-250 md:w-1/1 rounded-4">
+                                <div class="cardImage__content">
+                                    <img class="rounded-4 col-12" src="@item.FileURL" alt="image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="d-flex flex-column justify-between">
+                            <div class="">
+
+                                <h3 class="text-18 lh-16 fw-500 mt-5">
+                                    @item.Name @* <span class="text-15 text-light-1">Airport - Hotel</span> *@
+                                </h3>
+                            </div>
+
+                            <div class="col-lg-11 mt-10">
+                                <div class="row y-gap-5">
+                                    @{
+                                        var descriptionText = item.Description?.ExtractTextFromHtml() ?? "";
+                                    }
+
+                                    @if (!string.IsNullOrWhiteSpace(descriptionText))
+                                    {
+                                        <p>
+                                            @(descriptionText.Length > 300 ? descriptionText.Substring(0, 300) + "..." : descriptionText)
+                                            @if (descriptionText.Length > 300)
+                                            {
+                                                <a href="@detailUrl" target="_blank" class="text-14 text-blue-1 underline">Read more</a>
+                                            }
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p>@descriptionText</p>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="mt-20">
+                                <div class="d-flex items-center">
+                                    <i class="icon-check text-10"></i>
+                                    <div class="text-14 fw-500 ml-10">Free Amendments</div>
+                                </div>
+
+                                <div class="d-flex items-center mt-5">
+                                    <i class="icon-check text-10"></i>
+                                    <div class="text-14 fw-500 text-green-2 ml-10">Free Cancellation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-auto text-right md:text-left">
+
+                        <div class="text-22 lh-12 fw-600 mt-70 md:mt-20">MYR @item.PerAdult </div>
+                        @* <div class="text-14 text-light-1 mt-5">Total</div> *@
+
+
+                        <a href="@detailUrl" class="button -md -dark-1 bg-blue-1 text-white mt-24">
+                            Select <div class="icon-arrow-top-right ml-15"></div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }

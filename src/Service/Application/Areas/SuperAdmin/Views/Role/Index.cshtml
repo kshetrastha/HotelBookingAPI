@@ -1,0 +1,63 @@
+﻿@using Application.Models.SuperAdmin.Authorization.RoleModel
+@model RolePaginationModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Dashboard</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Role</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid h-100" id="dataListContainer">
+    <form method="post" action="@Url.Action("Index","Role")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                            <button type="button" id="btn-search" class="btn btn-success">
+                                                <i class="fa fa-search"></i>
+                                                Search
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialRoleList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/role/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var ru = new role();
+            ru.init();
+        });
+    </script>
+}

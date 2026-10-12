@@ -1,0 +1,56 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@using Application.Enum
+@model HotelUpdateModel
+@{
+    ViewData["Title"] = "Rate";
+    ViewData["HotelId"] = Model.Id;
+    ViewData["HotelName"] = Model.Name;
+}
+<style>
+    .fc-h-event .fc-event-main {
+        color: var(--fc-event-text-color);
+        font-size: 12px;
+        line-height: 14px;
+        text-align: left;
+    }
+</style>
+<!-- CDN -->
+<link rel="stylesheet" href="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.css" />
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Rate")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Rate)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+
+        <div id="todo-list-container">
+            <div class="todo-listing">
+
+                <div class="p-3 tab-content" id="ratePlanListContainer">
+                </div>
+
+                <div class="p-1 tab-content" id="v-pills-tabContent" style="display: none;">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script src="~/pagescript/superadmin/hotelrate/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var hotelrate = new HotelRate();
+            hotelrate.init();
+        });
+    </script>
+}

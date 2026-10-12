@@ -1,0 +1,139 @@
+﻿@using HotelBooking_Client.Models.Package
+@model PackageSearchModel
+<style>
+    .select-room {
+        height: 100%;
+        justify-content: center;
+        display: flex;
+        align-items: center;
+    }
+</style>
+<div class="col-xl-8 col-lg-8">
+
+    <form asp-action="CreateBooking" asp-controller="Package" method="post" id="packageCheckoutForm">
+        @Html.HiddenFor(model => model.Adult)
+        @Html.HiddenFor(model => model.Child)
+        @Html.HiddenFor(model => model.Room)
+        @Html.HiddenFor(model => model.Nationality)
+        @Html.HiddenFor(model => model.CheckInDate)
+        @Html.HiddenFor(model => model.PackageId)
+        @Html.HiddenFor(model => model.LoyaltyPoint)
+        @Html.HiddenFor(model => model.UseLoyaltyPoint)
+        <div class="row x-gap-20 y-gap-20 pt-20">
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.FullName">
+                    <label class="lh-1 text-16 text-light-1">Full Name</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.FullName, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input">
+                    <input type="text" required asp-for="ContactPerson.Email">
+                    <label class="lh-1 text-16 text-light-1">Email</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.Email, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.PhoneNumber">
+                    <label class="lh-1 text-16 text-light-1">Phone Number</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.PhoneNumber, null, new { @class = "text-danger" })
+
+            </div>
+
+            @for (int i = 0; i < Model.Room; i++)
+            {
+                <div class="col-md-12 roomTypeSelectValidate" data-id="@i">
+                    <div class="room-type-wrap">
+                        <label class="lh-1 text-16 mb-10 text-light-1">Select Room @(i + 1)</label>
+                        <div class="row">
+                            @foreach (var kvp in Model.PriceListDetails())
+                            {
+                                <div class="col-sm-3 col-md-2 mb-10 align-items-stretch">
+                                    <input type="checkbox" class="btn-check"
+                                           id="[@i]_@kvp.Value" name="[@i].RoomPriceValue" value="@kvp.Value" data-roomType="@kvp.RoomType"
+                                           data-price="@kvp.Price">
+                                    <label class="btn select-room" for="[@i]_@kvp.Value">
+                                        Type: @kvp.RoomType
+                                        <br />
+                                        @($"{kvp.Price}(MYR)")
+                                    </label>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.AddressLine1">
+                    <label class="lh-1 text-16 text-light-1">Address line 1</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.AddressLine1, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" asp-for="ContactPerson.AddressLine2">
+                    <label class="lh-1 text-16 text-light-1">Address line 2</label>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.State">
+                    <label class="lh-1 text-16 text-light-1">State/Province/Region</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.State, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="number" required asp-for="ContactPerson.ZipCode">
+                    <label class="lh-1 text-16 text-light-1">ZIP code/Postal code</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.ZipCode, null, new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <textarea rows="6" asp-for="ContactPerson.SpecialRequests"></textarea>
+                    <label class="lh-1 text-16 text-light-1">Special Requests</label>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="row y-gap-20 items-center justify-between">
+                    <div class="col-auto">
+                        <div class="text-14 text-light-1">
+                            By proceeding with this booking, I agree to Malaysia welcome you Terms of Use and Privacy Policy.
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+
+                        <button type="button" id="submitPackageCheckoutButton" class="button h-60 px-24 -dark-1 bg-blue-1 text-white">
+                            Book now <div class="icon-arrow-top-right ml-15"></div>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

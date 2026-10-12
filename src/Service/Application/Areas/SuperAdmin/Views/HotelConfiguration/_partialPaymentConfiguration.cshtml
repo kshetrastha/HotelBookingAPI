@@ -1,0 +1,38 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelPayment
+@model HotelPaymentConfigModel
+@{
+    Layout = null;
+}
+<div class="inner-item align-items-start">
+    <formhelper id="PaymentConfigurationForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="HotelConfiguration" asp-action="Payment" class="form-horizontal">
+        <div class="row">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="row mb-1">
+                        @Html.HiddenFor(x => x.Id)
+                        @Html.HiddenFor(x => x.HotelDetailsId)
+                        <div class="col-sm-6">
+                            <div class="col-sm-6">
+                                <div class="mb-2">
+                                    <label>SenangPay Merchant Id</label>
+                                    <input type="text" asp-for="SenangPayMerchantId" class="form-control" placeholder="SenangPay Merchant Id">
+                                    <span asp-validation-for="SenangPayMerchantId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelConfiguration)))
+            {
+                <div class="col-sm-12">
+                    <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                        Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                    </button>
+                </div>
+            }
+        </div>
+    </formhelper>
+</div>
+

@@ -1,0 +1,102 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.Allotment
+@using Application.Repository.Common
+@inject IUtilitiesService utilitiesService
+@model RatePlaneAllotmentDetail
+<form id="hotelAllotmentForm" asp-adddomcontentloaded="false" method="post" class="form-horizontal" formhelper="" datatype="FormData" redirectdelay="1500"
+      toastrpositionclass="formhelper-toast-top-right" enablebuttonaftersuccess="False" resetformaftersuccess="True" checktheformfieldsmessage="Check the form fields." action="/SuperAdmin/HotelAllotment/AddAllotment">
+    @Html.HiddenFor(x => x.Id)
+    @Html.HiddenFor(x => x.TopupAllotment)
+    <div class="row">
+        <div class="col-md-5">
+            <div class="row">
+                <input type="hidden" name="SelectedDays" id="SelectedDays">
+                <div class="col-md-6">
+                    <label>Start Date*</label>
+                    <div class="input-group">
+                        <input class="form-control date-pick" data-val="true" data-val-required="The StartDate field is required." id="StartDate" name="StartDate"
+                               placeholder="Start Date" type="text" value="@Model.StartDate">
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>End Date*</label>
+                    <div class="input-group">
+                        <input class="form-control date-pick" data-val="true" data-val-required="The EndDate field is required."
+                               id="EndDate" name="EndDate" placeholder="End Date" type="text" value="@Model.EndDate">
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="row">
+                @await Html.PartialAsync("~/Views/Shared/_daysCheckboxPartial.cshtml", RatePlanType.Allotment)
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input allotmentType" type="radio" name="TopupAllotment" id="UpdateAllotment" value="false" autocomplete="off">
+                    <label class="form-check-label" for="UpdateAllotment">Update Allotment</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input allotmentType" type="radio" name="TopupAllotment" id="AllotmentTopup" value="true" autocomplete="off">
+                    <label class="form-check-label" for="AllotmentTopup">Top Up Allotment</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mt-3">
+                <label>Allotment Type*</label>
+                <div class="input-group">
+                    @Html.DropDownListFor(m => m.AllotmentType, Html.GetEnumSelectList<AllotmentTypeEnum>(), new { @class = "form-control" })
+
+                </div>
+            </div>
+            <div class="col-md-6 mt-3">
+                <label>On Request*</label>
+                <div class="input-group">
+                    @Html.DropDownListFor(m => m.OnRequest, utilitiesService.BooleanDropdown(), new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mt-3">
+                <label>Extra Bed *</label>
+                <div class="input-group">
+                    @Html.DropDownListFor(m => m.IsExtraBedAvailable, utilitiesService.BooleanDropdown(), new { @class = "form-control" })
+
+                </div>
+            </div>
+            <div class="col-md-6 mt-3">
+                <label>Cut Off Days*</label>
+                <div class="input-group">
+                    <td>@Html.TextBoxFor(m => m.CutOffDays, new { @class = "form-control" })</td>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="tab-pane p-3 pb-2 active" id="hotelInventoryContent" role="tabpanel">
+                @await Html.PartialAsync("_partialInventoryAllotmentList.cshtml", Model)
+            </div>
+        </div>
+
+    </div>
+
+
+</form>
+
+

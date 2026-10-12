@@ -1,0 +1,69 @@
+﻿@using HotelBooking_Client.Models.Blog
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@using HotelBooking_Client.ServiceExtension.Helpers
+@model BlogPaginationModel
+@{
+    ViewData["Title"] = "Blog";
+    ViewData["UserNormalHeader"] = "No";
+}
+
+<section data-anim="slide-up delay-1" class="layout-pt-md">
+    <div class="container">
+        <div class="row justify-center text-center">
+            <div class="col-auto">
+                <div class="sectionTitle -md">
+                    <h2 class="sectionTitle__title">Our Blog</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section data-anim="slide-up delay-2" class="layout-pt-md layout-pb-lg">
+    <div class="container" id="dataListConatiner">
+        <form method="post" action="@Url.Action("Index","Blog")" id="dataListForm">
+            @Html.HiddenFor(x => x.Category)
+            <div class="row y-gap-30 justify-between">
+                <div class="col-xl-8" id="dataListDiv">
+
+                    @await Html.PartialAsync("_partialBlogList", Model)
+
+                </div>
+
+                <div class="col-xl-3">
+                    <div data="slide-up delay-3" class="sidebar -blog">
+                        <div class="sidebar__item -no-border">
+                            <h5 class="text-18 fw-500 mb-10">Search</h5>
+                            <div class="single-field relative d-flex items-center py-10">
+                                <input class="pl-50 border-light text-dark-1 h-50 rounded-8" asp-for="Keyword" placeholder="Search">
+                                <button class="absolute d-flex items-center h-full">
+                                    <i class="icon-search text-20 px-15 text-dark-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sidebar__item" id="categoryWithCount">
+                        </div>
+
+                        @*  <div class="sidebar__item" >
+                        <h5 class="text-18 fw-500 mb-10">Recent Posts</h5>
+                    </div> *@
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+    </div>
+</section>
+@section Scripts {
+    <script src="~/js/paginationobject.js"></script>
+    <script src="~/pagescript/blog/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var bl = new Blog();
+            bl.init();
+        });
+    </script>
+}

@@ -1,0 +1,18 @@
+{
+  "SecuritySettings": {
+    "Provider": "Jwt",
+    "RequireConfirmedAccount": true,
+    "JwtSettings": {
+      "key": "NEEDTOADDSOMEKEYSHERETOGENERATETOKEN",
+      "tokenExpirationInMinutes": 60,
+      "refreshTokenExpirationInDays": 7
+    }
+  },
+  "AppClients": {
+    "OriginMap": {
+      "mwy_7f3a9c2e8b1d4f6a": "MWY",
+      "atc_1e9b4d7c3a8f2e5b": "ATC",
+      "pms_9d4b7e1a5c8f2b6e": "FrontDeskPMS"
+    }
+  }
+}

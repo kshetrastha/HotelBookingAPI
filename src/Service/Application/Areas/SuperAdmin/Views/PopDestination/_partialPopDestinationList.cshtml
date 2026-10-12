@@ -1,0 +1,106 @@
+﻿@using Application.Helpers
+@using Application.Models.SuperAdmin.Destination.PopularDestination
+@model PopularDestinationPaginationModel
+
+@{
+    var maxWords = 100;
+}
+<div class="row">
+    <div class="row mb-3">
+        <div class="col-md-11 pull-left">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.PopDestination)))
+            {
+                <a href="@Url.Action("Create","PopDestination",new{Area="SuperAdmin"})" class="btn btn-info m-t-10">
+                    <i class="fa fa-plus"></i>
+                    Add Destination
+                </a>
+            }
+        </div>
+        <div class="col-md-1 pull-right">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-bottom border-top">Country</th>
+                            <th class="border-bottom border-top">State</th>
+                            <th class="border-bottom border-top">Status</th>
+                            <th class="border-bottom border-top">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            foreach (var dest in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@dest.Country</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@dest.State</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light-@dest.ActiveClass text-@dest.ActiveClass fw-normal">@dest.ActiveText</span>
+
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.PopDestination)))
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item" href="@Url.Action("Create", "PopDestination", new{Area="SuperAdmin", Id=dest.Id})">
+                                                            <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="3"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="dataPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

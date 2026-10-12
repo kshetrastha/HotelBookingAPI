@@ -1,0 +1,280 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@model HotelConfigurationDetailModel
+@{
+    Layout = null;
+}
+<div class="inner-item align-items-start">
+    <formhelper id="HotelConfigurationForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="Hotel" asp-action="Update" class="form-horizontal">
+        <div class="row">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="row mb-1">
+                        @Html.HiddenFor(x => x.Id)
+                        @Html.HiddenFor(x => x.HotelDetailsId)
+                        <div class="col-sm-6">
+                            <div class="mb-2">
+                                <label>No of floor</label>
+                                <input asp-for="TotalStories" type="text" class="form-control" placeholder="Total Stories">
+                                <span asp-validation-for="TotalStories" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-2">
+                                <label>Max Child Age</label>
+                                <input asp-for="ChildAge" type="text" class="form-control" placeholder="Child Age">
+                                <span asp-validation-for="ChildAge" class="text-danger"></span>
+                            </div>
+                            @* Need to work on Group if adult only*@
+                            <div class="mb-2">
+                                <label>Min PAX count required for group</label>
+                                <input asp-for="GroupNumber" type="text" class="form-control" placeholder="Group Number">
+                                <span asp-validation-for="GroupNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="mb-2">
+                                <label>Currency</label>
+                                <input type="text" asp-for="HotelCurrency" class="form-control" placeholder="Currency">
+                                <span asp-validation-for="HotelCurrency" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="mb-2">
+                                <label>Max Infant Age</label>
+                                <input type="text" asp-for="InfantAge" class="form-control" placeholder="Infant Age">
+                                <span asp-validation-for="InfantAge" class="text-danger"></span>
+                            </div>
+                            <div class="mb-2">
+                                <div class="mb-2 mt-5">
+                                    <input type="checkbox" asp-for="IsAllowOverBooking" class="material-inputs filled-in chk-col-light-blue" />
+                                    <label for="IsAllowOverBooking">Allow Overbooking</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*             <div class="row">
+            <div class="table-responsive">
+            <div>
+            <span asp-validation-for="HotelStories" class="text-danger"></span>
+            </div>
+            <table class="table customize-table table-hover mb-0 v-middle">
+            <thead class="table-light">
+            <tr>
+            <th>Floor Number</th>
+            <th>Name</th>
+            <th>
+            <button type="button" class="btn btn-info m-t-10" onclick="addNewHotelStories()">
+            Add New
+            </button>
+            </th>
+            </tr>
+            </thead>
+            <tbody id="HotelStoriesListTableBody">
+            @if (Model.HotelStories != null && Model.HotelStories.Any())
+            {
+            for (int i = 0; i < Model.HotelStories.Count(); i++)
+            {
+            <tr>
+            @Html.HiddenFor(Model => Model.HotelStories[i].Id)
+            <td>
+            <input asp-for="HotelStories[i].FloorNo" type="text" class="form-control" placeholder="Floor Number">
+            <span asp-validation-for="HotelStories[i].FloorNo" class="text-danger"></span>
+            </td>
+            <td>
+            <input asp-for="HotelStories[i].Name" type="text" class="form-control" placeholder="Name">
+            <span asp-validation-for="HotelStories[i].Name" class="text-danger"></span>
+            </td>
+            <td>
+            <button type="button" class="btn btn-danger" onclick="RemoveHotelStory('@Model.HotelStories[i].Id')">
+            Remove
+            </button>
+            </td>
+            </tr>
+            }
+            }
+            else
+            {
+            <tr>
+            <input data-val="true" data-val-required="The Id field is required." id="HotelStories_0__Id"
+            name="HotelStories[0].Id" type="hidden" value="00000000-0000-0000-0000-000000000000">
+            <td>
+            <input class="form-control" data-val="true" id="HotelStories_0__FloorNo"
+            name="HotelStories[0].FloorNo" type="text" value="" placeholder="Floor Number">
+            <span class="text-danger field-validation-valid field-validation-valid"
+            data-valmsg-for="HotelStories[0].FloorNo" data-valmsg-replace="true"></span>
+            </td>
+            <td>
+            <input class="form-control" data-val="true" id="HotelStories_0__Name"
+            name="HotelStories[0].Name" type="text" value="" placeholder="Name">
+            <span class="text-danger field-validation-valid field-validation-valid"
+            data-valmsg-for="HotelStories[0].Name" data-valmsg-replace="true">
+            </span>
+            </td>
+            </tr>
+            }
+            </tbody>
+            </table>
+            </div>
+
+            </div>
+            *@
+            <div class="row">
+                <div class="card card-header bg-info">
+                    <h4 class="mb-0 text-white">Child Age Setup</h4>
+                </div>
+                <div>
+                    <div class="card-body inner-card">
+                        <table class="table customize-table table-hover mb-0 v-middle">
+                            <span asp-validation-for="ChildConfig" class="text-danger"></span>
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>From Age</th>
+                                    <th>To Age</th>
+                                    <th>
+                                        <button type="button" class="btn btn-info m-t-10" onclick="addNewChildConfig()">
+                                            Add New
+                                        </button>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="childConfigListTableBody">
+                                @if (Model.ChildConfig != null && Model.ChildConfig.Any())
+                                {
+                                    for (int i = 0; i < Model.ChildConfig.Count(); i++)
+                                    {
+                                        <tr>
+
+                                            @Html.HiddenFor(Model => Model.ChildConfig[i].Id)
+
+                                            <td>
+                                                <input asp-for="ChildConfig[i].Name" type="text" class="form-control" placeholder="Name">
+                                                <span asp-validation-for="ChildConfig[i].Name" class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <input asp-for="ChildConfig[i].FromAge" type="text" class="form-control" placeholder="From Age">
+                                                <span asp-validation-for="ChildConfig[i].FromAge" class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <input asp-for="ChildConfig[i].ToAge" type="text" class="form-control" placeholder="To Age">
+                                                <span asp-validation-for="ChildConfig[i].ToAge" class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-danger" onclick="RemoveChildConfig('@Model.ChildConfig[i].Id')">
+                                                    Remove
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <input data-val="true" data-val-required="The Id field is required." id="ChildConfig_0__Id"
+                                               name="ChildConfig[0].Id" type="hidden" value="00000000-0000-0000-0000-000000000000">
+                                        <td>
+                                            <input class="form-control" data-val="true" id="ChildConfig_0__Name"
+                                                   name="ChildConfig[0].Name" type="text" value="" placeholder="Name">
+                                            <span class="text-danger field-validation-valid field-validation-valid"
+                                                  data-valmsg-for="ChildConfig[0].Name" data-valmsg-replace="true"></span>
+                                        </td>
+                                        <td>
+                                            <input class="form-control" data-val="true" id="ChildConfig_0__FromAge"
+                                                   name="ChildConfig[0].FromAge" type="text" value="" placeholder="FromAge">
+                                            <span class="text-danger field-validation-valid field-validation-valid"
+                                                  data-valmsg-for="ChildConfig[0].FromAge" data-valmsg-replace="true">
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <input class="form-control" data-val="true" id="ChildConfig_0__ToAge"
+                                                   name="ChildConfig[0].ToAge" type="text" value="" placeholder="FromAge">
+                                            <span class="text-danger field-validation-valid field-validation-valid"
+                                                  data-valmsg-for="ChildConfig[0].ToAge" data-valmsg-replace="true">
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                }
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelConfiguration)))
+        {
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+    </formhelper>
+</div>
+
+
+@* <table class="d-none dataToBeCopied">
+    <tbody>
+        <tr>
+            <input data-val="true" data-val-required="The Id field is required." id="HotelStories_replaceNumber__Id"
+                   name="HotelStories[replaceNumber].Id" type="hidden" value="00000000-0000-0000-0000-000000000000">
+            <td>
+                <input class="form-control" data-val="true" id="HotelStories_replaceNumber__FloorNo"
+                       name="HotelStories[replaceNumber].FloorNo" type="text" value="" placeholder="Floor Number">
+                <span class="text-danger field-validation-valid field-validation-valid"
+                      data-valmsg-for="HotelStories[replaceNumber].FloorNo" data-valmsg-replace="true"></span>
+            </td>
+            <td>
+                <input class="form-control" data-val="true" id="HotelStories_replaceNumber__Name"
+                       name="HotelStories[replaceNumber].Name" type="text" value="" placeholder="Number">
+                <span class="text-danger field-validation-valid field-validation-valid"
+                      data-valmsg-for="HotelStories[replaceNumber].Name" data-valmsg-replace="true">
+                </span>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="RemoveHotelStory(this)">
+                    Remove
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table> *@
+
+<table class="d-none dataToBeCopiedChildConfig">
+    <tbody>
+        <tr>
+            <input data-val="true" data-val-required="The Id field is required." id="ChildConfig_replaceNumber__Id"
+                   name="ChildConfig[replaceNumber].Id" type="hidden" value="00000000-0000-0000-0000-000000000000" />
+            <td>
+                <input class="form-control" data-val="true" id="ChildConfig_replaceNumber__Name"
+                       name="ChildConfig[replaceNumber].Name" type="text" value="" placeholder="Floor Number">
+                <span class="text-danger field-validation-valid field-validation-valid"
+                      data-valmsg-for="ChildConfig[replaceNumber].Name" data-valmsg-replace="true"></span>
+            </td>
+            <td>
+                <input class="form-control" data-val="true" id="ChildConfig_replaceNumber__FromAge"
+                       name="ChildConfig[replaceNumber].FromAge" type="text" value="" placeholder="Number">
+                <span class="text-danger field-validation-valid field-validation-valid"
+                      data-valmsg-for="ChildConfig[replaceNumber].FromAge" data-valmsg-replace="true">
+                </span>
+            </td>
+            <td>
+                <input class="form-control" data-val="true" id="ChildConfig_replaceNumber__ToAge"
+                       name="ChildConfig[replaceNumber].ToAge" type="text" value="" placeholder="Number">
+                <span class="text-danger field-validation-valid field-validation-valid"
+                      data-valmsg-for="ChildConfig[replaceNumber].ToAge" data-valmsg-replace="true">
+                </span>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="RemoveChildConfig(this)">
+                    Remove
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+

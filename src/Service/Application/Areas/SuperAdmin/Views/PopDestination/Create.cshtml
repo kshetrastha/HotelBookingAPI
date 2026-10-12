@@ -1,0 +1,307 @@
+﻿@using Application.Models.SuperAdmin.Destination.PopularDestination
+@inject IUtilitiesService _utilities;
+@model PopularDestinationDto
+@{
+    ViewData["Title"] = "Popular Destination";
+    var createUpdateText = Model.Id != new Guid() ? "Edit" : "Create";
+    var monthList = _utilities.MonthDropdown();
+    var listUrl = Url.Action("Index", "PopDestination", new { Area = "SuperAdmin" });
+    var newGUIDValue = new Guid();
+}
+<style>
+    .equal-size-image {
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Tour</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@listUrl">
+                    Popular Destination
+
+                </a>
+            </li>
+            <li class="breadcrumb-item active">@createUpdateText</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <formhelper enctype="multipart/form-data" method="post" action="@Url.Action("Create","PopDestination")" id="createUpdatePopDestination">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row">
+                            @Html.HiddenFor(x => x.Id)
+                            @Html.HiddenFor(x => x.Country)
+                            @Html.HiddenFor(x => x.State)
+                            <div class="row mb-1">
+                                <div class="col-md-6">
+                                    <label>Country</label>
+                                    @Html.DropDownListFor(model => model.CountryId, new SelectList(Model.CountryList, "Id", "Text"), new { @class = "form-control", @readonly = "readonly" })
+                                    <span asp-validation-for="CountryId" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>State</label>
+                                    @if (Model.StateList != null && Model.StateList.Any())
+                                        @Html.DropDownListFor(model => model.StateId, new SelectList(Model.StateList, "Id", "Text"), new { @class = "form-control" })
+                                    else
+                                        @Html.DropDownListFor(model => model.StateId, new SelectList("", ""), "Select State", new { @class = "form-control", @disabled = "disabled" })
+
+
+
+                                    <span asp-validation-for="StateId" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1">
+                                <div class="col-md-6">
+                                    <label>TimeZone</label>
+                                    <input asp-for="TimeZone" type="text" class="form-control" placeholder="e.g: GMT +00:00" />
+                                    <span asp-validation-for="TimeZone" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-1">
+                                <div class="col-md-6">
+                                    <label>Currency</label>
+                                    <input asp-for="Currency" type="text" class="form-control" placeholder="Currency" />
+                                    <span asp-validation-for="Currency" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Conversion</label>
+                                    <input asp-for="Conversion" type="text" class="form-control" placeholder="Conversion in USD" />
+                                    <span asp-validation-for="Conversion" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <label>Local Weather</label>
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="tblLocalWeather">
+                                        <thead>
+                                            <tr>
+                                                <th>Start Month</th>
+                                                <th>Temperature </th>
+                                                <th>End Month</th>
+                                                <th>Temperature </th>
+                                                <th style="width:100px;"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (Model.LocalWeather != null && Model.LocalWeather.Any())
+                                            {
+                                                for (int i = 0; i < Model.LocalWeather.Count; i++)
+                                                {
+                                                    <tr>
+                                                        <input type="hidden" asp-for="LocalWeather[i].Id" class="ignoreProperty" />
+                                                        <input type="hidden" asp-for="LocalWeather[i].PopularDestiationId" class="ignoreProperty" />
+
+                                                        <td>
+                                                            @Html.DropDownListFor(m => m.LocalWeather[i].StartMonth, monthList, new { @class = "form-control ignoreProperty" })
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" asp-for="LocalWeather[i].StartTemp" class="form-control" />
+                                                            <span asp-validation-for="LocalWeather[i].StartTemp" class="text-danger"></span>
+                                                        </td>
+                                                        <td>
+                                                            @Html.DropDownListFor(m => m.LocalWeather[i].EndMonth, monthList, new { @class = "form-control ignoreProperty" })
+                                                        </td>
+                                                        <td>
+                                                            <input type="number" asp-for="LocalWeather[i].EndTemp" class="form-control" />
+                                                            <span asp-validation-for="LocalWeather[i].EndTemp" class="text-danger"></span>
+                                                        </td>
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger btn-sm" data-action="delete-row">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <input type="hidden" name="AC.Id" value="@newGUIDValue" class="ignoreProperty" />
+                                                <input type="hidden" name="AC.PopularDestiationId" value="@newGUIDValue" class="ignoreProperty" />
+
+                                                <td>
+                                                    @Html.DropDownList("AC.StartMonth", monthList, new { @class = "form-control ignoreProperty", @value = "" })
+                                                </td>
+                                                <td>
+                                                    <input type="number" name="AC.StartTemp" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    @Html.DropDownList("AC.EndMonth", monthList, new { @class = "form-control ignoreProperty", @value = "" })
+                                                </td>
+                                                <td>
+                                                    <input type="number" name="AC.EndTemp" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-action="add-row">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-action="delete-row" style="display:none;">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <label>Best Visit Time</label>
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="tblBestVisitTime">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <th>Description</th>
+                                                <th style="width:100px;"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (Model.BestVisitTime != null && Model.BestVisitTime.Any())
+                                            {
+                                                for (int i = 0; i < Model.BestVisitTime.Count; i++)
+                                                {
+                                                    <tr>
+                                                        <input type="hidden" asp-for="BestVisitTime[i].Id" class="ignoreProperty" />
+                                                        <input type="hidden" asp-for="BestVisitTime[i].PopularDestiationId" class="ignoreProperty" />
+                                                        <td>
+                                                            @Html.DropDownListFor(m => m.BestVisitTime[i].Month, monthList, new { @class = "form-control ignoreProperty" })
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" asp-for="BestVisitTime[i].Description" class="form-control" />
+                                                        </td>
+                                                        <td>
+                                                            <button type="button" class="btn btn-danger btn-sm" data-action="delete-row">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <input type="hidden" name="AC.Id" value="@newGUIDValue" class="ignoreProperty" />
+                                                <input type="hidden" name="AC.PopularDestiationId" value="@newGUIDValue" class="ignoreProperty" />
+                                                <td>
+                                                    @Html.DropDownList("AC.Month", monthList, new { @class = "form-control ignoreProperty", @value = "" })
+                                                </td>
+                                                <td>
+                                                    <input type="text" name="AC.Description" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-action="add-row">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-action="delete-row" style="display:none;">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Description</label>
+                                    <textarea asp-for="Description" type="text" class="form-control initializeTinyMce" placeholder="Description"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Visiting</label>
+                                    <textarea asp-for="Visiting" type="text" class="form-control initializeTinyMce" placeholder="Visiting"></textarea>
+                                    <span asp-validation-for="Visiting" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Cultural Experience</label>
+                                    <textarea asp-for="CulturalExp" type="text" class="form-control initializeTinyMce" placeholder="Cultural Experience"></textarea>
+                                    <span asp-validation-for="CulturalExp" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Getting There</label>
+                                    <textarea asp-for="GettingThere" type="text" class="form-control initializeTinyMce" placeholder="GettingThere"></textarea>
+                                    <span asp-validation-for="GettingThere" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Tips</label>
+                                    <textarea asp-for="Tips" type="text" class="form-control initializeTinyMce" placeholder="Tips"></textarea>
+                                    <span asp-validation-for="Tips" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <label for="Image">Upload Image:</label>
+                            <div class="row image-container" id="destinationImageList">
+                                @foreach (var i in Model.FileList)
+                                {
+                                    <div class="col-lg-2 col-md-4 text-center uploaded-image m-2">
+                                        <img src="@i.FileURL" alt="Picture" class="img-responsive radius equal-size-image d-sm-table" />
+                                        <input name="DeleteImage" type="checkbox" id="@(i.Id)" value="@i.Id" />
+                                        <label for="DeleteImage-@i.Id">Remove</label>
+                                        <br>
+                                    </div>
+                                }
+                            </div>
+                            <div class="row">
+                                <div class="align-items-center flex-column">
+                                    <div id="destinationImageContainer" class="dropzone">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </formhelper>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/cropper.min.js"></script>
+    <script src="~/pagescript/shared/address.js"></script>
+    <script src="~/pagescript/superadmin/popdestination/create.js"></script>
+    <script>
+        Dropzone.autoDiscover = false;
+        $(document).ready(function () {
+            var cd = new CreateDestination();
+            cd.ImageUpload = '@Url.Action("Create", "PopDestination")'
+            cd.init();
+        });
+    </script>
+}

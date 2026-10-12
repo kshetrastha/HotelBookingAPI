@@ -1,0 +1,214 @@
+﻿@using HotelBooking_Client.Models.Payment.Common
+@model BookingDetailModel
+
+@{
+    ViewData["Title"] = "Complete";
+    ViewData["UserNormalHeader"] = "No";
+}
+
+<section class="pt-40 layout-pb-md">
+    <div class="container">
+        <div class="row justify-center">
+
+            <div class="col-xl-8">
+                @if (Model.BookingStatus == BookingStatusEnum.Confirmed)
+                {
+
+                    <div class="d-flex flex-column items-center mt-60 lg:md-40 sm:mt-24">
+                        <div class="size-80 flex-center rounded-full bg-dark-3">
+                            <i class="icon-check text-30 text-white"></i>
+                        </div>
+
+                        <div class="text-30 lh-1 fw-600 mt-20 text-center">@Model.ContactPerson.FullName, your booking has been placed successfully!</div>
+                        @* <div class="text-15 text-light-1 mt-10">Booking details has been sent to: admin@bookingcore.test</div> *@
+                    </div>
+
+                    <div class="border-type-1 rounded-8 px-50 py-35 mt-40">
+                        <div class="row">
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="text-15 lh-12">Order Number</div>
+                                <div class="text-15 lh-12 fw-500 text-blue-1 mt-10">@Model.BookingNumber</div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="text-15 lh-12">CheckIn Date</div>
+                                <div class="text-15 lh-12 fw-500 text-blue-1 mt-10">@Model.CheckInDate</div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="text-15 lh-12">CheckOut Date</div>
+                                <div class="text-15 lh-12 fw-500 text-blue-1 mt-10">@Model.CheckOutDate</div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <div class="text-15 lh-12">Total</div>
+                                <div class="text-15 lh-12 fw-500 text-blue-1 mt-10">MYR @Model.TotalAmount</div>
+                            </div>
+
+                            @* <div class="col-lg-3 col-md-6">
+                        <div class="text-15 lh-12">Payment Method</div>
+                        <div class="text-15 lh-12 fw-500 text-blue-1 mt-10">Senang Pay</div>
+                        </div> *@
+
+                        </div>
+                    </div>
+
+                    <div class="border-light rounded-8 px-50 py-40 mt-40">
+                        <h4 class="text-20 fw-500 mb-30">Your Information</h4>
+
+                        <div class="row y-gap-10">
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between ">
+                                    <div class="text-15 lh-16">Full name</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.FullName</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">Email</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.Email</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">Phone</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.PhoneNumber</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">Address line 1</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.AddressLine1</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">Address line 2</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.AddressLine2</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">State/Province/Region</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.State</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">ZIP code/Postal code</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.ZipCode</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-between border-top-light pt-10">
+                                    <div class="text-15 lh-16">Special Requirements</div>
+                                    <div class="text-15 lh-16 fw-500 text-blue-1">@Model.ContactPerson.SpecialRequests</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column items-center mt-60 lg:md-40 sm:mt-24">
+                        <div class="size-80 flex-center rounded-full bg-dark-3">
+                            <i class="icon-close text-30 text-white"></i>
+                        </div>
+
+                        <div class="text-30 lh-1 fw-600 mt-20 text-center">
+                            @Model.ContactPerson.FullName, Sorry to inform you but the booking could not be placed!
+                        </div>
+                    </div>
+                }
+                <div class="col-12">
+                    <div class="row x-gap-10 y-gap-10">
+                        <div class="col-auto">
+                            <a href="javascript:void(0);" type="button" class="button -md -dark-1 bg-blue-1 text-white mt-24"
+                               data-bs-toggle="modal" data-bs-target="#bookingDetailsModel">
+                                Details
+                            </a>
+                        </div>
+
+                        <div class="col-auto">
+                            <a href="@Url.Action("MyBooking","UserProfile")" class="button -md -dark-1 bg-blue-1 text-white mt-24">
+                                My Booking <div class="icon-arrow-top-right ml-15"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="bookingDetailsModel" tabindex="-1" aria-labelledby="bookingDetailsModelLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bookingDetailsModelLabel">Detail</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table customize-table table-bordered mb-0 v-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-bottom border-top">Hotel</th>
+                                <th class="border-bottom border-top">Room</th>
+                                <th class="border-bottom border-top">No of room</th>
+                                <th class="border-bottom border-top">Price</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var amenities in Model.RoomList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@amenities.HotelName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@amenities.RoomName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@amenities.NoOfRoom</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@amenities.PriceSelected</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+

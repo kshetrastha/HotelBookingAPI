@@ -1,0 +1,179 @@
+﻿@using FrontDesk.Interface.Common
+@using FrontDesk.Models.Booking
+@using FrontDesk.ServiceExtension.DataTypeExtension
+@model ExendedBookingDetailModel
+@inject IUtilitiesService _utilities
+@{
+    ViewData["Title"] = "Detail";
+}
+@functions {
+    public string getDocumentName(int type)
+    {
+        return _utilities.DocumentList().Where(x => x.Id == type).FirstOrDefault()?.Name ?? "";
+    }
+}
+<div class="container-fluid">
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Detail</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Detail </li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body" id="dataListContainer">
+
+                    <h4 class="card-title mb-2">Booking Information(@Model.PaymentStatus.GetDescription())</h4>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="table-responsive">
+                                <table class="table table-nowrap mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Check-In Date :</th>
+                                            <td>@Model.CheckInDate.DayMonthFormat() </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Room :</th>
+                                            <td> @Model.Room</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Adult :</th>
+                                            <td>@Model.Adult </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="table-responsive">
+                                <table class="table table-nowrap mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Check-Out Date :</th>
+                                            <td>@Model.CheckOutDate.DayMonthFormat()</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Paid Amount :</th>
+                                            <td>@Model.PaidAmount</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Child :</th>
+                                            <td>@Model.Child </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="card-title mb-2">Room Information</h4>
+
+                    @foreach (var item in Model.RoomList)
+                    {
+                        <div class="row">
+                            <div class="col-3">
+                                <h5 class="font-size-15">Room</h5>
+                                <p class="text-muted mb-0">@item.RoomName</p>
+                            </div>
+                            <div class="col-3">
+                                <h5 class="font-size-15">No of Room</h5>
+                                <p class="text-muted mb-0">@item.NoOfRoom</p>
+                            </div>
+                            <div class="col-3">
+                                <h5 class="font-size-15">Adult</h5>
+                                <p class="text-muted mb-0">@item.Adult</p>
+                            </div>
+                            <div class="col-3">
+                                <h5 class="font-size-15">Child</h5>
+                                <p class="text-muted mb-0">@item.Child</p>
+                            </div>
+                            <div class="col-3">
+                                <h5 class="font-size-15">Infant</h5>
+                                <p class="text-muted mb-0">@item.Infant</p>
+                            </div>
+                            <div class="col-3">
+                                <h5 class="font-size-15">Amount</h5>
+                                <p class="text-muted mb-0">@item.PriceSelected</p>
+                            </div>
+                        </div>
+                        @if (item.BookedRoomDetail != null && item.BookedRoomDetail.Any())
+                        {
+                            foreach (var roomDet in item.BookedRoomDetail)
+                            {
+                                <div class="row">
+                                    <h4 class="card-title mb-2">Room Number: @roomDet.RoomNumber</h4>
+                                    @if (item.BookedRoomDetail != null && item.BookedRoomDetail.Any())
+                                    {
+                                        @foreach (var user in roomDet.UserList)
+                                        {
+                                            <div class="col-3">
+                                                <h5 class="font-size-15">Full Name</h5>
+                                                <p class="text-muted mb-0">@user.FullName</p>
+                                            </div>
+                                            <div class="col-3">
+                                                <h5 class="font-size-15">Amount</h5>
+                                                <p class="text-muted mb-0">@user.Country</p>
+                                            </div>
+                                            @if (user.DocumentList != null && user.DocumentList.Any())
+                                            {
+                                                <table class="table table-bordered border-success mb-0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Type</th>
+                                                            <th>Id No.</th>
+                                                            <th>Front Doc</th>
+                                                            <th>Back Doc</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var docs in user.DocumentList)
+                                                        {
+                                                            <tr>
+                                                                <th>@getDocumentName(docs.Type)</th>
+                                                                <td>@docs.IdNo</td>
+                                                                <td>
+                                                                    <a href="@docs.FrontPath" target="_blank">
+                                                                        Img 1
+                                                                    </a>
+                                                                </td>
+                                                                <td>
+                                                                    @if (!string.IsNullOrWhiteSpace(docs.FrontPath))
+                                                                    {
+                                                                        <a href="@docs.BackPath" target="_blank">
+                                                                            Img 2
+                                                                        </a>
+                                                                    }
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            }
+                                        }
+                                    }
+                                </div>
+                            }
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

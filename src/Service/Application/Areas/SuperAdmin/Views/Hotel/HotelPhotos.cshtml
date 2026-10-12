@@ -1,0 +1,75 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Master.PhotoCategory
+@model PhotoCategoryDetailsViewModel
+@{
+    ViewData["Title"] = "Hotel Photos";
+    ViewData["HotelId"] = Model.HotelId;
+}
+
+<style>
+    .equal-size-image {
+        width: 100px;
+        height: 100px;
+    }
+</style>
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Photos")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Photos)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model, new { @id = "HotelId" })
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="hotelPhotosConfigs" role="tabpanel" aria-labelledby="hotelPhotosConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            <div class="d-flex p-1 align-items-center justify-content-between">
+
+                                <ul class="nav nav-pills align-items-center border-0" role="tablist">
+                                    <li class="nav-item">
+                                        <a id="profile-tab" href="#hotelPhotosContent" data-bs-toggle="tab" class="nav-link rounded-pill d-flex align-items-center justify-content-center active px-3 px-md-3">
+                                            <span class="font-weight-medium">Hotel</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a id="roomPhoto-tab" href="#hotelRoomPhotoContent" data-bs-toggle="tab" class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3">
+                                            <span class="font-weight-medium">Room</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="hotelPhotosContent" role="tabpanel">
+                                    @await Html.PartialAsync("_partialHotelPhotos", Model)
+                                </div>
+                                <div class="tab-pane p-3" id="hotelRoomPhotoContent" role="tabpanel">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/cropper.min.js"></script>
+    <script src="~/pagescript/superadmin/hotel/hotelphotos.js"></script>
+    <script>
+        Dropzone.autoDiscover = false;
+        $(document).ready(function () {
+            var hotelPhotos = new HotelPhotos();
+            hotelPhotos.ImageUpload = '@Url.Action("UploadImage", "Hotel")'
+            hotelPhotos.init();
+        });
+    </script>
+}

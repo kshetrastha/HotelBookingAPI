@@ -1,0 +1,9 @@
+{
+  "DatabaseSettings": {
+    "DBProvider": "mssql",
+    //"ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Initial Catalog=HotelBooking_Demo;Integrated Security = True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+    "ConnectionString": "Server=13.214.146.22,50521;Initial Catalog=hotelBooking_demo;user id=sa;password=2baU4eqDYG6Q75a0akPij2tGF;TrustServerCertificate=True;Trusted_Connection=false;MultipleActiveResultSets=true"
+    //"ConnectionString": "Server=(local);Initial Catalog=MalaysiaWY;Integrated Security = True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+    //"ConnectionString": "Server=(local);Initial Catalog=bookingHotelNew_CHECK;Integrated Security = True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+  }
+}

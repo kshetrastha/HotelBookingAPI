@@ -1,0 +1,6 @@
+﻿@using HotelBooking_Client.Models.Common
+@model ResponseModel<string>
+
+<form asp-action="CompleteFree" method="post" id="dispatchSenangPayForm">
+    <input type="hidden" name="BookingNumber" value="@Model.Data" />
+</form>

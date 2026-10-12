@@ -1,0 +1,109 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model HotelSearchModel
+
+@* Data List *@
+@if (Model != null && Model.DataList != null && Model.DataList.Any())
+{
+    foreach (var hotel in Model.DataList)
+    {
+        var paxQuery = string.Join("&",
+            Model.PAX.Select((x, i) => $"PAX[{i}].RoomNumber={x.RoomNumber}&PAX[{i}].Adult={x.Adult}&PAX[{i}].Child={x.Child}")
+        );
+
+        var detailUrl = Url.Action("Detail", "Hotel") + $"?HotelId={hotel.HotelDetailsId}&DateRange={Model.DateRange}&Room={Model.Room}&Adult={Model.Adult}&Child={Model.Child}&{paxQuery}";
+
+        <div class="col-12 js-lazy">
+            <div class="border-top-dark pt-30">
+                <div class="row x-gap-20 y-gap-20">
+                    <div class="col-md-auto">
+                        <div class="cardImage ratio ratio-1:1 w-250 md:w-1/1 rounded-4">
+                            <div class="cardImage__content">
+                                <img class="rounded-4 col-12" src="@hotel.FileURL" alt="image">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md">
+                        <h3 class="text-18 lh-16 fw-500">
+                            @hotel.Name<br class="lg:d-none"> @hotel.CityName, @hotel.CountryName
+                            <div class="d-inline-block ml-10">
+                                @for (int i = 0; i < hotel.Star; i++)
+                                {
+                                    <i class="icon-star text-10 text-yellow-2"></i>
+                                }
+                            </div>
+                        </h3>
+
+                        <div class="row x-gap-10 y-gap-10 items-center pt-10">
+                            <div class="col-auto">
+                                <p class="text-14">@hotel.CityName, @hotel.CountryName</p>
+                            </div>
+
+                        </div>
+
+                        <div class="text-14 lh-15 mt-20">
+                            <div class="fw-500"></div>
+
+                            @if (!string.IsNullOrWhiteSpace(hotel.Description.ExtractTextFromHtml()))
+                            {
+                                <div class="text-light-1">
+                                    @hotel.Description.ExtractTextFromHtml().Substring(0, 300)...
+                                    <a href="@detailUrl" target="_blank" class="text-14 text-blue-1 underline">Read more</a>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-light-1">
+                                    @hotel.Description.ExtractTextFromHtml()
+                                </div>
+                            }
+
+
+                        </div>
+
+                        @if (hotel.Facilities != null && hotel.Facilities.Any())
+                        {
+                            <div class="row x-gap-10 y-gap-10 pt-20">
+                                @foreach (var facility in hotel.Facilities.Take(4))
+                                {
+                                    <div class="col-auto">
+                                        <div class="border-light rounded-100 py-5 px-20 text-14 lh-14">@(facility.IsPaid? facility.Name + "($)" : facility.Name)</div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-auto text-right md:text-left">
+                        <div class="row x-gap-10 y-gap-10 justify-end items-center md:justify-start">
+                            <div class="col-auto">
+                            </div>
+                            <div class="col-auto">
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <div class="text-14 text-light-1 mt-50 md:mt-20">Starting from</div>
+                            <div class="text-22 lh-12 fw-600 mt-5"> MYR @hotel.Amount </div>
+                            <div class="text-14 text-light-1 mt-5"> per Night</div>
+
+
+                            <a href="@detailUrl" target="_blank" class="button -md -dark-1 bg-blue-1 text-white mt-24">
+                                See Availability <div class="icon-arrow-top-right ml-15"></div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+}
+else
+{
+    <p>Data not found.</p>
+}

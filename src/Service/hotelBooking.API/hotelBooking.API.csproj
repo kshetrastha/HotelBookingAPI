@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net7.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<_ContentIncludedByDefault Remove="Configuration\paymentConfig.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MediatR" Version="12.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.11" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.14" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<!--<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.10" />-->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\hotelBooking.Application\hotelBooking.Application.csproj" />
+		<ProjectReference Include="..\hotelBooking.Infrastructure\hotelBooking.Infrastructure.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="wwwroot\Files\" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="EmailTemplates\**\*">
+			<CopyToPublishDirectory>Always</CopyToPublishDirectory>
+		</None>
+		<None Include="libwkhtmltox.dll">
+			<CopyToPublishDirectory>Always</CopyToPublishDirectory>
+		</None>
+		<None Include="libwkhtmltox.dylib">
+			<CopyToPublishDirectory>Always</CopyToPublishDirectory>
+		</None>		
+		<None Include="libwkhtmltox.so">
+			<CopyToPublishDirectory>Always</CopyToPublishDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Remove="EmailTemplates\Admin\Booking\BookingConfirmation.cshtml" />
+	  <Content Remove="EmailTemplates\Admin\Booking\PackageBookingConfirmation.cshtml" />
+	  <Content Remove="EmailTemplates\Admin\Booking\TransferBookingConfirmation.cshtml" />
+	  <Content Remove="EmailTemplates\Client\Booking\PackageBookingConfirmation.cshtml" />
+	  <Content Remove="EmailTemplates\Client\Booking\TransferBookingConfirmation.cshtml" />
+	  <Content Remove="EmailTemplates\Client\Pdf\BookingConfirm.cshtml" />
+	  <Content Remove="EmailTemplates\Client\Pdf\PackageBookingConfirm.cshtml" />
+	  <Content Remove="EmailTemplates\Client\Pdf\TransferBookingConfirm.cshtml" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="libwkhtmltox.dll" />
+	  <Content Include="libwkhtmltox.dylib" />
+	  <Content Include="libwkhtmltox.so" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Update="EmailTemplates\Client\Pdf\PackageBookingConfirm.cshtml">
+	    <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+	  </None>
+	</ItemGroup>
+</Project>

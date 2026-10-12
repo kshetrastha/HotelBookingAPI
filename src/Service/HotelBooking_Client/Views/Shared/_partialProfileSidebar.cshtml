@@ -1,0 +1,60 @@
+﻿@using HotelBooking_Client.Enum
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@{
+    var selected = (SideBarEnum)(ViewData["ActiveSideBar"] ?? SideBarEnum.Dashboard);
+    var dashboardURL = Url.Action("Index", "UserProfile");
+    var bookingHisoryURL = Url.Action("MyBooking", "UserProfile");
+    var loyaltyHisoryURL = Url.Action("Loyalty", "UserProfile");
+    var profileURL = Url.Action("Profile", "UserProfile");
+    var logoutURL = Url.Action("LogOut", "Account");
+}
+
+<div class="dashboard__sidebar bg-white scroll-bar-1">
+
+    <div class="sidebar -dashboard">
+
+        <div class="sidebar__item">
+            <a class="sidebar__button @(selected == SideBarEnum.Dashboard ?"-is-active" :"")" href="@dashboardURL">
+                <div class="d-flex items-center text-15 lh-1 fw-500">
+                    <i class="fa-solid fa-gauge mr-15"></i>
+                    @SideBarEnum.Dashboard.GetDescription()
+                </div>
+            </a>
+        </div>
+
+        <div class="sidebar__item">
+            <a class="sidebar__button @(selected == SideBarEnum.BookingHistory ?"-is-active" :"")" href="@bookingHisoryURL">
+                <div class="d-flex items-center text-15 lh-1 fw-500">
+                    <i class="fa-solid fa-house-laptop mr-15"></i>
+                    @SideBarEnum.BookingHistory.GetDescription()
+                </div>
+            </a>
+        </div>
+        <div class="sidebar__item">
+            <a class="sidebar__button @(selected == SideBarEnum.Loyalty ?"-is-active" :"")" href="@loyaltyHisoryURL">
+                <div class="d-flex items-center text-15 lh-1 fw-500">
+                    <i class="fa-regular fa-handshake mr-15"></i>
+                    @SideBarEnum.Loyalty.GetDescription()
+                </div>
+            </a>
+        </div>
+        <div class="sidebar__item">
+            <a class="sidebar__button @(selected == SideBarEnum.Setting ?"-is-active" :"")" href="@profileURL">
+                <div class="d-flex items-center text-15 lh-1 fw-500">
+                    <i class="fa-solid fa-gears mr-15"></i>
+                    @SideBarEnum.Setting.GetDescription()
+                </div>
+            </a>
+        </div>
+
+        <div class="sidebar__item">
+            <a class="sidebar__button" href="@logoutURL">
+                <div  class="d-flex items-center text-15 lh-1 fw-500">
+                    <i class="fa-solid fa-arrow-right-from-bracket mr-15"></i>
+                    Logout
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>

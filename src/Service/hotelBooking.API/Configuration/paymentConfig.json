@@ -1,0 +1,25 @@
+{
+  "SenangPay": {
+    "URL": "https://sandbox.senangpay.my/",
+    "MerchantId": "771172404996921",
+    "SecretKey": "6964-135",
+    "Password": ""
+  },
+  "CregisSetting": {
+    //Payment engine Deposit of USDT only
+    "DepositProjectID": "1448017358127104",
+    "GatewayUrl": "https://t-yfdmahkf.cregis.io",
+    "DepositAPIKey": "fde963ac578e40a8afc07943ad4b7bb3",
+    "DepositCallBack": "https://demoadmin.vrdhub.net/api/v2/cregis/notify",
+    "DepositValidTime": 60,
+    // Withdraw GVC/USDT
+    "WithdrawProjectId": 1448016906567680,
+    "WithdrawAPIKey": "5715d642cb", //5715d642cb4b4af89df3b4b86cceb29e
+    "WithdrawCallBack": "https://71dd61fe9b05.ngrok-free.app/api/v2/cregis/payout",
+    "WithdrawCallBackMultipleWallet": "https://71dd61fe9b05.ngrok-free.app/api/v2/cregis/payout-multiple",
+    //waas token 
+    "GVCTokenPID": "1448016906567680",
+    "GVCTokenAPIKey": "5715d642cb4b4af89df3b4b86cceb29e",
+    "GVCTokenCallBack": "https://demoadmin.vrdhub.net/api/v2/cregis/depositCallback"
+  }
+}

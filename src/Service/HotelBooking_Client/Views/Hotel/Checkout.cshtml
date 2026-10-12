@@ -1,0 +1,130 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model HotelCheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+    ViewData["UserNormalHeader"] = "No";
+    var totalLengthOfStay = Model.CheckOutDate.Day - Model.CheckInDate.Day;
+    var userLoyalty = User.GetLoyaltyPoint();
+}
+
+<section class="pt-40 layout-pb-md">
+    <div class="container">
+        <div class="row">
+            @await Html.PartialAsync("_partialUserDetailForm", Model)
+
+            <div class="col-xl-5 col-lg-4">
+                <div class="ml-80 lg:ml-40 md:ml-0">
+                    <div class="px-30 py-30 border-light rounded-4">
+                        <div class="text-20 fw-500 mb-30">Your booking details</div>
+
+                        @foreach (var hotel in Model.HotelList)
+                        {
+                            var hotelRoom = Model.roomList.Where(x => x.HotelId == hotel.HotelDetailsId);
+                            <div class="row x-gap-15 y-gap-20">
+                                <div class="col-auto">
+                                    <img src="@hotel.FileURL" alt="image" class="size-140 rounded-4 object-cover">
+                                </div>
+
+                                <div class="col">
+                                    <div class="d-flex x-gap-5 pb-10">
+                                        @for (int i = 0; i < hotel.Star; i++)
+                                        {
+                                            <i class="icon-star text-yellow-1 text-10"></i>
+                                        }
+
+                                    </div>
+                                    <div class="lh-17 fw-500">@hotel.Name</div>
+                                    <div class="text-14 lh-15 mt-5">@hotel.CityName, @hotel.CountryName</div>
+                                </div>
+                            </div>
+
+                            <div class="row y-gap-20 justify-between items-center">
+                                <div class="col-auto">
+                                    <div class="text-15">You selected:</div>
+                                    @foreach (var room in hotelRoom)
+                                    {
+                                        <div class="fw-500">@room.RoomName </div>
+                                    }
+                                </div>
+
+                                <div class="col-auto">
+                                    <div class="text-15">
+                                        @Model.Room room, @Model.Adult adult @(Model.Child > 0 ? @Model.Child + " child" : "")
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                        <div class="row y-gap-20 justify-between">
+                            <div class="col-auto">
+                                <div class="text-15">Check-in</div>
+                                <div class="fw-500">@Model.CheckInDate.DayMonthFormat()</div>
+                            </div>
+
+                            <div class="col-auto md:d-none">
+                                <div class="h-full w-1 bg-border"></div>
+                            </div>
+
+                            <div class="col-auto text-right md:text-left">
+                                <div class="text-15">Check-out</div>
+                                <div class="fw-500">@Model.CheckOutDate.DayMonthFormat()</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10">
+                            <div class="text-15">
+                                Total length of stay: <span class="fw-500">@totalLengthOfStay nights</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (userLoyalty > 0)
+                    {
+                        <div class="px-30 py-30 border-light rounded-4 mt-30" id="useLoyaltyDiv">
+                            <div class="text-20 fw-500 mb-20">Loyalty</div>
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="text-15 form-group">
+                                        @Html.DropDownListFor(m => m.UseLoyaltyPoint, Html.GetEnumSelectList<LoyaltyDropdown>(), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <input style="border: 1px solid #ced4da !important;" class="form-control" type="number" asp-for="LoyaltyPoint" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-4 mt-20">
+                                <div class="row justify-between">
+                                    <div class="col-auto">
+                                        <button type="button" class="button h-40 px-24 -dark-1 bg-blue-1 text-white" id="applyLoyaltyButton">
+                                            Apply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="px-30 py-30 border-light rounded-4 mt-30" id="totalPriceDiv">
+                        @await Html.PartialAsync("_partialCalculateTotalPrice", Model)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/pagescript/hotel/checkout.js"></script>
+    <script>
+        const modelData = @Json.Serialize(Model);
+        var hco = new HotelCheckOut();
+        hco.init();
+    </script>
+}

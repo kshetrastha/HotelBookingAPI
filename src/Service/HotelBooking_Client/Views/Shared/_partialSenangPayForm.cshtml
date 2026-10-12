@@ -1,0 +1,17 @@
+﻿@using HotelBooking_Client.Models.Common
+@using HotelBooking_Client.Models.Payment.SenangPayModels
+@model ResponseModel<CreateSenangPayModel>
+
+<form action="@Model.Message" method="post" id="dispatchSenangPayForm">
+    <input type="hidden" name="detail" value="@Model.Data.detail" />
+    <input type="hidden" name="amount" value="@Model.Data.amount" />
+    <input type="hidden" name="order_id" value="@Model.Data.order_id" />
+    <input type="hidden" name="hash" value="@Model.Data.hash" />
+    <input type="hidden" name="name" value="@Model.Data.name" />
+    <input type="hidden" name="email" value="@Model.Data.email" />
+    <input type="hidden" name="phone" value="@Model.Data.phone" />
+    @if (!string.IsNullOrWhiteSpace(Model.Data.split_settlement))
+    {
+        <input type="hidden" name="split_settlement" value="@Model.Data.split_settlement" />
+    }
+</form>

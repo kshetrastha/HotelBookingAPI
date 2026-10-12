@@ -1,0 +1,84 @@
+﻿@using Application.Models.SuperAdmin.Hotel.CountryGroup
+@model CountryGroupPaginationModel
+
+<div class="row">
+    <div class="row mb-3">
+        <div class="col-md-11 pull-left">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.CountryGroup)))
+            {
+                <button type="button" class="btn btn-info m-t-10" onclick="openCreateModel()">
+                    Add New Group
+                </button>
+
+            }
+        </div>
+        <div class="col-md-1 pull-right">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+</div>
+<div id="countryGroupListContainer">
+    <formhelper id="countryGroupForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="CountryGroup" asp-action="Create" class="form-horizontal">
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table customize-table table-hover mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>GroupName</th>
+                            <th>Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.CountryGroupList.Any())
+                        {
+                            foreach (var item in Model.CountryGroupList)
+                            {
+                                <tr>
+                                    <td>
+                                        @item.GroupName
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light-@item.ActiveClass text-@item.ActiveClass fw-normal">@item.ActiveText</span>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.CountryGroup)))
+                                                    {
+                                                        <a href="javascript:void(0);" onclick="editCounteyGroupDetail('@item.Id')"
+                                                           class="btn btn-light-primary dropdown-item">
+                                                            Edit
+                                                        </a>
+                                                    }
+                                                </li>
+                                                @*   <li>
+                                        <a href="javascript:void(0);" onclick="deleteConfirmation('@item.Id')"
+                                        class="btn btn-light-primary dropdown-item">
+                                        Delete
+                                        </a>
+                                        </li> *@
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </formhelper>
+</div>

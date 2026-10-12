@@ -1,0 +1,53 @@
+﻿@using Application.Models.SuperAdmin.Authorization.RoleModel
+@model RoleListDto
+
+<div class="card">
+    <form method="post" action="@Url.Action("Update","Role")" id="updateRoleDetailForm">
+        <div class="card-body">
+            <h4>Role Detail</h4>
+            @Html.HiddenFor(x => x.Id)
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label asp-for="Name">Role Name</label>
+                        <input type="text" class="form-control" asp-for="Name">
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-check form-switch mt-4 pt-2">
+                        <input type="checkbox" class="form-check-input" asp-for="IsShowAdminSidebar">
+                        <label asp-for="IsShowAdminSidebar">Show Admin SideBar</label>
+                    </div>
+                </div>                
+                <div class="col-md-3">
+                    <div class="form-check form-switch mt-4 pt-2">
+                        <input type="checkbox" class="form-check-input" asp-for="IsHotelUser">
+                        <label asp-for="IsHotelUser">Hotel user?</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check form-switch mt-4 pt-2">
+                        <input type="checkbox" class="form-check-input" asp-for="IsFrontDesk">
+                        <label asp-for="IsFrontDesk">Front Desk user?</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <label asp-for="Description">Description</label>
+                    <textarea asp-for="Description" type="text" class="form-control" rows="3" autofocus></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 pt-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-primary" type="submit">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

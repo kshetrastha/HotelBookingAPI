@@ -1,0 +1,78 @@
+﻿@using Application.Enum
+@model int
+@{
+    var selected = (RatePlanType)Model;
+    var rateURL = Url.Action("Index", "RateDetail", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var allotmentUrl = Url.Action("Index", "HotelAllotment", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var cancellationUrl = Url.Action("Index", "HotelCancellation", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var surchargeUrl = Url.Action("Index", "SurCharge", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var rateAllotmentSummaryUrl = Url.Action("Index", "RateAllotmentSummary", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var marketRestrictionURL = Url.Action("Index", "MarketRestriction", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var hotelRestriction = Url.Action("Index", "HotelRestriction", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+}
+
+<div class="d-flex p-1 align-items-center justify-content-between">
+    <ul class="nav nav-pills align-items-center border-0" role="tablist">
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelRate)))
+        {
+            <li class="nav-item">
+                <a id="rateList-tab" href="@rateURL" @(selected == RatePlanType.Rate ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.Rate ? "active" : "")">
+                    <span class="font-weight-medium">Rates</span>
+                </a>
+            </li>
+        }
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.RateAllotment)))
+        {
+            <li class="nav-item">
+                <a id="allotment-tab" href="@allotmentUrl" @(selected == RatePlanType.Allotment ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.Allotment ? "active" : "")">
+                    <span class="font-weight-medium">Allotment</span>
+                </a>
+            </li>
+        }
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.RateCancellation)))
+        {
+            <li class="nav-item">
+                <a id="hotelCancellation-tab" href="@cancellationUrl" @(selected == RatePlanType.Cancellation ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.Cancellation ? "active" : "")">
+                    <span class="font-weight-medium">Cancellation</span>
+                </a>
+            </li>
+        }@if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.RateSurCharge)))
+        {
+            <li class="nav-item">
+                <a id="hotelSuecharge-tab" href="@surchargeUrl" @(selected == RatePlanType.SurCharge ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.SurCharge ? "active" : "")">
+                    <span class="font-weight-medium">Surcharge</span>
+                </a>
+            </li>
+        }@if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.RateMarketRestriction)))
+        {
+            <li class="nav-item">
+                <a id="marketRestriction-tab" href="@marketRestrictionURL" @(selected == RatePlanType.MarketRestriction ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.MarketRestriction ? "active" : "")">
+                    <span class="font-weight-medium">Market Restriction</span>
+                </a>
+            </li>
+        }
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.RateRestriction)))
+        {
+            <li class="nav-item">
+                <a id="marketRestriction-tab" href="@hotelRestriction" @(selected == RatePlanType.HotelRestriction ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.HotelRestriction ? "active" : "")">
+                    <span class="font-weight-medium">Hotel Restriction</span>
+                </a>
+            </li>
+        }
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Summary)))
+        {
+            <li class="nav-item">
+                <a id="hotelCancellation-tab" href="@rateAllotmentSummaryUrl" @(selected == RatePlanType.RateAllotmentSummary ? "data-bs-toggle='tab'" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 nav-link-rateplan @(selected == RatePlanType.RateAllotmentSummary ? "active" : "")">
+                    <span class="font-weight-medium">Summary</span>
+                </a>
+            </li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,106 @@
+﻿@using FrontDesk.Models.Booking
+@model HotelTransactionPaginationModel
+
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table align-middle table-nowrap table-hover dt-responsive nowrap w-100 dataTable no-footer dtr-inline" id="bookingListTable"
+               aria-describedby="userList-table_info" style="width: 1570px;">
+            <thead class="table-light">
+                <tr>
+                    <th>CheckIn</th>
+                    <th>CheckOut</th>
+                    <th>Number</th>
+                    <th>Payment Status</th>
+                    <th>Booking Status</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.TransactionList != null && Model.TransactionList.Any())
+                    @foreach (var trans in Model.TransactionList)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-normal">@trans.CheckInDate</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-normal">@trans.CheckOutDate</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-normal">@trans.BookingNumber</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="bg-light-@trans.PaymentStatus.GetDisplayPrompt() fw-normal text-@trans.PaymentStatus.GetDisplayPrompt()">
+                                        @trans.PaymentStatus
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="bg-light-@trans.BookingStatus.GetDisplayPrompt() fw-normal text-@trans.BookingStatus.GetDisplayPrompt()">
+                                        @trans.BookingStatus
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-normal">@trans.TotalAmount</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="dropdown dropstart">
+                                    <a href="#"
+                                       class="link"
+                                       id="dropdownMenuButton"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
+                                        <i class="fa-solid fa-ellipsis"></i>
+
+                                    </a>
+                                    <ul class="dropdown-menu"
+                                        aria-labelledby="dropdownMenuButton">
+                                        @if (@trans.BookingStatus != FrontDesk.Enum.BookingStatusEnum.CheckedIn)
+                                        {
+                                            <li>
+                                                <a class="dropdown-item" href="/Dashboard/ReservationDetail/@trans.BookingNumber">
+                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                </a>
+                                            </li>
+                                        }
+                                        <li>
+
+                                            <a class="dropdown-item" href="/Booking/Detail/@trans.BookingNumber">
+                                                <i class="fa-solid fa-eye"></i> Detail
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 col-md-5">
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div><div class="col-sm-12 col-md-7">
+        <div class="dataTables_paginate paging_simple_numbers pagination-rounded" id="userList-table_paginate">
+            @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination")
+        </div>
+    </div>
+</div>

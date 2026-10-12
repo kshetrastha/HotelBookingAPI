@@ -1,0 +1,28 @@
+{
+  "EmailConfigurations": {
+    "EmailCredentials": {
+      "FromEmail": "gds@chariot.com.sg",
+      "FromEmailName": "Malaysia Welcomes You",
+      "SmtpUrl": "smtp.ethereal.email",
+      "SmtpPort": 587,
+      "Username": "e79b22da31a73d",
+      "Password": "0e9364201f6386"
+    },
+    "EmailSettings": {
+      "MailServer": "smtp.gmail.com",
+      "Sender": "vtabs.net@gmail.com",
+      "SenderName": "Malaysia Welcomes You",
+      "Password": "ctfztrzirhzqsweg",
+      "EnableSSL": false,
+      "MailPort": 587,
+      "TimeOut": 30000
+    },
+    "AWSSesEmailSetting": {
+      "SMTPUserName": "AKIAWFXINNIF6QVPLRAP",
+      "SMTPPassword": "BOHXmubyRMoSFztv0R0SiDTJNvOZLamNZ9UZSUh0vYxz",
+      "Host": "email-smtp.ap-southeast-1.amazonaws.com",
+      "MailPort": 587
+    },
+    "AWSOTP": false
+  }
+}

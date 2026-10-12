@@ -1,0 +1,150 @@
+﻿@using HotelBooking_Client.Models.Destination
+@using System.Globalization
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model PopularDestinationDetailViewModel
+@{
+    ViewData["Title"] = "Popular Destination";
+    ViewData["UserNormalHeader"] = "No";
+    var defaultImage = Model.FileList != null && Model.FileList.Any() ? Model.FileList[0].FileURL : "~assets/img/slider/1.jpg";
+}
+
+<section class="layout-pb-md pt-40">
+    <div class="container">
+        <div class="row y-gap-20 justify-between items-end">
+            <div class="col-auto">
+                <div class="row x-gap-20  items-center">
+                    <div class="col-auto">
+                        <h1 class="text-30 sm:text-25 fw-600">@Model.State</h1>
+                    </div>
+                </div>
+                <div class="row x-gap-20 y-gap-20 items-center">
+                    <div class="col-auto">
+                        <div class="d-flex items-center text-15 text-light-1">
+                            <i class="icon-location-2 text-16 mr-5"></i>
+                            @Model.State, @Model.Country
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="galleryGrid pt-30">
+            <div class="galleryGrid__item relative d-flex">
+                <img width="100%" src="@defaultImage" alt="image" class="rounded-4">
+                @if (Model.FileList != null && Model.FileList.Any())
+                {
+                    <div class="absolute px-10 py-10 col-12 h-full d-flex justify-end items-end">
+                        <a href="@defaultImage" class="button -blue-1 px-24 py-15 bg-white text-dark-1 js-gallery" data-gallery="gallery2">
+                            See All @Model.FileList.Count Photos
+                        </a>
+                        @for (int i = 1; i < Model.FileList.Count; i++)
+                        {
+                            <a href="@Model.FileList[i].FileURL" class="js-gallery" data-gallery="gallery2"></a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="row y-gap-20 pt-40">
+            <div class="col-auto">
+                <h2 class="">What to know about @Model.State</h2>
+            </div>
+
+            <div class="col-xl-12">
+                @Html.Raw(Model.Description)
+
+                <h3 class="mt-30">Visiting</h3>
+                <p class="text-15 text-dark-1">
+                    @Html.Raw(Model.Visiting)
+                </p>
+
+                <h3 class="mt-30">Cultural Experiences</h3>
+                <p class="text-15 text-dark-1">
+                    @Html.Raw(Model.CulturalExp)
+                </p>
+
+                <h3 class="mt-30">Tips</h3>
+                <p class="text-15 text-dark-1">
+                    @Html.Raw(Model.Tips)
+                </p>
+
+                <h3 class="mt-30">Getting There</h3>
+                <p class="text-15 text-dark-1">
+                    @Html.Raw(Model.GettingThere)
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pt-30 mt-30 border-top-light"></div>
+
+        <div class="row y-gap-20">
+            <div class="col-12">
+                <h2 class="text-22 fw-500">Local weather</h2>
+            </div>
+            @foreach (var lclwthr in Model.LocalWeather)
+            {
+                <div class="col-xl-2 col-6">
+                    <div class="text-15 lh-1 fw-500">
+                        @lclwthr.StartMonth.GetMonth() - @lclwthr.EndMonth.GetMonth()
+                    </div>
+                    <div class="text-22 fw-500 mt-10">
+                        @lclwthr.StartTemp° <span class="text-light-1 ml-15">@lclwthr.EndTemp°</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="pt-30 mt-30 border-top-light"></div>
+
+        <div class="row y-gap-20">
+            <div class="col-12">
+                <h2 class="text-22 fw-500">General info</h2>
+            </div>
+
+            <div class="col-xl-3 col-6">
+                <div class="text-15">Time Zone</div>
+                <div class="fw-500">@Model.TimeZone</div>
+                @* <div class="text-15 text-light-1">3 hours behind</div> *@
+            </div>
+
+            <div class="col-xl-3 col-6">
+                <div class="text-15">Currency</div>
+                <div class="fw-500">@Model.Currency</div>
+                <div class="text-15 text-light-1">@Model.Conversion</div>
+            </div>
+
+            <div class="col-xl-6 col-6">
+                <div class="text-15">Best time to visit</div>
+                <div class="row y-gap-20">
+                    @foreach (var item in Model.BestVisitTime)
+                    {
+                        <div class="col-auto">
+                            <div class="fw-500">@item.Month.GetMonth()</div>
+                            <div class="text-15 text-light-1">@item.Description</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-30 border-top-light"></div>
+    </div>
+</section>
+<section class="layout-pt-md layout-pb-md" id="beautyOfMalaysiaDiv">
+</section>
+
+@section Scripts {
+    <script src="~/pagescript/populardestination/index.js"></script>
+    <script>
+        var det = new Detail();
+        det.CurrentId= '@Model.Id';
+        det.init();
+    </script>
+}

@@ -1,0 +1,94 @@
+﻿@using FrontDesk.Models.HotelSearch
+@model HotelRoomListModel
+@{
+    var i = Model.roomCount > 0 ? (Model.roomCount - 1) : 0;
+}
+<div class="card roomListClass" id="roomList_@i">
+    <div class="card-body">
+        @if (i != 0)
+        {
+            <div class="delete-btn" style="margin-top:35px;" onclick="removeRowFromView('@i')">
+                <i class="fas fa-trash-alt" style="color: #dc3545"></i>
+            </div>
+        }
+        <div class="add-btn" onclick="addNewRoomRow()">
+            <i class="fas fa-plus" style="color: #008000"></i>
+        </div>
+
+        <div class="row g-3 mb-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Room Type</label>
+                <select class="form-select" name="roomList[@i].BeddingRoomTypeMatrixId" id="roomType_@i" onchange="populateRate('@i')">
+                    <option>Select</option>
+                    @foreach (var item in Model.roomList)
+                    {
+                        <option value="@item.BeddingRoomTypeMatrixId"
+                                data-rateplan="@item.RatePlan"
+                                data-ratecode="@item.RateCode"
+                                data-roomname="@item.RoomName"
+                                data-allotments="@item.Allotments"
+                                data-hotelRoomTypeId="@item.HotelRoomTypeId"
+                                data-rateplanid="@item.RatePlanId"
+                                data-hoteldetailsid="@item.HotelDetailsId">
+                            @item.RoomName (@item.Allotments)
+                        </option>
+                    }
+                </select>
+                <!-- Hidden fields for extra data -->
+                <input type="hidden" name="roomList[@i].RatePlanId" />
+                <input type="hidden" name="roomList[@i].HotelId" />
+                <input type="hidden" name="roomList[@i].HotelRoomTypeId" />
+                <input type="hidden" name="roomList[@i].RoomName" />
+                <input type="hidden" name="roomList[@i].PriceSelected" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Room</label>
+                <select class="form-select" name="roomList[@i].NoOfRoom" id="roomCount_@i" onchange="populateRate('@i')">
+                    @for (int j = 1; j <= 4; j++)
+                    {
+                        <option value="@j">
+                            @j
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Adult</label>
+                <input min="1" value="1" type="number" class="form-control" name="roomList[@i].Adult" placeholder="1" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Child</label>
+                <input min="0" value="0" type="number" class="form-control" name="roomList[@i].Child" placeholder="0" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Infant</label>
+                <input min="0" value="0" type="number" class="form-control" name="roomList[@i].Infant" placeholder="0" />
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="roomList[@i]_CWB" name="roomList[@i].CWB">
+                    <label class="form-check-label" for="roomList[@i]_CWB">
+                        CWB
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="roomList[@i]_CNB" name="roomList[@i].CNB">
+                    <label class="form-check-label" for="roomList[@i]_CNB">
+                        CNB
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Rate (MYR)</label>
+                <input readonly id="roomAmount_@i" type="text" class="form-control selectedRoomAmount" name="roomList[@i].Amount" placeholder="0.00" />
+            </div>
+        </div>
+
+    </div>
+</div>

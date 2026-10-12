@@ -1,0 +1,88 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomType
+@model RoomTypeDto
+
+@Html.HiddenFor(x => x.Id)
+@Html.HiddenFor(x => x.RoomTypeId)
+@Html.HiddenFor(x => x.HotelDetailsId)
+<tr>
+    <td>
+        @Model.RoomTypeName
+    </td>
+    <td>
+        @Html.CheckBoxFor(x => x.IsProvided, new
+            {
+                @class = $"form-check-input RoomType_Provided_{Model.RoomTypeId}",
+                @onchange = $"RoomType_Provided_Change('{Model.RoomTypeId}')"
+            })
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.TextBoxFor(x => x.RoomNumber, new
+                {
+                    @class = $"RoomNumber_{Model.RoomTypeId}",
+                })
+        else
+            @Html.TextBoxFor(x => x.RoomNumber, new
+                {
+                    @class = $"RoomNumber_{Model.RoomTypeId}",
+                    disabled = "disabled"
+                })
+
+
+
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.TextBoxFor(x => x.AvailableRooms, new
+                {
+                    @class = $"AvailableRooms_{Model.RoomTypeId} form-control"
+                })
+        else
+            @Html.TextBoxFor(x => x.AvailableRooms, new
+                {
+                    @class = $"AvailableRooms_{Model.RoomTypeId} form-control",
+                    disabled = "disabled"
+                })
+
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.TextAreaFor(x => x.Description, new
+                {
+                    @class = $"Description_{Model.RoomTypeId} form-control"
+                })
+        else
+            @Html.TextAreaFor(x => x.Description, new
+                {
+                    @class = $"Description_{Model.RoomTypeId} form-control",
+                    disabled = "disabled"
+                })
+
+    </td>
+    <td>
+        <div class="dropdown dropstart">
+            <a href="#"
+               class="link"
+               id="dropdownMenuButton"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+                <i class="fa-solid fa-ellipsis"></i>
+            </a>
+            <ul class="dropdown-menu"
+                aria-labelledby="dropdownMenuButton">
+                <li>
+                    <a href="javascript:void(0);" onclick="hotelRoomAmenitiesModal('@Model.Id')"
+                       class="btn btn-light-primary dropdown-item">
+                        Amenities
+                    </a>
+                </li>                
+                <li>
+                    <a href="javascript:void(0);" onclick="hotelRoomFacilitiesModal('@Model.Id')"
+                       class="btn btn-light-primary dropdown-item">
+                        Facilities
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </td>
+</tr>

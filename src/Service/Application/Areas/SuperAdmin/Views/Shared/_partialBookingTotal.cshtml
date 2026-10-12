@@ -1,0 +1,31 @@
+﻿@using Application.Models.SuperAdmin.Hotel.SelfBooking
+@model SelfBookingCheckoutModel
+@{
+    var totalRoomCount = Model.roomList.Sum(x => x.NoOfRoom);
+    var totalPrice = Model.GetTotalAmount();
+}
+<div class="card-body">
+    <div class="row">
+        <div class="col-md-12">
+            <h3>Checkout Details</h3>
+            @foreach (var item in Model.roomList)
+            {
+                var priceSelected = (item.NoOfRoom * item.Amount);
+                <div class="row y-gap-5 justify-between">
+                    <div class="col-auto">
+                        <div class="text-15">@item.RoomName x  @item.NoOfRoom</div>
+                    </div>
+                    -
+                    <div class="col-auto">
+                        <div class="text-15">MYR @priceSelected </div>
+                    </div>
+                </div>
+            }
+            <h5 class="mt-2">@totalRoomCount rooms for : <b>MYR @totalPrice</b> </h5>
+            @if (totalPrice > 0)
+            {
+                <button type="button" class="btn btn-info waves-effect" id="reserveNowBtn">Reserve</button>
+            }
+        </div>
+    </div>
+</div>

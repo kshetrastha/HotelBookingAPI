@@ -1,0 +1,17 @@
+﻿@using Application.Enum
+@using Application.Helpers
+@{
+    var SelectedRatePlan = (RatePlanType)Model;
+}
+
+<div class="col-md-12" id="daysCheckboxDiv" style="display:contents;">
+    @foreach (var item in Enum.GetValues<Days>())
+    {
+        var description = @item.GetDescription();
+        var id = $"{SelectedRatePlan}_{description}"; 
+        <div class="m-2">
+            <input id="@id" name="@description" type="checkbox" value="@((int)item)" class="material-inputs filled-in chk-col-light-blue daysEnumHelpers" checked />
+            <label for="@id" class="check-label">@item.GetDescription()</label>
+        </div>
+    }
+</div>
