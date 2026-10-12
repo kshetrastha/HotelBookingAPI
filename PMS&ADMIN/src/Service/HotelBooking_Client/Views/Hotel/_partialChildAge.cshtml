@@ -1,0 +1,36 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@model ChildAgeModel
+
+<div class="gs-child-ages CIContainer-R-@Model.RoomNumber-C-@Model.ChildIndex" id="gs-child-ages">
+    <div class="gs-age-row">
+        <label for="gs-child-age-0">Child @Model.ChildIndex age</label>
+        <select asp-for="ChildAge" class="gs-age-select gs-invalid" id="gs-child-age-0" data-idx="0" data-childIndex="@Model.ChildIndex">
+            <option value="0">Under 1</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>          
+        </select>
+    </div>
+</div>
+@* <div class="row">
+    <div class="col-6">
+        child @Model.ChildIndex
+    </div>
+    <div class="col-6">
+        <select class="form-select">
+            @for(int i =1; i<12; i++)
+            {
+                
+                <option value="@i">@i</option>
+            }
+        </select>
+    </div>
+</div> *@

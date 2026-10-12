@@ -1,0 +1,80 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomNumber
+@model CreateUpdateHotelRoomNumber
+@{
+    var newGUIDValue = new Guid();
+}
+<div id="addUpdateRoomNumberModel" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Room Numbers
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="updateRoomNumberForm" method="post" asp-action="/SuperAdmin/HotelRoomType/UpdateRoomNumber" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="@Model.HotelRoomTypeId" class="ignoreProperty" />
+
+                    <div class="row mt-2">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="tblRoomNumber">
+                                <thead>
+                                    <tr>
+                                        <th>Room Number</th>
+                                        <th style="width:100px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.DataList != null && Model.DataList.Any())
+                                    {
+                                        for (int i = 0; i < Model.DataList.Count; i++)
+                                        {
+                                            <tr>
+                                                <input type="hidden" asp-for="DataList[i].Id" class="ignoreProperty" />
+                                                <td>
+                                                    <input type="text" asp-for="DataList[i].RoomNumber" class="form-control" />
+                                                    <span asp-validation-for="DataList[i].RoomNumber" class="text-danger"></span>
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-action="delete-row">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <input type="hidden" name="AC.Id" value="@newGUIDValue" class="ignoreProperty" />
+
+                                        <td>
+                                            <input type="text" name="AC.RoomNumber" class="form-control" />
+                                            <span class="text-danger field-validation-error" data-valmsg-for="AC.RoomNumber" data-valmsg-replace="true">
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-danger btn-sm" data-action="add-row">
+                                                <i class="fa fa-plus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm" data-action="delete-row" style="display:none;">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="createRoomNumber">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

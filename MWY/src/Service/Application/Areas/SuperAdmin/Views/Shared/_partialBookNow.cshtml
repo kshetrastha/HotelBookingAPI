@@ -1,0 +1,104 @@
+﻿@using Application.Models.SuperAdmin.Hotel.SelfBooking
+@inject IUtilitiesService _utilitiesService
+@model SelfBookingCheckoutModel
+
+<div id="BookNowModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Book Now
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="bookNowForm" asp-AddDOMContentLoaded="false" method="post" class="form-horizontal form-material">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row mb-3">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <input type="hidden" asp-for="HotelId" value="@Model.HotelId"/>
+                                <input type="hidden" asp-for="HotelName" value="@Model.HotelName" />
+                                <input type="hidden" asp-for="CheckInDate" value="@Model.CheckInDate" />
+                                <input type="hidden" asp-for="CheckOutDate" value="@Model.CheckOutDate" />
+                                <input type="hidden" asp-for="Room" value="@Model.Room" />
+                                <input type="hidden" asp-for="Adult" value="@Model.Adult" />
+                                <input type="hidden" asp-for="Child" value="@Model.Child" />
+
+                                @for (int i = 0; i < Model.roomList.Count; i++)
+                                {
+                                    @Html.HiddenFor(x => x.roomList[i].BeddingRoomTypeMatrixId)
+                                    @Html.HiddenFor(x => x.roomList[i].RatePlanId)
+                                    @Html.HiddenFor(x => x.roomList[i].HotelId)
+                                    @Html.HiddenFor(x => x.roomList[i].HotelRoomTypeId)
+                                    @Html.HiddenFor(x => x.roomList[i].NoOfRoom)
+                                    @Html.HiddenFor(x => x.roomList[i].RoomName)
+                                    @Html.HiddenFor(x => x.roomList[i].Amount)
+                                }
+
+                                <div class="col-sm-6">
+                                    <div class="mb-2">
+                                        <label>Full Name</label>
+                                        <input asp-for="ContactPerson.FullName" type="text" class="form-control" placeholder="Full Name">
+                                        <span asp-validation-for="ContactPerson.FullName" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>Phone Number</label>
+                                        <input asp-for="ContactPerson.PhoneNumber" type="text" class="form-control" placeholder="Phone Number">
+                                        <span asp-validation-for="ContactPerson.PhoneNumber" class="text-danger"></span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label>AddressLine 2</label>
+                                        <input type="text" asp-for="ContactPerson.AddressLine2" class="form-control" placeholder="AddressLine 2">
+                                        <span asp-validation-for="ContactPerson.AddressLine2" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>State</label>
+                                        <input asp-for="ContactPerson.State" type="text" class="form-control" placeholder="State">
+                                        <span asp-validation-for="ContactPerson.State" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="mb-2">
+                                        <label>Email</label>
+                                        <input asp-for="ContactPerson.Email" type="text" class="form-control" placeholder="Email">
+                                        <span asp-validation-for="ContactPerson.Email" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>AddressLine 1</label>
+                                        <input asp-for="ContactPerson.AddressLine1" type="text" class="form-control" placeholder="AddressLine 1">
+                                        <span asp-validation-for="ContactPerson.AddressLine1" class="text-danger"></span>
+                                    </div>
+
+
+                                    <div class="mb-2">
+                                        <label>Zip Code</label>
+                                        <input type="text" asp-for="ContactPerson.ZipCode" class="form-control" placeholder="Zip Code">
+                                        <span asp-validation-for="ContactPerson.ZipCode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="">
+                                        <label>Special Requests</label>
+                                        <input type="text" asp-for="ContactPerson.SpecialRequests" class="form-control" placeholder="Special Requests">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </formhelper>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info waves-effect" id="createButton">Book</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

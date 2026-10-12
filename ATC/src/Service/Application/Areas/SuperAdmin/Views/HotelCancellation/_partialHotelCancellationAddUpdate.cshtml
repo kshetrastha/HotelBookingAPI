@@ -1,0 +1,168 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.Cancellation
+@model CreateHotelCancellationModel
+@inject IUtilitiesService utilitiesService
+
+<formhelper id="hotelCancellationForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="SelectedDays" id="SelectedDays">
+    <input type="hidden" asp-for="Name" class="form-control" />
+    @Html.HiddenFor(x => x.RatePlanId)
+    @Html.HiddenFor(x => x.CancellationPolicyId)
+    <div class="row">
+        <h3> Apply to Room categories</h3>
+        <div class="m-lg-0 row ">
+            @if (Model.RoomTypeLIst.Any())
+            {
+                foreach (var room in Model.RoomTypeLIst)
+                {
+                    <div class="col-md-2">
+                        <input type="checkbox" name="@room.Name" id="@room.Id" class="material-inputs filled-in chk-col-light-blue room-checkbox">
+                        <label for="@room.Id">@room.Name</label>
+                    </div>
+                }
+                <span asp-validation-for="HotelRoomTypeIds" class="text-danger"></span>
+            }
+        </div>
+
+        <h3 class="mt-lg-5">Policy Type</h3>
+        <div class="row">
+            @if (Model.PolicyTypeList.Any())
+            {
+                foreach (var policy in Model.PolicyTypeList)
+                {
+                    <div class="col-md-2">
+                        <div class="form-check">
+                            <input class="form-check-input policy-radio" type="radio" name="PolicyType" id="@policy.Id" data-policy-name="@policy.Name" autocomplete="off">
+                            <label class="form-check-label" for="@policy.Id">@policy.Name</label>
+                        </div>
+
+
+                    </div>
+                }
+                <span asp-validation-for="CancellationPolicyId" id="cancellationValidatiomMessage" class="text-danger"></span>
+
+            }
+        </div>
+
+
+        <div class="mt-lg-5 row">
+            <div class="col-md-5">
+                <div class="row">
+                    <input type="hidden" name="SelectedDays" id="SelectedDays">
+                    <div class="col-md-6">
+                        <label>Start Date*</label>
+                        <div class="input-group">
+                            <input class="form-control date-pick" data-val="true" data-val-required="The StartDate field is required." id="StartDate" name="StartDate"
+                                   placeholder="Start Date" type="text" value="@Model.StartDate">
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label>End Date*</label>
+                        <div class="input-group">
+                            <input class="form-control date-pick" data-val="true" data-val-required="The EndDate field is required."
+                                   id="EndDate" name="EndDate" placeholder="End Date" type="text" value="@Model.EndDate">
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="row mt-4">
+                    @await Html.PartialAsync("~/Views/Shared/_daysCheckboxPartial.cshtml", RatePlanType.Cancellation)
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <input type="hidden" name="SelectedDays" id="SelectedDays">
+            <label>Policy Name</label>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" asp-for="PolicyName" class="form-control" id="policyNameInput" placeholder="Policy Name" disabled />
+                </div>
+                <span asp-validation-for="Name" id="nameValidationMessage" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" asp-for="ExtraPolicyName" class="form-control" placeholder="Name" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <input type="hidden" name="SelectedDays" id="SelectedDays">
+            <div class="col-md-6 mt-3">
+                <label>Notice Period</label>
+                <div class="input-group">
+                    <input type="text" asp-for="NoticeValue" class="form-control" placeholder="Notice Value" />
+                </div>
+                <span asp-validation-for="NoticeValue" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mt-3">
+                <label>Notice Type</label>
+                <div class="input-group">
+                    @Html.DropDownListFor(m => m.NoticeType, Html.GetEnumSelectList<CancellationNoticeType>(), "Select Notice Type", new { @class = "form-control" })
+                </div>
+                <span asp-validation-for="NoticeType" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mt-3">
+                <label>Penalty Type</label>
+                <div class="input-group">
+                    @Html.DropDownListFor(m => m.PenaltyType, Html.GetEnumSelectList<CancellationPenalityType>(), "Select Penalty Type", new { @class = "form-control PenaltyType" })
+                </div>
+                <span asp-validation-for="PenaltyType" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mt-3">
+                <label>Number Of Night</label>
+                <div class="input-group">
+                    <input type="text" asp-for="NumberOfNight" class="form-control" placeholder="Number Of Night" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+            <label>Amount</label>
+            <div class="input-group">
+                <input type="text" asp-for="Amount" class="form-control currency-amoun" placeholder="Amount" />
+                <div class="input-group-addon">
+                    @Html.DropDownListFor(m => m.IsAmountPercentage, utilitiesService.MarkupDropdown(), new { @class = "form-control form-select addon-dropdown" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-3 row">
+        <div class="col-sm-6">
+            <button class="btn btn-info waves-effect" type="button" onclick="showRatePlanList()">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                Back
+            </button>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateCancellation)))
+        {
+            <div class="d-flex justify-content-end col-sm-6">
+                <button class="btn btn-info waves-effect" type="button" id="submithotelCancellationButton">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+
+    </div>
+</formhelper>

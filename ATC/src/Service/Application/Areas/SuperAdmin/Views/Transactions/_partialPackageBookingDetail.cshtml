@@ -1,0 +1,163 @@
+﻿@using Application.Models.SuperAdmin.Booking.UserBooking
+@model PackageBookingDetailDto
+
+<div id="bookingDetailModel" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="col-12">
+
+                    <div class="p-1 border-bottom">
+                        <h5 class="fs-4 fw-semibold mb-4">Booking Details</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-responsive border table-bordered">
+
+                                    <tbody>
+                                        <tr>
+                                            <td>Booking Number</td>
+                                            <td>@Model.BookingNumber</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Room</td>
+                                            <td>@Model.Room</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>PAX</td>
+                                            <td>@Model.Adult ADT @Model.Child CHLD</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-responsive border table-bordered">
+
+                                    <tbody>
+                                        <tr>
+                                            <td>Total Amount</td>
+                                            <td>@Model.TotalAmount</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>CheckIn Date</td>
+                                            <td>@Model.CheckInDate</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>CheckOut Date</td>
+                                            <td>-</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="p-1 border-bottom">
+                        <h5 class="fs-4 fw-semibold mb-4">Contact Person Details</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">Email:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.Email
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">Full Name:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.FullName
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--/span-->
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">Phone:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.PhoneNumber
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">State:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.State
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">ZipCode:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.ZipCode
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--/span-->
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">Address Line 1:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.AddressLine1
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--/span-->
+                            <div class="col-md-6">
+                                <div class="form-group row">
+                                    <label class="form-label text-end col-md-4">Address Line 2:</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            @Model.ContactPerson.AddressLine2
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--/span-->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

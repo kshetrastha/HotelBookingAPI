@@ -1,0 +1,233 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Hotel.SelfBooking
+@inject IUtilitiesService _utilities;
+@model SelfBookingCheckoutModel
+@{
+    ViewData["Title"] = "Self Booking";
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+    var totalRoomCount = Model.roomList.Sum(x => x.NoOfRoom);
+    var totalPrice = Model.GetTotalAmount();
+    var docList = _utilities.DocumentList();
+}
+
+
+<div class="email-app todo-box-container" id="frontDeskContainer">
+
+    <div class="mail-list bg-white">
+        <div class="todo-listing">
+            <div class="p-1 tab-content">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="col-md-5 col-12 align-self-center">
+                            <h3 class="text-themecolor mb-0">@Model.HotelName</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <formhelper id="completeBookingForm" method="POST">
+                                    <div class="row">
+                                        <input type="hidden" asp-for="HotelId" value="@Model.HotelId" />
+                                        <input type="hidden" asp-for="Nationality" value="@Model.Nationality" />
+                                        <input type="hidden" asp-for="HotelName" value="@Model.HotelName" />
+                                        <input type="hidden" asp-for="CheckInDate" value="@Model.CheckInDate" />
+                                        <input type="hidden" asp-for="CheckOutDate" value="@Model.CheckOutDate" />
+                                        <input type="hidden" asp-for="Room" value="@Model.Room" />
+                                        <input type="hidden" asp-for="Adult" value="@Model.Adult" />
+                                        <input type="hidden" asp-for="Child" value="@Model.Child" />
+
+                                        @for (int i = 0; i < Model.roomList.Count; i++)
+                                        {
+                                            @Html.HiddenFor(x => x.roomList[i].BeddingRoomTypeMatrixId)
+                                            @Html.HiddenFor(x => x.roomList[i].RatePlanId)
+                                            @Html.HiddenFor(x => x.roomList[i].HotelId)
+                                            @Html.HiddenFor(x => x.roomList[i].HotelRoomTypeId)
+                                            @Html.HiddenFor(x => x.roomList[i].NoOfRoom)
+                                            @Html.HiddenFor(x => x.roomList[i].RoomName)
+                                            @Html.HiddenFor(x => x.roomList[i].Amount)
+                                        }
+                                        <div class="col-sm-6">
+                                            <div class="mb-2">
+                                                <label>Full Name</label>
+                                                <input asp-for="ContactPerson.FullName" type="text" class="form-control" placeholder="Full Name">
+                                                <span asp-validation-for="ContactPerson.FullName" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <label>Phone Number</label>
+                                                <input asp-for="ContactPerson.PhoneNumber" type="text" class="form-control" placeholder="Phone Number">
+                                                <span asp-validation-for="ContactPerson.PhoneNumber" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label>AddressLine 2</label>
+                                                <input type="text" asp-for="ContactPerson.AddressLine2" class="form-control" placeholder="AddressLine 2">
+                                                <span asp-validation-for="ContactPerson.AddressLine2" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <label>State</label>
+                                                <input asp-for="ContactPerson.State" type="text" class="form-control" placeholder="State">
+                                                <span asp-validation-for="ContactPerson.State" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="mb-2">
+                                                <label>Email</label>
+                                                <input asp-for="ContactPerson.Email" type="text" class="form-control" placeholder="Email">
+                                                <span asp-validation-for="ContactPerson.Email" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <label>AddressLine 1</label>
+                                                <input asp-for="ContactPerson.AddressLine1" type="text" class="form-control" placeholder="AddressLine 1">
+                                                <span asp-validation-for="ContactPerson.AddressLine1" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <label>Zip Code</label>
+                                                <input type="text" asp-for="ContactPerson.ZipCode" class="form-control" placeholder="Zip Code">
+                                                <span asp-validation-for="ContactPerson.ZipCode" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12 mb-2">
+                                            <label>Documents</label>
+                                            <div class="table-responsive">
+                                                <table class="table table-hover" id="tblFileList">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Type</th>
+                                                            <th>Id Number</th>
+                                                            <th>Front</th>
+                                                            <th>Back</th>
+                                                            <th style="width:100px;"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td>
+                                                                <select class="form-control" name="AC.Type">
+                                                                    @foreach (var doc in docList)
+                                                                    {
+                                                                        <option value="@doc.Id" data-IsBackRequired="@doc.IsBackRequired">
+                                                                            @doc.Name
+                                                                        </option>
+                                                                    }
+                                                                </select>
+                                                                <span class="text-danger field-validation-error" name="AC.Type" data-valmsg-for="AC.Type">
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" name="AC.IdNo" class="form-control" />
+                                                                <span class="text-danger field-validation-error" data-valmsg-for="AC.IdNo" name="AC.IdNo">
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <input type="file" name="AC.FrontFile" class="form-control" />
+                                                                <span class="text-danger field-validation-error" data-valmsg-for="AC.FrontFile" name="AC.FrontFile">
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <input type="file" name="AC.BackFile" class="form-control" />
+                                                                <span class="text-danger field-validation-error" data-valmsg-for="AC.BackFile" name="AC.BackFile">
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-danger btn-sm" data-action="add-row">
+                                                                    <i class="fa fa-plus"></i>
+                                                                </button>
+                                                                <button type="button" class="btn btn-danger btn-sm" data-action="delete-row" style="display:none;">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <label>Status</label>
+                                                    @Html.CustomEnumDropDownList("PaymentStatus", Model.PaymentStatus, null, new { @class = "form-control" })
+                                                    <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label>Amount</label>
+                                                    <input type="number" step="any" asp-for="PaidAmount" class="form-control">
+                                                    <span asp-validation-for="PaidAmount" class="text-danger"></span>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="">
+                                                <label>Special Requests</label>
+                                                <input type="text" asp-for="ContactPerson.SpecialRequests" class="form-control" placeholder="Special Requests">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-3 row">
+                                        <div class="d-flex justify-content-end col-sm-12">
+                                            <button class="btn btn-info waves-effect" type="submit">
+                                                Book
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </formhelper>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">Booking Summary</h4>
+                                <div class="row">
+                                    @foreach (var item in Model.roomList)
+                                    {
+                                        var priceSelected = (item.NoOfRoom * item.Amount);
+                                        <div class="row y-gap-5 justify-between">
+                                            <div class="col-auto">
+                                                <div class="text-15">@item.RoomName x  @item.NoOfRoom</div>
+                                            </div>
+                                            -
+                                            <div class="col-auto">
+                                                <div class="text-15">MYR @priceSelected </div>
+                                            </div>
+                                        </div>
+                                    }
+                                    <h5 class="mt-2">@totalRoomCount rooms for : <b>MYR @totalPrice</b> </h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/pagescript/frontdesk/home/booknow.js"></script>
+@section Scripts {
+    <script>
+        var selectedRoom = [];
+        $(document).ready(function () {
+            var bn = new BookNow();
+            bn.init();
+        });
+    </script>
+}

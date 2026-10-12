@@ -1,0 +1,80 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomType
+@model HotelRoomTypeCreateModel
+
+
+<div class="inner-item align-items-start">
+    <formhelper id="createRoomTypeForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="Hotel" asp-action="Edit" class="form-horizontal">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row mb-2">
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.HotelDetailsId)
+                    <div class="col-sm-6">
+                        <div class="mb-2">
+                            <label>Code</label>
+                            <input asp-for="Code" type="text" class="form-control" placeholder="Code">
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label>No of room</label>
+                            <input asp-for="RoomNumber" type="text" class="form-control" placeholder="Room Number">
+                            <span asp-validation-for="RoomNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="mb-2">
+                            <label>Name</label>
+                            <input type="text" asp-for="Name" class="form-control" placeholder="Name">
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label>No of Room ready for sale</label>
+                            <input type="text" asp-for="AvailableRooms" class="form-control" placeholder="Available Rooms">
+                            <span asp-validation-for="AvailableRooms" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <label>Beddings</label>
+                <div class="row">
+                    @for (int i = 0; i < Model.HotelBeddingType.Count; i++)
+                    {
+                        @Html.HiddenFor(x => x.HotelBeddingType[i].Id)
+                        @Html.HiddenFor(x => x.HotelBeddingType[i].BeddingTypeId)
+                        @Html.HiddenFor(x => x.HotelBeddingType[i].HotelRoomTypeId)
+                        @Html.HiddenFor(x => x.HotelBeddingType[i].Name)
+                        <div class="mb-2 col-md-4">
+                            <input type="checkbox" asp-for="HotelBeddingType[i].IsProvided" class="material-inputs filled-in chk-col-light-blue" />
+                            <label asp-for="HotelBeddingType[i].IsProvided">@Model.HotelBeddingType[i].Name</label>
+                        </div>
+                    }
+                </div>
+
+            </div>
+            <div class="col-sm-12">
+                <div class="mb-2">
+                    <label>Description</label>
+                    <textarea asp-for="Description" type="text" class="form-control" placeholder="Description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+
+        </div>
+                    <div class="pt-3 row">
+                <div class="col-sm-6">
+                    <button class="btn btn-info waves-effect" type="button" onclick="showRoomTypeList()">
+                        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                        Back
+                    </button>
+                </div>
+                <div class="d-lg-inline-block text-end col-sm-6">
+                    <button class="btn btn-info" type="submit">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+    </formhelper>
+
+</div>

@@ -1,0 +1,53 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRoom.HotelRoomInventory
+@model HotelRoomInventoryModel
+
+@{
+    ViewData["Title"] = "Inventory";
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+}
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Inventory")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Room)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active" id="hotelRoomConfigs" role="tabpanel" aria-labelledby="hotelRoomConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @await Html.PartialAsync("_partialHotelRoomTopBar", (int)HotelRoomTopBar.Inventory)
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="hotelInventoryContentContainer" role="tabpanel">
+                                    @await Html.PartialAsync("_partialHotelRoomInventory", Model.DataList)
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelroominventory/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var hoteloomInventory = new HotelRoomInventory();
+            hoteloomInventory.init();
+        });
+    </script>
+}

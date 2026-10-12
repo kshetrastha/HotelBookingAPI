@@ -1,0 +1,92 @@
+﻿@using FrontDesk.Models.Booking
+@model ReservationRoomListModel
+@{
+    ViewData["Title"] = "Reservation Detail";
+}
+
+<div class="container-fluid">
+
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Book Room</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Book Room</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mini-stats-wid h-100">
+                <div class="card-body">
+                    <formhelper method="POST" asp-controller="Dashboard" asp-action="ReservationDetail" id="reservatioForm">
+                        @Html.HiddenFor(x=> x.BookingNumber)
+
+                        <div class="card-add" id="roomInformationList">
+                            @for (int roomIndex = 0; roomIndex < Model.RoomList.Count; roomIndex++)
+                            {
+                                var room = Model.RoomList[roomIndex];
+                                <input type="hidden" name="RoomList[@roomIndex].Id" value="@room.Id" />
+                                <input type="hidden" name="RoomList[@roomIndex].HotelRoomTypeId" value="@room.HotelRoomTypeId" />
+                                <input type="hidden" name="RoomList[@roomIndex].RoomName" value="@room.RoomName" />
+                                <input type="hidden" name="RoomList[@roomIndex].NoOfRoom" value="@room.NoOfRoom" />
+                                <input type="hidden" name="RoomList[@roomIndex].Adult" value="@room.Adult" />
+                                <input type="hidden" name="RoomList[@roomIndex].Child" value="@room.Child" />
+                                <div class="room-type">
+                                    <h5>@room.RoomName (@room.Adult ADT @room.Child CHD)</h5>
+                                    @for (int i = 0; i < room.NoOfRoom; i++)
+                                    {
+                                        <input type="hidden" name="RoomList[@roomIndex].BookedRoomDetail[@i].BookedRoomsId"
+                                               value="@room.Id" />
+                                        <div class="row border p-2 mb-3">
+                                            <div class="col-md-3 mb-2">
+                                                <label>Room Number</label>
+                                                <select class="form-control" name="RoomList[@roomIndex].BookedRoomDetail[@i].HotelRoomNumberId">
+                                                    <option value="">-- Select Room Number --</option>
+                                                    @foreach (var rn in Model.RoomNumberList.Where(x => x.HotelRoomTypeId == room.HotelRoomTypeId))
+                                                    {
+                                                        <option value="@rn.Id">@rn.RoomNumber</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="card-add" id="roomIndex_@roomIndex@i">
+                                                @await Html.PartialAsync("_partialUserReservationDetail", new ReservationIndexingModel{RoomIndex = roomIndex,RoomDetailIndex = i,UserIndex = 0})
+                                            </div>
+
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">Reserve</button>
+                        </div>
+                    </formhelper>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end row -->
+</div>
+<script src="~/js/tableform.js"></script>
+<script src="~/pagescripts/reservation/reservationdetail.js"></script>
+@section Scripts {
+    <script>
+        var rsd = new ReservationDetail();
+        rsd.init();
+    </script>
+}

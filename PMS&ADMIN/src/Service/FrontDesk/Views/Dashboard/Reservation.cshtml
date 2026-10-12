@@ -1,0 +1,231 @@
+﻿@using FrontDesk.Interface.Common
+@using FrontDesk.Models.HotelSearch
+@using FrontDesk.ServiceExtension.DataTypeExtension
+@model HotelReservationModel
+@inject IUtilitiesService _utilities;
+
+@{
+    ViewData["Title"] = "Reservation";
+    var docList = _utilities.DocumentList();
+}
+
+<div class="container-fluid">
+
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Book Room</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Book Room</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-md-9">
+            <div class="card mini-stats-wid h-100">
+                <div class="card-body">
+                    <h3 class="card-title mb-2">Reserve</h3>
+                    <formhelper method="POST" asp-controller="Dashboard" asp-action="BookNow" id="reservatioForm">
+                        @Html.HiddenFor(x=> x.PaymentStatus)
+                        @Html.HiddenFor(x=> x.PaidAmount)
+                        @Html.HiddenFor(x=> x.HotelDetailsId)
+                        <!-- Dates and Reservation Info -->
+                        <div class="row g-3" id="detailSearchForm">
+                            <div class="col-md-2">
+                                <label asp-for="CheckInDate" class="form-label">Check-in</label>
+                                <input asp-for="CheckInDate" type="text" value="@Model.CheckInDate.YearMonthFormat()" onchange="selectRoomTypeEnable(true)"
+                                       class="form-control docs-date" placeholder="Pick a date" autocomplete="off">
+                                @Html.ValidationMessageFor(x=> x.CheckInDate,null, new{@class="text-danger"})
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="CheckOutDate" class="form-label">Check-out</label>
+                                <input asp-for="CheckOutDate" type="text" value="@Model.CheckOutDate.YearMonthFormat()" onchange="selectRoomTypeEnable(true)"
+                                       class="form-control docs-date" placeholder="Pick a date" autocomplete="off">
+                                @Html.ValidationMessageFor(x=> x.CheckOutDate,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-1">
+                                <label class="form-label d-block">Night</label>
+                                <input id="totalNightsCalc" type="text" class="form-control" value="1" readonly>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="Adult" class="form-label">Adult</label>
+                                <input asp-for="Adult" type="number" class="form-control" min="0" value="1">
+                                @Html.ValidationMessageFor(x=> x.Adult,null, new{@class="text-danger"})
+                            </div>
+
+                            <div class="col-md-2">
+                                <label asp-for="Child" class="form-label">Child</label>
+                                <input asp-for="Child" type="number" class="form-control" min="0" value="0">
+                                @Html.ValidationMessageFor(x=> x.Child,null, new{@class="text-danger"})
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="Room" class="form-label">Room(s)</label>
+                                <input asp-for="Room" type="number" class="form-control" min="1" value="1">
+                                @Html.ValidationMessageFor(x=> x.Room,null, new{@class="text-danger"})
+                            </div>
+                        </div>
+
+
+                        <!-- Room Info -->
+                        <h3 class="card-title mb-2 mt-4">Add Room</h3>
+                        <span class="text-danger field-validation-error">
+                            <span id="roomListValidation" class=""></span>
+                        </span>
+                        <div class="card-add" id="roomInformationList">
+
+                        </div>
+
+
+
+                        <!-- Guest Information -->
+                        <h3 class="card-title mb-2 mt-4">Add Detail</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input asp-for="ContactPerson.FullName" type="text" class="form-control" placeholder="Full Name">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.FullName,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Mobile</label>
+                                <input asp-for="ContactPerson.PhoneNumber" type="tel" class="form-control" placeholder="Mobile Number">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.PhoneNumber,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Email</label>
+                                <input asp-for="ContactPerson.Email" type="email" class="form-control" placeholder="Email">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.Email,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Address Line 1</label>
+                                <input asp-for="ContactPerson.AddressLine1" type="text" class="form-control" placeholder="Address Line 1">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.AddressLine1,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Address Line 2</label>
+                                <input asp-for="ContactPerson.AddressLine2" type="text" class="form-control" placeholder="Address Line 2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Country</label>
+                                <input asp-for="ContactPerson.Country" type="text" class="form-control" placeholder="Country">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.Country,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">State</label>
+                                <input asp-for="ContactPerson.State" type="text" class="form-control" placeholder="State">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.State,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">City</label>
+                                <input asp-for="ContactPerson.City" type="text" class="form-control" placeholder="City">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.City,null, new{@class="text-danger"})
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Zip</label>
+                                <input asp-for="ContactPerson.ZipCode" type="text" class="form-control" placeholder="Zip">
+                                @Html.ValidationMessageFor(x=> x.ContactPerson.ZipCode,null, new{@class="text-danger"})
+                            </div>
+
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">Submit Reservation</button>
+                            <button type="button" id="submitAndCheckin" class="btn btn-primary">Reserve & Check-In</button>
+                        </div>
+                    </formhelper>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="card-title">Billing Summary</h3>
+                        <button class="btn btn-success btn-sm">Confirm Booking</button>
+                    </div>
+                </div>
+                <div class="card-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mt-3">
+                            <label class="form-label">Check-in</label>
+                            <input id="checkInDateDisplay" disabled type="text" class="form-control" value="@Model.CheckInDate.YearMonthFormat()">
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label class="form-label">Check-out</label>
+                            <input id="checkOutDateDisplay" disabled type="text" class="form-control" value="@Model.CheckOutDate.YearMonthFormat()">
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-2 d-flex justify-content-between">
+                        <span>Room Charges</span>
+                        <span id="roomChargesTotal">0.00</span>
+                    </div>
+                    <div class="mb-2 d-flex justify-content-between">
+                        <span>Taxes</span>
+                        <span>0.00</span>
+                    </div>
+                    <div class="mb-3 d-flex justify-content-between fw-bold">
+                        <span>Total Amount</span>
+                        <span class="text-success" id="totalAmount">MYR 0.00</span>
+                    </div>
+                    <div class="row mb-3" id="paymentStatusIds">
+                        <div class="col-md-6">
+                            <label class="form-label">Payment</label>
+                            @Html.EnumDropDownList("PaymentStatus", Model.PaymentStatus, null, new { @id="PaymentStatus", @class = "form-control" })
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <input class="form-control" type="number" step="any" min="0" placeholder="amount" id="paidAmount">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="mb-2">
+                            <label class="form-check-label" for="paymentMode">
+                                <strong>Payment Mode</strong>
+                            </label>
+                        </div>
+
+                        <div class="form-check-inline">
+                            <input class="form-check-input" value="1" type="radio" name="paymentType" id="cashRadio" checked>
+                            <label class="form-check-label" for="cashRadio">Cash</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" value="2" type="radio" name="paymentType" id="creditRadio">
+                            <label class="form-check-label" for="creditRadio">Credit</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end row -->
+</div>
+<script src="~/js/tableform.js"></script>
+<script src="~/pagescripts/reservation/index.js"></script>
+@section Scripts {
+    <script>
+        var rs = new Reservation();
+        rs.init();
+    </script>
+}

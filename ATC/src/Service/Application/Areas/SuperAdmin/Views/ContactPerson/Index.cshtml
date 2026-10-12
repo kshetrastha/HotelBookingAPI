@@ -1,0 +1,55 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@using Application.Enum
+@model HotelUpdateModel
+@{
+    ViewData["Title"] = "Contact Person";
+    ViewData["HotelId"] = Model.Id;
+    ViewData["HotelName"] = Model.Name;
+}
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Contact Person")
+
+<div class="email-app todo-box-container">
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Master)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <!-- Item 1 -->
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active" id="hotelMasterConfigs" role="tabpanel" aria-labelledby="hotelMasterConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+
+                            @await Html.PartialAsync("_partialHotelMasterTopBar", (int)HotelMasterTopBar.Contact)
+
+                            <div class="tab-content border mt-2 bg-white">
+
+                                <div class="tab-pane p-3 active show" id="hotelContactContent" role="tabpanel">
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ./Item 1 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/shared/address.js"></script>
+    <script src="~/pagescript/superadmin/hotelcontactperson/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var contactPerson = new HotelContactPerson();
+            contactPerson.init();
+        });
+    </script>
+}
+

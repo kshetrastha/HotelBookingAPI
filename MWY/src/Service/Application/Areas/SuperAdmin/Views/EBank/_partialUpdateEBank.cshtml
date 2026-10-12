@@ -1,0 +1,47 @@
+﻿@using Application.Models.SuperAdmin.Master.EBank
+@model EBankDto
+
+<div id="updateModel" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Update EBank
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="updateFrom" method="post" asp-action="/SuperAdmin/Facilities/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.IsDeleted)
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Bank Name</label>
+                                <input type="text" asp-for="Bank" class="form-control" placeholder="Bank Name" />
+                                <span asp-validation-for="Bank" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3 pt-3 mt-4">
+                                <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" />
+                                <label asp-for="IsActive">IsActive</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Code</label>
+                        <div class="col-md-6 mb-3">
+                            <input type="text" asp-for="Code" class="form-control" placeholder="Code" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="updateButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

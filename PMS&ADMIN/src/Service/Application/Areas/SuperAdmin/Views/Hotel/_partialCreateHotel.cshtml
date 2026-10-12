@@ -1,0 +1,99 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@inject IUtilitiesService _utilitiesService
+@model HotelCreateModel
+
+<div id="createDataModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Create Hotel
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="createFrom" asp-AddDOMContentLoaded="false" method="post" asp-controller="Hotel" asp-action="Create" class="form-horizontal form-material">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row mb-3">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <div class="col-sm-6">
+                                    <div class="mb-2">
+                                        <label>Chain</label>
+                                        @Html.DropDownListFor(model => model.HotelChainId, Model.ParentHoteList, new { @class = "form-control" })
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>Property Type</label>
+                                        <select asp-for="PropertyId" asp-items="Model.PropertyList" class="form-control"></select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label>Established Year</label>
+                                        <input asp-for="EstablishedYear" type="text" class="form-control" placeholder="Established Year">
+                                        <span asp-validation-for="EstablishedYear" class="text-danger"></span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label>Telephone</label>
+                                        <input asp-for="Telephone" type="text" class="form-control" placeholder="Telephone">
+                                        <span asp-validation-for="Telephone" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="mb-2">
+                                        <label>Sub Chain (Brand)</label>
+                                        <select asp-for="HotelSubChainId" asp-items="Model.HotelSubChainList" class="form-control"></select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label>Hotel Name</label>
+                                        <input type="text" asp-for="Name" class="form-control" placeholder="Name">
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>Star Rating</label>
+                                        @Html.DropDownListFor(model => model.Star, _utilitiesService.HotelStarDropdown(Model.Star ?? 1), new { @class = "form-control" })
+                                        <span asp-validation-for="Star" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label>Last renovation year</label>
+                                        <input type="text" asp-for="LastRenovationDate" class="form-control" placeholder="Last renovation year">
+                                        <span asp-validation-for="LastRenovationDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @* <div class="col-sm-12">
+                        <div class="mb-2">
+                        <label>Description</label>
+                        <textarea asp-for="Description" type="text" class="form-control" placeholder="Description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        </div>
+                        <div class="col-sm-12">
+                        <div class="mb-2">
+                        <label>Important notes</label>
+                        <textarea asp-for="ImportantNotes" type="text" class="form-control" placeholder="Important notes"></textarea>
+                        <span asp-validation-for="ImportantNotes" class="text-danger"></span>
+                        </div>
+                        </div>
+                        <div class="col-sm-12">
+                        <div class="mb-2">
+                        <label>Strength of hotel</label>
+                        <textarea asp-for="HotelStrength" type="text" class="form-control" placeholder="Strength of hotel"></textarea>
+                        <span asp-validation-for="HotelStrength" class="text-danger"></span>
+                        </div>
+                        </div> *@
+                    </div>
+
+                </formhelper>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info waves-effect" id="createButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

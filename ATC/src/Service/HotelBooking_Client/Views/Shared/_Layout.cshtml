@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+@{
+    var useNormal = (string?)ViewData["RemoveHeaderMargin"];
+}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] - ATC</title>
+    <meta content="" name="description" />
+    <meta content="" name="keywords" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="agd-partner-manual-verification" />
+    <link rel="icon" type="image/x-icon" href="~/assets/img/favicon.png" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HotelBooking_Client.styles.css" asp-append-version="true" />
+    <link href="~/assets/css/daterangepicker.css" rel="stylesheet" />
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link href="~/assets/css/daterangepicker.css" rel="stylesheet" />
+    <link href="~/assets/css/vendors.css" rel="stylesheet" />
+    <link href="~/assets/css/main.css" rel="stylesheet" />
+    <style>
+
+        /* ═══════════════════════════════════════
+           GUEST SELECTOR — BOOKING.COM STYLE
+        ═══════════════════════════════════════ */
+        .gs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .gs-label-col {
+            flex: 1;
+        }
+
+        .gs-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.3;
+        }
+
+        .gs-sub {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        /* Counter +/- row */
+        .gs-counter {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex-shrink: 0;
+        }
+
+        .gs-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1.5px solid #336CFB;
+            background: transparent;
+            color: #336CFB;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            padding: 0;
+            line-height: 1;
+        }
+
+            .gs-btn:hover {
+                background: #336CFB;
+                color: #fff;
+            }
+
+            .gs-btn:disabled {
+                border-color: #d1d5db;
+                color: #d1d5db;
+                cursor: not-allowed;
+            }
+
+                .gs-btn:disabled:hover {
+                    background: transparent;
+                    color: #d1d5db;
+                }
+
+        .gs-num {
+            width: 40px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #111;
+            display: inline-block;
+        }
+
+        /* Child age dropdowns */
+        .gs-child-ages {
+            padding: 4px 0;
+        }
+
+        .gs-age-hint {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.4;
+            margin: 6px 0 10px;
+        }
+
+        .gs-age-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+
+            .gs-age-row label {
+                font-size: 13px;
+                color: #555;
+            }
+
+        .gs-age-select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1.5px solid #e5e7eb;
+            font-size: 13px;
+            color: #111;
+            background: #fff;
+            cursor: pointer;
+            min-width: 130px;
+            outline: none;
+            appearance: auto;
+            MAX-WIDTH: 145px;
+        }
+
+            .gs-age-select.gs-invalid {
+                border-color: #e74c3c;
+                color: #e74c3c;
+            }
+
+            .gs-age-select:focus {
+                border-color: #336CFB;
+            }
+
+        /* Pets */
+        .gs-divider {
+            border-top: 1px solid #f0f0f0;
+            margin: 8px 0;
+        }
+
+        .gs-pets-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0 4px;
+        }
+
+        .gs-pets-note {
+            font-size: 12px;
+            color: #9ca3af;
+            margin: 0 0 2px;
+        }
+
+        .gs-pets-link {
+            font-size: 12px;
+            color: #336CFB;
+            text-decoration: none;
+        }
+
+            .gs-pets-link:hover {
+                text-decoration: underline;
+            }
+
+        /* Toggle switch */
+        .gs-toggle {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+            .gs-toggle input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+        .gs-toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: #d1d5db;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .gs-toggle-slider:before {
+                content: '';
+                position: absolute;
+                width: 18px;
+                height: 18px;
+                left: 3px;
+                top: 3px;
+                background: #fff;
+                border-radius: 50%;
+                transition: .2s;
+            }
+
+        .gs-toggle input:checked + .gs-toggle-slider {
+            background: #336CFB;
+        }
+
+            .gs-toggle input:checked + .gs-toggle-slider:before {
+                transform: translateX(20px);
+            }
+
+        /* Done button */
+        .gs-done-btn {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 11px;
+            border-radius: 8px;
+            border: 1.5px solid #336CFB;
+            background: transparent;
+            color: #336CFB;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+            .gs-done-btn:hover {
+                background: #336CFB;
+                color: #fff;
+            }
+
+        /* Wider panel to fit age selectors */
+        .searchMenu-guests__field {
+            width: 380px !important;
+        }
+
+        @@media (max-width: 991px) {
+            .searchMenu-guests__field {
+                width: 100% !important;
+            }
+        }
+
+
+        .date-wrapper {
+            display: flex;
+            font-size: 14px;
+            line-height: 16px;
+        }
+
+            .date-wrapper i, .guest-wraper > i {
+                margin-right: 8px;
+            }
+
+
+        /* ── Single month on mobile ── */
+        @@media (max-width: 991px) {
+            .daterangepicker {
+                left: 50% !important;
+                right: auto !important;
+                transform: translateX(-50%) !important;
+                width: 320px !important;
+                max-width: 95vw !important;
+            }
+                /* Hide the right calendar on mobile */
+                .daterangepicker .drp-calendar.right {
+                    display: none !important;
+                }
+                /* Make left calendar full width */
+                .daterangepicker .drp-calendar.left {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 8px !important;
+                    float: none !important;
+                }
+
+                .daterangepicker .ranges {
+                    display: none;
+                }
+                /* Shrink cells slightly to fit */
+                .daterangepicker .calendar-table th,
+                .daterangepicker .calendar-table td {
+                    min-width: 36px !important;
+                    width: 36px !important;
+                    height: 36px !important;
+                    line-height: 36px !important;
+                    font-size: 13px !important;
+                }
+        }
+
+        /* ── Desktop: sit flush below search bar ── */
+        @@media (min-width: 992px) {
+            .daterangepicker {
+                margin-top: 8px !important;
+                transform: translateX(-50%) !important;
+            }
+
+                .daterangepicker .drp-calendar.left,
+                .daterangepicker .drp-calendar.right {
+                    float: left;
+                }
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_partialPreLoader")
+
+    <main>
+        @if (string.IsNullOrWhiteSpace(useNormal))
+        {
+            <div class="header-margin"></div>
+        }
+        @await Html.PartialAsync("_partialNavbar")
+
+        @RenderBody()
+
+        @* Footer Section *@
+        @await Html.PartialAsync("_partialFooter")
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/vendors.js"></script>
+    <script src="~/assets/js/main.js"></script>
+    <script src="~/js/sharedmain.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/masonry/3.3.2/masonry.pkgd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js"></script>
+    <script src="~/assets/js/daterangepicker.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        $(function() {
+            $(window).on("beforeunload", function () {
+                showPreLoader();
+            });
+        });
+
+    </script>
+</body>
+</html>

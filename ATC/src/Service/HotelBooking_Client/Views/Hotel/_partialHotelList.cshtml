@@ -1,0 +1,174 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model HotelSearchModel
+@{
+    var nights = (Model.CheckOutDate.ToDateTime(TimeOnly.MinValue) - Model.CheckInDate.ToDateTime(TimeOnly.MinValue)).Days;
+   
+
+}
+@* Data List *@
+@if (Model != null && Model.DataList != null && Model.DataList.Any())
+{
+    foreach (var hotel in Model.DataList)
+    {
+        float surcharge = 0.0f;
+        var paxQuery = string.Join("&",
+            Model.PAX.Select((x, i) => $"PAX[{i}].RoomNumber={x.RoomNumber}&PAX[{i}].Adult={x.Adult}&PAX[{i}].Child={x.Child}")
+        );
+
+        var detailUrl = Url.Action("Detail", "Hotel") + $"?HotelId={hotel.HotelDetailsId}&DateRange={Model.DateRange}&Room={Model.Room}&Adult={Model.Adult}&Child={Model.Child}&{paxQuery}";
+        if (hotel.ThirdParty && !string.IsNullOrEmpty(hotel.TpHotelId))
+        {
+            detailUrl = Url.Action("Detail", "Hotel") + $"?TpHotelId={hotel.TpHotelId}&ThirdParty=true&DateRange={Model.DateRange}&Room={Model.Room}&Adult={Model.Adult}&Child={Model.Child}&{paxQuery}&Source={(hotel.IsChariot?"Chariot":"TravelAffiliates")}";
+
+
+        }
+        <div class="col-12 js-lazy">
+            <div class="border-top-dark pt-30">
+                <div class="row x-gap-20 y-gap-20">
+                    <div class="col-md-auto">
+                        <div class="cardImage ratio ratio-1:1 w-250 md:w-1/1 rounded-4">
+                            <div class="cardImage__content">
+                                <img class="rounded-4 col-12" src="@hotel.FileURL" alt="image">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md">
+                        <h3 class="text-18 lh-16 fw-500">
+                            @hotel.Name<br class="lg:d-none"> @hotel.CityName, @hotel.CountryName
+                            <div class="d-inline-block ml-10">
+                                @for (int i = 0; i < hotel.Star; i++)
+                                {
+                                    <i class="icon-star text-10 text-yellow-2"></i>
+                                }
+                            </div>
+                        </h3>
+
+                        <div class="row x-gap-10 y-gap-10 items-center pt-10">
+                            <div class="col-auto">
+                                <p class="text-14">@hotel.CityName, @hotel.CountryName</p>
+                            </div>
+
+                        </div>
+
+                        <div class="text-14 lh-15 mt-20">
+                            <div class="fw-500"></div>
+
+                            @if (!string.IsNullOrWhiteSpace(hotel.Description.ExtractTextFromHtml()))
+                            {
+                                <div class="text-light-1">
+                                    @hotel.Description.ExtractTextFromHtml().Substring(0, 300)...
+                                    <a href="@detailUrl" target="_blank" class="text-14 text-blue-1 underline">Read more</a>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-light-1">
+                                    @hotel.Description.ExtractTextFromHtml()
+                                </div>
+                            }
+
+
+                        </div>
+
+                        @if (hotel.Facilities != null && hotel.Facilities.Any())
+                        {
+                            <div class="row x-gap-10 y-gap-10 pt-20">
+                                @foreach (var facility in hotel.Facilities.Take(4))
+                                {
+                                    <div class="col-auto">
+                                        <div class="border-light rounded-100 py-5 px-20 text-14 lh-14">@(facility.IsPaid? facility.Name + "($)" : facility.Name)</div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-auto text-right md:text-left">
+                        <div class="row x-gap-10 y-gap-10 justify-end items-center md:justify-start">
+                            <div class="col-auto">
+                            </div>
+                            <div class="col-auto">
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <div class="text-14 text-light-1 mt-50 md:mt-20">Starting from</div>
+                            @if (hotel.ThirdParty)
+                            {
+                                if (Model.ExternalSurcharges != null)
+                                {
+                                    surcharge = SurchargeHelper.CalculateTotalSurcharge(Model.ExternalSurcharges@* .Where(a => a.RoomCategory == RoomCategory).ToList() *@, Model.CheckInDate, Model.CheckOutDate, Model.Adult, Model.Child, Model.Room, (double)(hotel.Amount));
+
+                                  @*   foreach (var charges in Model.ExternalSurcharges.GroupBy(a=>a.SurchargeId))
+                                    {
+                                        var charge = charges.Where(a => Model.CheckInDate < a.EndDate
+                                        && Model.CheckOutDate > a.StartDate).OrderByDescending(x => x.Amount).First();
+                                        if (charge == null)
+                                            continue;
+                                        bool isApplicable = Model.CheckInDate < charge.EndDate
+                                        && Model.CheckOutDate > charge.StartDate;
+
+                                        if (!isApplicable) continue; // Fix #2
+
+                                        int totalNights = Model.CheckOutDate.DayNumber - Model.CheckInDate.DayNumber;
+                                        float? amount = 0;
+                                        int multiplier = charge.SurChargeType.AccommodationType == (int)AccommodationType.Pax
+                                        ? (Model.Child + Model.Adult)
+                                        : Model.Room;
+
+                                        if (charge.IsAmountPercentage)
+                                        {
+                                            if (charge.Amount == null)
+                                                charge.Amount = 0;
+
+                                            amount = (float)(((charge.Amount) / 100 * hotel.Amount) * multiplier); // Fix #1
+                                        }
+                                        else
+                                        {
+                                            amount = (float)(charge.Amount ?? 0) * multiplier;
+                                        }
+
+                                        // Fix #3 - Per Night multiplies by nights, Per Stay is already a flat total
+                                        if (charge.SurChargeType.AccommodationPeriodType == (int)AccommodationPeriodType.Night && !charge.IsAmountPercentage)
+                                        {
+                                            amount *= totalNights;
+                                        }
+
+                                        surcharge += amount ?? 0;
+                                    } *@
+                                }
+
+                                <div class="text-22 lh-12 fw-600 mt-5">
+                                                        @hotel.Currency @((int)Math.Round(
+                                                        ((decimal)(hotel.Amount + (double)surcharge)) / (decimal)nights,
+                                                MidpointRounding.AwayFromZero))
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-22 lh-12 fw-600 mt-5"> @hotel.Currency @hotel.Amount </div>
+                            }
+                            <div class="text-14 text-light-1 mt-5"> per Night</div>
+
+
+                            <a href="@detailUrl" target="_blank" class="button -md -dark-1 bg-blue-1 text-white mt-24">
+                                See Availability <div class="icon-arrow-top-right ml-15"></div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+}
+else
+{
+   <input type="hidden" id="endOfData" value="true" /> 
+}

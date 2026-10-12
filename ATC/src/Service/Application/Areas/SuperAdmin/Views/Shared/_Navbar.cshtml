@@ -1,0 +1,582 @@
+﻿<div class="scroll-sidebar">
+    <nav class="sidebar-nav">
+        <ul id="sidebarnav">
+            <li class="sidebar-item">
+                <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Dashboard")" aria-expanded="false">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span class="hide-menu">
+                        Dashboard
+                    </span>
+                </a>
+            </li>
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Master)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="fas fa-brain"></i><span class="hide-menu">
+                            Master
+                        </span>
+                    </a>
+
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <span class="hide-menu">Hotel</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse two-level">
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "HotelChain", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Chain
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "HotelSubChain", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Sub-chain
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "Property", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Property
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "Amenities", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Amenities
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "Facilities", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Facilities
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "PhotoCategory", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Photo Category
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "ContactType", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Contact-Type
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "CancellationPolicy", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Cancellation Policy
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "MealType", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Meal Type
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "RestrictionType", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Restriction Type
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "SurChargeType", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            SurCharge Type
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <span class="hide-menu">Room</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse two-level">
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "RoomAmenities", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Amenities
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "RoomFacilities", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Facilities
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "RoomAttribute", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Attribute
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "RoomPhoto", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Photo
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "BeddingType", new { area = "SuperAdmin" })" class="sidebar-link sublink">
+                                        <i class="fa fa-dumbbell"></i>
+                                        <span class="hide-menu">
+                                            Bedding
+                                        </span>
+                                    </a>
+                                </li>
+                                @* <li class="sidebar-item">
+                                <a href="@Url.Action("Index","RoomType",new{ area="SuperAdmin"})" class="sidebar-link">
+                                <i class="fa-solid fa-person-shelter"></i>
+                                <span class="hide-menu">
+                                Room Type
+                                </span>
+                                </a>
+                                </li> *@
+
+                                @* <li class="sidebar-item">
+                                <a href="@Url.Action("Index","ClientType",new{ area="SuperAdmin"})" class="sidebar-link">
+                                <i class="fa-solid fa-person"></i>
+                                <span class="hide-menu">
+                                Client Type
+                                </span>
+                                </a>
+                                </li> *@
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <span class="hide-menu">Package</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse two-level">
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "Activities", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Activity
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <span class="hide-menu">Transfer</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse two-level">
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "Category", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Category
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "SubCategory", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Sub-Category
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "VehicleType", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Vehicle Type
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "TransferPlace", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Place
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="@Url.Action("Index", "TransferZone", new { area = "SuperAdmin" })" class="sidebar-link">
+                                        <i class="fa fa-bath"></i>
+                                        <span class="hide-menu">
+                                            Zone
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "BoardBasis", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-egg"></i>
+                                <span class="hide-menu">
+                                    Board Basis
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "EBank", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                                <span class="hide-menu">
+                                    EBank
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            }
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Master)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="fa-solid fa-box"></i>
+                        <span class="hide-menu">
+                            Package
+                        </span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "StaticPackage", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-box"></i>
+                                <span class="hide-menu">
+                                    Static Package
+                                </span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+            }
+            <li class="sidebar-item">
+                <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "TransferDetail", new { area = "SuperAdmin" })" aria-expanded="false">
+                    <i class="fa-solid fa-truck"></i>
+                    <span class="hide-menu">
+                        Transfer
+                    </span>
+                </a>
+            </li>
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Hotel)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Hotel", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-solid fa-hotel "></i>
+                        <span class="hide-menu">
+                            Hotel
+                        </span>
+                    </a>
+                </li>
+            }
+            <li class="sidebar-item">
+                <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Coupon", new { area = "SuperAdmin" })" aria-expanded="false">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span class="hide-menu">
+                        Coupon
+                    </span>
+                </a>
+            </li>
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelTransaction))
+                        || User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.UserTransaction)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark"
+                       href="javascript:void(0)"
+                       aria-expanded="false">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span class="hide-menu">
+                            Transactions
+                        </span>
+                    </a>
+                    <ul aria-expanded="false"
+                        class="collapse first-level">
+                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelTransaction)))
+                        {
+                            <li class="sidebar-item">
+                                <a href="@Url.Action("Hotel", "Transactions", new { area = "SuperAdmin" })" class="sidebar-link">
+                                    <i class="fa-solid fa-hotel"></i>
+                                    <span class="hide-menu">
+                                        Hotel
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.UserTransaction)))
+                        {
+                            <li class="sidebar-item">
+                                <a href="@Url.Action("User", "Transactions", new { area = "SuperAdmin" })" class="sidebar-link">
+                                    <i class="fa-solid fa-user"></i>
+                                    <span class="hide-menu">
+                                        Booking
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.UserTransaction)))
+                        {
+                            <li class="sidebar-item">
+                                <a href="@Url.Action("Loyalty", "Transactions", new { area = "SuperAdmin" })" class="sidebar-link">
+                                    <i class="fa-solid fa-user"></i>
+                                    <span class="hide-menu">
+                                        Loyalty
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+            }
+
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.TourGuide)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Tour", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fas fa-glass-cheers"></i>
+                        <span class="hide-menu">
+                            Guide & Tour
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.PopDestination)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "PopDestination", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-solid fa-fire"></i>
+                        <span class="hide-menu">
+                            Popular Destination
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Blog)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Blog", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-brands fa-blogger"></i>
+                        <span class="hide-menu">
+                            Blog
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.DynamicPage)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "DynamicPage", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-regular fa-file"></i>
+                        <span class="hide-menu">
+                            Pages
+                        </span>
+                    </a>
+                </li>
+            }
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Roles)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "Role", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span class="hide-menu">
+                            Role
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.User)))
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark" href="@Url.Action("Index", "User", new { area = "SuperAdmin" })" aria-expanded="false">
+                        <i class="fa-solid fa-user"></i>
+                        <span class="hide-menu">
+                            User
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+
+
+            @if (User.IsSuperAdmin())
+            {
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark"
+                       href="javascript:void(0)"
+                       aria-expanded="false">
+                        <i class="fa-solid fa-gears "></i><span class="hide-menu">
+                            Setting
+                        </span>
+                    </a>
+                    <ul aria-expanded="false"
+                        class="collapse first-level">
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "ExternalSurcharge", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-globe"></i>
+                                <span class="hide-menu">
+                                    External Surcharge
+                                </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "HotelSupplierSetting", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-globe"></i>
+                                <span class="hide-menu">
+                                    Hotel Supplier Settings
+                                </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "HotelPaymentConfig", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-globe"></i>
+                                <span class="hide-menu">
+                                    Payment
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "HotelCommission", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-comment-dollar"></i>
+                                <span class="hide-menu">
+                                    Commission
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "GlobalSetting", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-globe"></i>
+                                <span class="hide-menu">
+                                    Global
+                                </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Index", "CurrencyRate", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fas fa-globe"></i>
+                                <span class="hide-menu">
+                                    Currency Rates
+                                </span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark"
+                       href="javascript:void(0)" aria-expanded="false">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span class="hide-menu">
+                            Region
+                        </span>
+                    </a>
+                    <ul aria-expanded="false"
+                        class="collapse first-level">
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("Country", "Region", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-flag"></i>
+                                <span class="hide-menu">
+                                    Country
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("State", "Region", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span class="hide-menu">
+                                    State
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("City", "Region", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span class="hide-menu">
+                                    City
+                                </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="@Url.Action("TPCountry", "Region", new { area = "SuperAdmin" })" class="sidebar-link">
+                                <i class="fa-solid fa-flag"></i>
+                                <span class="hide-menu">
+                                    Travel Affiliate Countries
+                                </span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+            }
+
+
+            <li class="sidebar-item">
+                <a class="sidebar-link waves-effect waves-dark sidebar-link"
+                   href="@Url.Action("Logout", "Account", new { area = "" })"
+                   aria-expanded="false">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i><span class="hide-menu">
+                        Log Out
+                    </span>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,154 @@
+﻿@model List<SurChargeDetailModel>
+@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.Surcharge
+@using Application.ServiceExtension.HtmlFormExtension
+@inject IUtilitiesService utilitiesService
+
+
+@{
+    SurChargeDetailModel data = Model.FirstOrDefault();
+}
+
+<div id="update-surcharge" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Update Surcharge
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">Close</button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="hotelsurchargeSelectedUpdateForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Id" id="@data.Id" value="@data.Id">
+                    <input type="hidden" name="SelectedDays" id="SelectedDays">
+                    <input type="hidden" name="Name" id="@data.Name" value="@data.Name">
+                    <input type="hidden" name="RatePlanId" id="@data.RatePlanId" value="@data.RatePlanId">
+                    <div class="row">
+                        <h3> Apply to Room categories</h3>
+                        <div class="m-lg-0 row ">
+                            @if (Model.Any())
+                            {
+                                foreach (var ids in Model)
+                                {
+                                    <input type="hidden" name="Ids" id="@ids.Id" value="@ids.Id">
+                                }
+
+                                foreach (var room in data.RoomTypeList)
+                                {
+                                    var hasMatchingRoomType = Model.Any(x => x.HotelRoomTypeId == room.Id);
+                                    <div class="col-md-3">
+                                        <div class="row">
+                                            <input type="checkbox" name="popup_@room.Name" id="popup_@room.Id" class="material-inputs filled-in chk-col-light-blue room-checkbox" @(hasMatchingRoomType ? "checked" : "")>
+                                            <label for="popup_@room.Id">@room.Name</label>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                        </div>
+
+                        <div class="mt-lg-3 row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <input type="hidden" name="SelectedDays" id="SelectedDays">
+                                    <div class="col-md-6">
+                                        <label>Start Date*</label>
+                                        <div class="input-group">
+                                            <input class="form-control date-pick" data-val="true" data-val-required="The StartDate field is required." id="StartDate" name="StartDate"
+                                                   placeholder="Start Date" type="text" value="@data.StartDate">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar-days"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>End Date*</label>
+                                        <div class="input-group">
+                                            <input class="form-control date-pick" data-val="true" data-val-required="The EndDate field is required."
+                                                   id="EndDate" name="EndDate" placeholder="End Date" type="text" value="@data.EndDate">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar-days"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row mt-4">
+                                    @await Html.PartialAsync("~/Views/Shared/_daysCheckboxPartial.cshtml", RatePlanType.SurChargePopup)
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <input type="hidden" name="SelectedDays" id="SelectedDays">
+                            <div class="col-md-6 mt-3">
+                                <label>Surcharge Name</label>
+                                <div class="input-group">
+                                    <input class="form-control" id="Name" name="Name" placeholder="Surcharge Name" type="text" value="@data.Name" disabled>
+                                </div>
+                                <span asp-validation-for="@data.Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label>Surcharge Type</label>
+                                <div class="input-group">
+                                    @Html.DropDownList("SurChargeTypeId", new SelectList(data.SurchargeTypeList, "Id", "Name"), new { @class = "form-control", @id = "surchargeType" })
+
+                                </div>
+                                <span asp-validation-for="@data.SurChargeTypeId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mt-3">
+                                <label>Amount</label>
+                                <div class="input-group">
+                                    <input class="form-control" id="Amount" name="Amount" placeholder="Amount" type="text" value="@data.Amount">
+                                    <div class="input-group-addon">
+                                        @Html.DropDownList("IsAmountPercentage", utilitiesService.MarkupDropdown(), new { @class = "form-control form-select addon-dropdown" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label>Charge For</label>
+                                <div class="input-group">
+                                    @Html.EnumDropDownList("ChargeFor", data.ChargeFor, "Select Penalty Type", new { @class = "form-select", disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="pt-3 row">
+                        <div class="col-sm-6">
+                            <button class="btn btn-info waves-effect" type="button" onclick="showRatePlanList()">
+                                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                                Back
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-end col-sm-6">
+                            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateSurCharge)))
+                            {
+                                <button class="btn btn-info waves-effect" type="button" id="submitsurchargeSelectedUpdateButton">
+                                    Save Changes
+                                    <div class="icon-arrow-top-right ml-15"></div>
+                                </button>
+
+                            }
+                        </div>
+                    </div>
+                </formhelper>
+            </div>
+
+        </div>
+    </div>
+</div>

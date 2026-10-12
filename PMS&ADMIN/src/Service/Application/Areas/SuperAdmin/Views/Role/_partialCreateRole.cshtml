@@ -1,0 +1,61 @@
+﻿@using Application.Models.SuperAdmin.Authorization.RoleModel
+@model RoleListDto
+@{
+    Layout = null;
+}
+<div id="add-Role" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Create Amenities
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="createRoleFrom" method="post" asp-action="/SuperAdmin/Role/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label>Name</label>
+                                <input type="text" asp-for="Name" class="form-control" placeholder="Role Name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check form-switch mt-4 pt-2">
+                                    <input type="checkbox" asp-for="IsShowAdminSidebar" class="form-check-input" />
+                                    <label for="IsShowAdminSidebar">Show Admin Sidebar</label>
+                                </div>
+                            </div>                            
+                            <div class="col-md-3">
+                                <div class="form-check form-switch mt-4 pt-2">
+                                    <input type="checkbox" asp-for="IsHotelUser" class="form-check-input" />
+                                    <label for="IsHotelUser">Hotel user?</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check form-switch mt-4 pt-2">
+                                    <input type="checkbox" asp-for="IsFrontDesk" class="form-check-input" />
+                                    <label for="IsFrontDesk">Front Desk user?</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Description" class="form-control" placeholder="Description" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="createRoleButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿@using Application.Enum
+@model int
+@{
+    var hotelName = ViewData["HotelName"];
+    var selected = (DetailSidebar)Model;
+    var hotelUrl = Url.Action("Edit", "Hotel", new { hotelId = ViewData["HotelId"] });
+    var hotelRoomUrl = Url.Action("Index", "HotelRoom", new { hotelId = ViewData["HotelId"] });
+    var photosUrl = Url.Action("HotelPhotos", "Hotel", new { hotelId = ViewData["HotelId"] });
+    var ratesUrl = Url.Action("Index", "HotelRate", new { hotelId = ViewData["HotelId"] });
+    var groupUrl = Url.Action("Index", "CountryGroup", new { hotelId = ViewData["HotelId"] });
+    var selfBookingUrl = Url.Action("Booking", "Hotel", new { hotelId = ViewData["HotelId"] });
+}
+
+<div class="left-part list-of-tasks">
+    <a class="ti-menu ti-close  btn btn-success show-left-part d-block d-md-none" href="javascript:void(0)"></a>
+    <div class="scrollable" style="height: 100%">
+        <ul class="list-group">
+            <li>
+                <small class=" p-3 d-block text-uppercase text-dark font-weight-medium">Hotel: @hotelName</small>
+            </li>
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Hotel)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.Master ? "active" : "")" id="v-pills-master-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.Master ? "#hotelMasterConfigs" : hotelUrl)"
+                    role="tab" aria-controls="hotelMasterConfigs">
+                    <a href="@(selected == DetailSidebar.Master ? "javascript:void(0)" : hotelUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-master-important">
+                        <i class="fa-solid fa-gear me-2"></i> Master
+                    </a>
+                </li>
+            }
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelRoom)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.Room ? " active" : "")" id="v-pills-room-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.Room ? " #hotelRoomConfigs" :hotelRoomUrl)"
+                    role="tab" aria-controls="roomConfigs" aria-selected="false">
+                    <a href="@(selected == DetailSidebar.Room ? "javascript:void(0)" : hotelRoomUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-room-important">
+                        <i class="fa-solid fa-tent me-2"></i> Room
+                    </a>
+                </li>
+            }
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.CountryGroup)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.CountryGroup ? " active" : "")" id="v-pills-group-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.CountryGroup ? " #countryGroupConfigs" : groupUrl)"
+                    role="tab" aria-controls="groupConfigs" aria-selected="false">
+                    <a href="@(selected == DetailSidebar.CountryGroup ? "javascript:void(0)" : groupUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-photos-important">
+                        <i class="fa-solid fa-photo-film me-2"></i> Country Group
+                    </a>
+                </li>
+            }
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelPhotos)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.Photos ? " active" : "")" id="v-pills-photo-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.Photos ? " #hotelPhotosConfigs" : photosUrl)"
+                    role="tab" aria-controls="photosConfigs" aria-selected="false">
+                    <a href="@(selected == DetailSidebar.Photos ? "javascript:void(0)" : photosUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-photos-important">
+                        <i class="fa-solid fa-photo-film me-2"></i> Gallery
+                    </a>
+                </li>
+
+            }
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelRate)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.Rate ? " active" : "")" id="v-pills-rate-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.Rate ? " #hotelRateConfigs" : ratesUrl)" role="tab" aria-controls="rateConfigs" aria-selected="false">
+                    <a href="@(selected == DetailSidebar.Rate ? "javascript:void(0)" : ratesUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-rate-important">
+                        <i class="fa-solid fa-sack-dollar me-2"></i> Rate
+                    </a>
+                </li>
+            }
+            @* @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.SelfBooking)))
+            {
+                <li class="list-group-item p-0 border-0 nav-link @(selected == DetailSidebar.SelfBooking ? " active" : "")" id="v-pills-rate-tab" data-bs-toggle="pill"
+                    href="@(selected == DetailSidebar.SelfBooking ? " #hotelRateConfigs" : selfBookingUrl)" role="tab" aria-controls="rateConfigs" aria-selected="false">
+                    <a href="@(selected == DetailSidebar.SelfBooking ? "javascript:void(0)" : selfBookingUrl)"
+                       class="todo-link p-3 d-flex align-items-center" id="hotel-rate-important">
+                        <i class="fa-solid fa-cart-plus me-2"></i> Walk-In Booking
+                    </a>
+                </li>
+            } *@
+
+        </ul>
+    </div>
+</div>

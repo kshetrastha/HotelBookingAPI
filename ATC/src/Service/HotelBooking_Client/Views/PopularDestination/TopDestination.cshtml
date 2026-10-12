@@ -1,0 +1,65 @@
+﻿@using HotelBooking_Client.Models.Destination
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model List<TopDestinationViewModel>
+@{
+    string dateRange = DateTime.Now.MMDDYYYYFormat() + "-" + DateTime.Now.AddDays(1).MMDDYYYYFormat();
+    var dataCount = Model.Count;
+    // 1 and 3
+}
+<div data-anim-wrap class="container">
+    <div class="row justify-center text-center">
+        <div class="col-auto">
+            <div class="sectionTitle -md">
+                <h2 class="sectionTitle__title">Top Destinations</h2>
+                <p class=" sectionTitle__text mt-5 sm:mt-0">These popular destinations have a lot to offer</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row y-gap-40 justify-between pt-40 sm:pt-20">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var isLargeImage = i == 1 || i == 3;
+            var city = Model[i].City;
+            var searchURL = Url.Action("SearchHotel", "Hotel", new { adult = 2, room = 1, DateRange = dateRange, City = city, SearchKey = city, });
+
+            <div class="@(isLargeImage ? "col-xl-6" : "col-xl-3") col-md-4 col-sm-6">
+                <a href="@searchURL" class="citiesCard -type-3 d-block rounded-4 @(isLargeImage ? "h-full" : "")">
+                    <div class="citiesCard__image @(isLargeImage ? "" : "ratio ratio-1:1")">
+                        <img class="img-ratio js-lazy" data-src="@Model[i].FileURL" src="@Model[i].FileURL" alt="image">
+                    </div>
+
+                    <div class="citiesCard__content px-30 py-30">
+                        <h4 class="text-26 fw-600 text-white">@city</h4>
+                        @* <div class="text-15 text-white">514 properties</div> *@
+                    </div>
+                </a>
+            </div>
+        }
+        @if (dataCount < 6)
+        {
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var toalDisplayed = i + dataCount;
+                if ((toalDisplayed + 1) < 6)
+                {
+                    var isLargeImage = toalDisplayed == 1 || toalDisplayed == 3;
+                    var hotelName = Model[i].HotelName;
+                    var searchURL = Url.Action("Detail", "Hotel", new { adult = 2, room = 1, DateRange = dateRange, HotelId = Model[i].HotelDetailsId });
+
+                    <div data-anim-child="slide-up delay-@(toalDisplayed + 3)" class="@(isLargeImage ? "col-xl-6" : "col-xl-3") col-md-4 col-sm-6">
+                        <a href="@searchURL" class="citiesCard -type-3 d-block rounded-4 @(isLargeImage ? "h-full" : "")">
+                            <div class="citiesCard__image @(isLargeImage ? "" : "ratio ratio-1:1")">
+                                <img class="img-ratio js-lazy" data-src="@Model[i].FileURL" src="@Model[i].FileURL" alt="image">
+                            </div>
+                            <div class="citiesCard__content px-30 py-30">
+                                <h4 class="text-26 fw-600 text-white">@hotelName</h4>
+                                @* <div class="text-15 text-white">514 properties</div> *@
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+        }
+    </div>
+</div>

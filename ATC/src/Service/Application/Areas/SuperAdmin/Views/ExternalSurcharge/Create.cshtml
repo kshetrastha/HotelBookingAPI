@@ -1,0 +1,144 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.ExternalHotelSurcharges
+@using Application.Repository.Common
+@inject IUtilitiesService utilitiesService
+@model CreateExternalSurchargeModel
+@{
+    ViewData["Title"] = "Surcharge";
+}
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">External Hotel Surcharge</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">External Surcharge</li>
+        </ol>
+    </div>
+</div>
+<div class="container-fluid" id="dataListContainer">
+    <div class="card">
+        <div class="card-body">
+            <formhelper id="hotelSurchargeForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="SelectedDays" id="SelectedDays">
+                @Html.HiddenFor(x => x.Id)
+                <div class="row">
+                    <h3> Apply to Room categories</h3>
+                    <div class="m-lg-0 row ">
+                        @if (Model.RoomTypeList != null && Model.RoomTypeList.Any())
+                        {
+                            foreach (var room in Model.RoomTypeList)
+                            {
+                                <div class="col-md-2">
+                                    <div class="row">
+                                        <input type="checkbox" name="@room.Text" id="@room.Value" class="material-inputs filled-in chk-col-light-blue room-checkbox">
+                                        <label for="@room.Value">@room.Text</label>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <div class="mt-lg-5 row">
+                        <div class="col-md-5">
+                            <div class="row">
+                                <input type="hidden" name="SelectedDays" id="SelectedDays">
+                                <div class="col-md-6">
+                                    <label>Start Date*</label>
+                                    <div class="input-group">
+                                        <input class="form-control date-pick" data-val="true" data-val-required="The StartDate field is required." id="StartDate" name="StartDate"
+                                               placeholder="Start Date" type="text" value="@Model.StartDate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar-days"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>End Date*</label>
+                                    <div class="input-group">
+                                        <input class="form-control date-pick" data-val="true" data-val-required="The EndDate field is required."
+                                               id="EndDate" name="EndDate" placeholder="End Date" type="text" value="@Model.EndDate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar-days"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="row mt-4">
+                                @await Html.PartialAsync("~/Views/Shared/_daysCheckboxPartial.cshtml", RatePlanType.SurCharge)
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <input type="hidden" name="SelectedDays" id="SelectedDays">
+                        <div class="col-md-6 mt-3">
+                            <label>Surcharge Name</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="Name" class="form-control" placeholder="Surcharge Name" />
+                            </div>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label>Surcharge Type</label>
+                            <div class="input-group">
+                                @Html.DropDownListFor(model => model.SurChargeTypeId, new SelectList(Model.SurchargeTypeList, "Id", "Name"), new { @class = "form-control" })
+                            </div>
+                            <span asp-validation-for="SurChargeTypeId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mt-3">
+                            <label>Amount</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="Amount" class="form-control currency-amoun" placeholder="Amount" />
+                                <div class="input-group-addon">
+                                    @Html.DropDownListFor(m => m.IsAmountPercentage, utilitiesService.MarkupDropdown(), new { @class = "form-control form-select addon-dropdown" })
+                                </div>
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+                        
+                    </div>
+
+                </div>
+
+                <div class="pt-3 row">
+                    <div class="col-sm-6">
+                       
+                    </div>
+                    <div class="d-flex justify-content-end col-sm-6">
+                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateSurCharge)))
+                        {
+                            <button class="btn btn-info waves-effect" type="button" id="submitSurchargeButton">
+                                Save Changes
+                                <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </formhelper>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script src="~/pagescript/superadmin/externalsurcharge/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var surCharge = new SurCharge();
+            surCharge.init();
+        });
+    </script>
+}

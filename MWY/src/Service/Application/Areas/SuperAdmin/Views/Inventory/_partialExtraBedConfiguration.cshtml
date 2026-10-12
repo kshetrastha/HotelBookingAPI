@@ -1,0 +1,71 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomInventory
+@model InventoryDto
+
+
+<h2 class="accordion-header" id="extraBedContainer">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#extraBedCollapse" aria-expanded="false" aria-controls="extraBedCollapse">
+        Extra bed configuration
+    </button>
+</h2>
+<div id="extraBedCollapse" class="accordion-collapse collapse show" aria-labelledby="extraBedContainer" data-bs-parent="#InventoryAccordion">
+    <div class="accordion-body">
+        <div class="table-responsive">
+            <div>
+                <span asp-validation-for="InventoryConfiguration" class="text-danger"></span>
+            </div>
+            <table class="table customize-table table-hover mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:20%"></th>
+                        <th style="width:10%">Adult</th>
+                        <th style="width:10%">AdultEB</th>
+                        <th style="width:10%">Child</th>
+                        <th style="width:10%">ChildEB</th>
+                        <th>
+                            <button type="button" class="btn btn-info m-t-10 addNewInventoryConfiguration" @* onclick="addNewInventoryConfiguration() *@">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="hotelRoomInventoryConfiguration">
+                    @if (Model.InventoryConfiguration.Any())
+                    {
+                        for (int i = 0; i < Model.InventoryConfiguration.Count(); i++)
+                        {
+                            <tr id="Added_data_@Model.InventoryConfiguration[i].Id">
+                                <td></td>
+                                @Html.HiddenFor(x => x.InventoryConfiguration[i].Id)
+                                @Html.HiddenFor(x => x.InventoryConfiguration[i].BeddingRoomTypeMatrixId)
+                                <td>
+                                    <input name="InventoryConfiguration[@i].Adult" type="text" class="form-control" value="@Model.InventoryConfiguration[i].Adult">
+                                </td>
+                                <td>
+                                    <input class="form-control AdultEB" type="text" name="InventoryConfiguration[@i].AdultEB" id="InventoryConfiguration_[@i]__AdultEB" autocomplete="off"
+                                           value="@Model.InventoryConfiguration[i].AdultEB" @(Model.IsExtraBed ? "" : "readonly") />
+                                </td>
+                                <td>
+                                    <input name="InventoryConfiguration[@i].Child" type="text" class="form-control" value="@Model.InventoryConfiguration[i].Child">
+                                </td>
+                                <td>
+                                    <input class="form-control ChildEB" type="text" name="InventoryConfiguration[@i].ChildEB" id="InventoryConfiguration_[@i]__ChildEB" autocomplete="off"
+                                           value="@Model.InventoryConfiguration[i].ChildEB" @(Model.IsExtraBed ? "" : "readonly") />
+
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="RemoveHotelConfiguration('#Added_data_@Model.InventoryConfiguration[i].Id','@Model.InventoryConfiguration[i].Id')">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+

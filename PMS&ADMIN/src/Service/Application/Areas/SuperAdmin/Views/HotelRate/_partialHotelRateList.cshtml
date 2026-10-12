@@ -1,0 +1,86 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@model List<RatePlanListModel>
+@{
+    Layout = null;
+}
+<div class="row">
+
+    <div class="d-flex justify-content-end">
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.HotelRate)))
+        {
+            <button type="button" class="btn btn-info btn-rounded m-t-10 mb-0" onclick="openRatePlanCreateModel()">
+                Add Rate Plan
+            </button>
+        }
+    </div>
+</div>
+<div class="tab-content border mt-2 bg-white">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-hover mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @item.Code
+                                    </td>
+                                    <td>
+                                        @item.Name
+                                    </td>
+                                    <td>
+                                        @item.StartDate
+                                    </td>
+                                    <td>
+                                        @item.EndDate
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRate)))
+                                                {
+                                                    <li>
+                                                        <a href="javascript:void(0);" onclick="editHotelRatePlanDetails('@item.Id')"
+                                                           class="btn btn-light-primary dropdown-item">
+                                                            Edit
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="text-center" colspan="4">Rate plan not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

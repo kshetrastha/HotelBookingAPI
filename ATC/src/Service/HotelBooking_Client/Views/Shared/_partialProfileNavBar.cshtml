@@ -1,0 +1,132 @@
+﻿@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@{
+    var useNormal = (string?)ViewData["UserNormalHeader"];
+    string data_bg = "bg-dark-1";
+    string data_class = "header js-header";
+    string checkInDate = DateTime.Now.MMDDYYYYFormat();
+    string dateRange = DateTime.Now.MMDDYYYYFormat() + "-" + DateTime.Now.AddDays(1).MMDDYYYYFormat();
+    if (!string.IsNullOrWhiteSpace(useNormal))
+    {
+        data_bg = "";
+        data_class = "header bg-dark-3 js-header";
+    }
+    bool isLoggedIn = User?.Identity?.IsAuthenticated ?? false;
+}
+<div class="header-margin"></div>
+
+<header data-add-bg="@data_bg" class="@data_class" data-x="header" data-x-toggle="is-menu-opened">
+    <div data-anim="fade" class="header__container container-fluid container-fluid--alternate">
+        <div class="row justify-between items-center">
+            <div class="col-auto">
+                <div class="d-flex items-center">
+                    <a href="/" class="header-logo mr-20" data-x="header-logo" data-x-toggle="is-logo-dark">
+                        <img src="~/assets/img/logo.svg" alt="logo icon">
+                        <img src="~/assets/img/logo.svg" alt="logo icon">
+                    </a>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex items-center">
+                    <button data-x-click="dashboard">
+                        <i class="icon-menu-2 text-20  text-white"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-auto">
+                <div class="d-flex items-center">
+
+                    <div class="header-menu " data-x="mobile-menu" data-x-toggle="is-menu-active">
+                        <div class="mobile-overlay"></div>
+
+                        <div class="header-menu__content">
+                            <div class="mobile-bg js-mobile-bg"></div>
+
+                            <div class="menu js-navList">
+                                <ul class="menu__nav text-white -is-active">
+
+                                   @*  <li>
+                                        <a href="/">
+                                            Home
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("SearchHotel","Hotel", new{adult=2, room=1, DateRange=dateRange})">
+                                            Hotels
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("Index", "Package", new { adult = 2, room = 1, checkInDate = checkInDate })">
+                                            Package
+                                        </a>
+                                    </li> *@
+                                  
+                                   @*  <li>
+                                        <a href="/Tour/Index">
+                                            Guide Tips
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Blog/Index">
+                                            Blog
+                                        </a>
+                                    </li> *@
+
+                                   @* 
+                                    <li class="menu-item-has-children">
+                                        <a data-barba href="">
+                                            <span class="mr-10">About MWY</span>
+                                            <i class="icon icon-chevron-sm-down"></i>
+                                        </a>
+
+                                        <ul class="subnav">
+                                            <li class="subnav__backBtn js-nav-list-back">
+                                                <a href="#"><i class="icon icon-chevron-sm-down"></i> About Us</a>
+                                            </li>
+
+                                            <li><a href="@Url.Action("AboutUs","Home")">About Us</a></li>
+                                        </ul>
+                                    </li> *@
+
+                                    @if (isLoggedIn)
+                                    {
+                                        <li>
+                                            Loyalty (@User?.GetLoyaltyPoint())
+                                        </li>
+                                        <li class="menu-item-has-children ml-20">
+                                            <a data-barba href="login.html"> <span class="mr-10"><i class="icon-user text-18"></i> Account</span></a>
+                                            <ul class="subnav acount-subnav">
+                                                <li class="subnav__backBtn js-nav-list-back">
+                                                    <a href="#"><i class="icon icon-chevron-sm-down"></i> Account</a>
+                                                </li>
+                                                @* <li><a href="#">My account</a></li> *@
+                                                <li><a href="@Url.Action("Index","UserProfile")">Profile</a></li>
+                                                @* <li><a href="#">Setting</a></li> *@
+                                                <li><a href="@Url.Action("LogOut","Account")">Logout</a></li>
+
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+
+                            <div class="mobile-footer px-20 py-20 border-top-light js-mobile-footer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-none xl:d-flex x-gap-20 items-center pl-30 text-white" data-x="header-mobile-icons" data-x-toggle="text-white">
+                        <div>
+                            <button class="d-flex items-center icon-menu text-inherit text-20"
+                                    data-x-click="html, header, header-logo, header-mobile-icons, mobile-menu">
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</header>

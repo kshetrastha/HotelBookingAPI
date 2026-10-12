@@ -1,0 +1,15 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+    ViewData["UserNormalHeader"] = "No";
+}
+
+<div class="error-box">
+    <div class="error-body text-center">
+        <img src="~/assets/img/error-image.svg" width="400px" alt="404 error">
+        <h1 class="error-title">@((int)Model.StatusCode)</h1>
+        <h4 class="text-muted mt-4 mb-4">
+            @Model.Message
+        </h4>
+    </div>
+</div>

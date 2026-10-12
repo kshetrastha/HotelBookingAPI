@@ -1,0 +1,69 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.GlobalSetting.PaymentConfig
+@model PaymentConfigCreateModel
+
+<div id="createDataModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Create Payment Config
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="createFrom" method="post" asp-action="/SuperAdmin/HotelPaymentConfig/Create" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label>Hotel</label>
+                        <div class="col-md-12 mb-3">
+                            @Html.DropDownListFor(m => m.HotelDetailsId, Model.HoteList, new { @class = "form-control" })
+                            <span asp-validation-for="HotelDetailsId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bank</label>
+                        <div class="col-md-12 mb-3">
+                            @Html.DropDownListFor(m => m.EBankCodeId, Model.EBankList, new { @class = "form-control" })
+                            <span asp-validation-for="EBankCodeId" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Type</label>
+                        <div class="col-md-12 mb-3">
+                            @Html.DropDownListFor(m => m.AccountType, Html.GetEnumSelectList<SenangAccountType>(), new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Name" class="form-control" placeholder="Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="AccountNumber" class="form-control" placeholder="Account Number" />
+                            <span asp-validation-for="AccountNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Email" class="form-control" placeholder="Email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                </formhelper>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="createButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

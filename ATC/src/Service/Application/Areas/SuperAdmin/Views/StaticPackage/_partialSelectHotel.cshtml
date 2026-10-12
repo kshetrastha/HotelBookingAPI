@@ -1,0 +1,11 @@
+﻿@using Application.Models.SuperAdmin.Hotel.Common
+@model List<HotelDropdownWithSelection>
+
+@foreach (var item in Model)
+{
+    <div class="form-check form-check-inline">
+        <input class="form-check-input primary check-outline outline-primary hotelCheckBoxData" type="checkbox"
+               id="@item.Id" value="@item.Id">
+        <label class="form-check-label" for="@item.Id">@item.Name</label>
+    </div>
+}

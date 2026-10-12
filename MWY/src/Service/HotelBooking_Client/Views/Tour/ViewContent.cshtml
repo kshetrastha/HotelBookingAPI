@@ -1,0 +1,51 @@
+﻿@using HotelBooking_Client.Models.Tour
+@model TourListModel
+
+@{
+    ViewData["Title"] = "Content";
+    ViewData["UserNormalHeader"] = "No";
+}
+<style>
+    .photo-panel {
+        overflow: hidden;
+        margin: 10px;
+    }
+</style>
+<section data-anim="slide-up" class="layout-pt-md">
+    <div class="container">
+        <div class="row y-gap-40 justify-center text-center">
+            <div class="col-auto">
+                <h1 class="text-30 fw-600">@Model.Title</h1>
+                <p style="text-align:center;">@Model.Description</p>
+                <div class="text-15 text-light-1 mt-10">@Model.CreatedDate.ToString("MMM dd yyyy")</div>
+            </div>
+
+            <div class="col-12">
+                <img src="@Model.ImageList[0].FileURL" alt="image" class="col-12 rounded-8">
+            </div>
+        </div>
+    </div>
+</section>
+<section data-anim="slide-up" class="layout-pt-md layout-pb-md">
+    <div class="container" id="tourContent">
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            debounce(
+                $.ajax({
+                    type: 'GET',
+                    dataType: 'html',
+                    url: `/Tour/ContentDetail`,
+                    data: {Id:'@Model.Id'},
+                    success: function (data) {
+                        if (data) {
+                            $('#tourContent').html(data);
+                        }
+                    }
+            }),500);
+        });
+    </script>
+}

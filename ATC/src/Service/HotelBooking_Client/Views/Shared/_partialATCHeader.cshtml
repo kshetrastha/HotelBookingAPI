@@ -1,0 +1,104 @@
+﻿@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@{
+    bool isLoggedIn = User?.Identity?.IsAuthenticated ?? false;
+
+}
+<header class="main-header header-style-two">
+    <div class="header-top">
+        <div class="auto-container">
+            <div class="top-inner">
+                <p>
+                    <i class="icon-1"></i>Open Hours: Mon - Fri 8.00 am - 6.00 pm
+                </p>
+               
+                <ul class="social-links">
+                    @if (isLoggedIn)
+                    {
+                        <li style="color:#f7ac11">
+                            Loyalty (@User?.GetLoyaltyPoint())
+                        </li>
+                        <li><a href="@Url.Action("Index", "UserProfile")">Profile</a></li>
+                        <li><a href="@Url.Action("LogOut", "Account")">Logout</a></li>                        
+                    }
+                    else
+                    {
+
+                        <li>
+                            <a href="/Account/Login"><i class="fa-regular fa-user"></i> Login</a>
+                        </li>
+                        <li>
+                            <a href="/Account/SignUp"><i class="fa-solid fa-user-plus"></i> Register</a>
+                        </li>
+                    }
+
+                    <!-- <li>
+                      <a href="#" ><i class="fab fa-twitter"></i></a>
+                    </li> -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- header-lower -->
+    <div class="header-lower">
+        <div class="auto-container">
+            <div class="outer-box">
+                <figure class="logo-box">
+                    <a href="/">
+                        <img class="lazy-image"
+                             data-src="../../ATCAssets/images/logo.svg"
+                             width="200px"
+                             alt=""
+                             title="" />
+                    </a>
+                </figure>
+                <div class="menu-area">
+                    <!--Mobile Navigation Toggler-->
+                    <div class="mobile-nav-toggler">
+                        <i class="icon-bar"></i>
+                        <i class="icon-bar"></i>
+                        <i class="icon-bar"></i>
+                    </div>
+                    <nav class="main-menu navbar-expand-md navbar-light clearfix">
+                        <div class="collapse navbar-collapse show clearfix"
+                             id="navbarSupportedContent">
+                            <ul class="navigation scroll-nav clearfix">
+                                <li><a href="#">Home</a></li>
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#tour">Tour</a></li>
+                                <li><a href="/flight">Flight</a></li>
+                                <li><a href="#places">Places</a></li>
+                                <li><a href="#events">Events</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--sticky Header-->
+    <div class="sticky-header">
+        <div class="auto-container">
+            <div class="outer-box">
+                <div class="logo-box">
+                    <figure class="logo">
+                        <a href="/">
+                            <img class="lazy-image"
+                                 data-src="../../ATCAssets/images/logo.svg"
+                                 width="150px"
+                                 alt=""
+                                 title="" />
+                        </a>
+                    </figure>
+                </div>
+                <div class="menu-area">
+                    <nav class="main-menu clearfix">
+                        <!--Keep This Empty / Menu will come through Javascript-->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

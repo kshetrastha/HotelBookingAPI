@@ -1,0 +1,70 @@
+﻿@using Application.Areas.SuperAdmin.Model.Common
+@using Application.Enum
+@model HotelRateCommonModal
+@{
+    ViewData["Title"] = "Sur Charge";
+    ViewData["RatePlanId"] = Model.RatePlanId;
+    ViewData["HotelId"] = Model.Id;
+    ViewData["HotelName"] = Model.Name;
+}
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Sur Charge")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Rate)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="hotelRatesConfigs" role="tabpanel" aria-labelledby="hotelRatesConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @await Html.PartialAsync("_partialHotelRateTopBar", (int)RatePlanType.SurCharge)
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="hotelCancellationContainer" role="tabpanel">
+                                    <div id="surChargeAddOrUpdateContainer" class="mt-3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-content border mt-2 p-3 bg-white">
+                                <div class="justify-content-end col-sm-2">
+                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateSurCharge)))
+                                    {
+                                        <button class="btn btn-info waves-effect" type="button" id="editSelectedSurcharge">
+                                            Edit Selected
+                                            <div class="icon-arrow-top-right ml-15"></div>
+                                        </button>
+                                    }
+                                </div>
+                                <div id="hotelSurChargeList" class="mt-2">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelsurcharge/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var surCharge = new SurCharge();
+            surCharge.ratePlanId = '@Model.RatePlanId';
+            surCharge.init();
+        });
+    </script>
+}

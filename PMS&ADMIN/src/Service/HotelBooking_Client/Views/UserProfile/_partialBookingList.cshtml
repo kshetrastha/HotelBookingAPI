@@ -1,0 +1,88 @@
+﻿@using HotelBooking_Client.Models.UserBooking
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@using HotelBooking_Client.ServiceExtension.Helpers
+@model UserBookingPaginationModel
+
+
+<div class="tabs -underline-2 js-tabs">
+    <div class="tabs__content js-tabs-content">
+        <input type="hidden" value="@Model.PaginationSetting.PageSize" id="pageSize" name="pageSize" />
+
+        <div class="tabs__pane -tab-item-1 is-tab-el-active">
+            <div class="overflow-scroll scroll-bar-1">
+                <table class="table-2 -border-bottom col-12">
+                    <thead class="bg-light-2">
+                        <tr>
+                            <th>Booked Date</th>
+                            <th>Service</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Room</th>
+                            <th>Pax</th>
+                            <th>Total</th>
+                            <th>Discount</th>
+                            <th>Paid</th>
+                            <th>Status</th>
+                            <th>Payment Status</th>
+                            <th>Message</th>
+                            @* <th>Action</th> *@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            @foreach (var booking in Model.DataList)
+                            {
+                                <tr>
+                                    <td>@booking.CreatedDate.DDMMYYYYFormat()</td>
+                                    <td>@booking.Service.GetDescription()</td>
+                                    <td>@booking.CheckInDate.DDMMYYYYFormat()</td>
+                                    <td>@booking.CheckOutDate.DDMMYYYYFormat()</td>
+                                    <td>@booking.Room</td>
+                                    <td>
+                                        <p>
+                                            @booking.Adult ADT
+                                        </p>
+                                        <p>
+                                            @booking.Child CHLD
+                                        </p>
+                                    </td>
+
+                                    <td>@booking.Currency @booking.DisplayTotalAmount</td>
+                                    <td> @booking.Currency @booking.DisplayDiscountAmount</td>
+                                    <td>@booking.Currency @booking.DisplayPaidAmount</td>
+                                    <td>@booking.BookingStatus.GetDescription()</td>
+                                    <td>@booking.PaymentStatus.GetDescription()</td>
+                                    <td>@(string.IsNullOrWhiteSpace(booking.Message) ? "N/A" : booking.Message)</td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="15" class="text-center">
+                                    No booking found
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<div class="pt-30">
+    <div class="row justify-between">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage)
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+</div>

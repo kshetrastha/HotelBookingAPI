@@ -1,0 +1,25 @@
+﻿@using Application.Enum
+@{
+    var selected = (HotelRoomTopBar)Model;
+    var inventoryUrl = Url.Action("Index", "Inventory", new { hotelId = ViewData["HotelId"] });
+    var configurationUrl = Url.Action("Index", "HotelRoom", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+}
+
+
+<div class="d-flex p-1 align-items-center justify-content-between">
+    <ul class="nav nav-pills align-items-center border-0" role="tablist">
+        <li class="nav-item">
+            <a id="profile-tab" href="@configurationUrl" @(selected == HotelRoomTopBar.Configuration ? "data-bs-toggle=tab" : "")
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelRoomTopBar.Configuration ? "active" : "")">
+                <span class="font-weight-medium">Room Type</span>
+            </a>
+        </li>  
+        <li class="nav-item">
+            <a id="profile-tab" href="@inventoryUrl" @(selected == HotelRoomTopBar.Inventory ? "data-bs-toggle=tab" : "")
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelRoomTopBar.Inventory ? "active" : "")">
+                <span class="font-weight-medium">Inventory</span>
+            </a>
+        </li>
+    </ul>
+</div>
+

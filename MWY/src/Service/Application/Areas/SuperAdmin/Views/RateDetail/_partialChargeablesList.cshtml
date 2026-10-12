@@ -1,0 +1,69 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.Chargeables
+@using Application.ServiceExtension
+@model List<ChargeablesDto>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-hover mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Amount</th>
+                        <th>Markup</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var chargeable in Model)
+                        {
+                            <tr>
+                                <td>@chargeable.Name</td>
+                                <td>@chargeable.StartDate.FormatDate()</td>
+                                <td>@chargeable.EndDate.FormatDate()</td>
+                                <td>@chargeable.Amount</td>
+                                <td>$@chargeable.Markup</td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            <li>
+                                                <a href="javascript:void(0);" onclick="editChargeablesDetail('@chargeable.Id')"
+                                                   class="btn btn-light-primary dropdown-item">
+                                                    Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" onclick="deleteChargeablesDetail('@chargeable.Id')"
+                                                   class="btn btn-light-primary dropdown-item">
+                                                    Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-center" colspan="5">No chargeables found in this rate plan.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

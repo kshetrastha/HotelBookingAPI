@@ -1,0 +1,9 @@
+﻿@using HotelBooking_Client.Models.DynamicPage
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model DynamicPageDto
+@{
+    ViewData["Title"] = Model.SettingType.GetDescription();
+    ViewData["UserNormalHeader"] = "No";
+}
+
+@Html.Raw(Model.Description)

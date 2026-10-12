@@ -1,0 +1,96 @@
+﻿@using Application.Models.SuperAdmin.Booking.UserBooking
+@model LoyaltyPaginationModel
+
+@{
+    ViewData["Title"] = "Loyalty";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Hotel</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Loyalty</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid h-100" id="dataListContainer">
+    <form method="post" action="@Url.Action("Loyalty","Transactions")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Start Date</label>
+                                        <div class="input-group">
+                                            @Html.DropDownListFor(x => x.HotelDetailsId, Model.HoteList, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Start Date</label>
+                                        <div class="input-group">
+                                            <input class="form-control date-pick" asp-for="StartDate"
+                                                   placeholder="Start Date" type="text" autocomplete="off">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar-days"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label>End Date</label>
+                                        <div class="input-group">
+                                            <input class="form-control date-pick" asp-for="EndDate"
+                                                   placeholder="Start Date" type="text" autocomplete="off">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar-days"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mt-4">
+                                        <button type="button" id="btn-search" class="btn btn-success">
+                                            <i class="fa fa-search"></i>
+                                            Search
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialUserLoyaltyList", Model)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotel/shared.js"></script>
+    <script src="~/pagescript/superadmin/transactions/loyaltylog.js"></script>
+    <script>
+        $(document).ready(function () {
+            var ll = new LoyaltyLog();
+            ll.init();
+        });
+    </script>
+}

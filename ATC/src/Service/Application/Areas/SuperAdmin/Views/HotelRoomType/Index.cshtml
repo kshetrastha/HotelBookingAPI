@@ -1,0 +1,32 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomType
+
+@model List<RoomTypeDto>
+@{
+    ViewData["Title"] = "RoomType";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Room Type</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Room Type</li>
+        </ol>
+    </div>
+</div>        
+
+<div class="container-fluid" id="hotelRoomTypeListContainer">
+    @await Html.PartialAsync("_partialHotelRoomTypeList", Model)
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelRoom/index.js"></script>
+    <script src="~/pagescript/superadmin/hotel/shared.js"></script>
+    <script>
+        $(document).ready(function () {
+            var roomType = new HotelRoomType();
+            roomType.init();
+        });
+    </script>
+}

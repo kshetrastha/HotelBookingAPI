@@ -1,0 +1,48 @@
+﻿@using Application.Models.SuperAdmin.Blog
+@model BlogCreateUpdateModel
+<style>
+    .custom-modal-width {
+        max-width: 80%;
+    }
+
+</style>
+<link href="/css/main.css" rel="stylesheet" id="modalCss" />
+
+<div id="viewContentModel" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog custom-modal-width">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Content
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <section class="layout-pt-md">
+                    <div class="container">
+                        <div class="row y-gap-40 justify-center text-center">
+                            <div class="col-auto">
+                                <h1 class="text-30 fw-600">@Model.Title</h1>
+                                <p>@Model.Description</p>
+                                <div class="text-15 text-light-1 mt-10">@Model.CreatedDate.ToString("MMM dd yyyy")</div>
+                            </div>
+
+                            <div class="col-12">
+                                <img src="@Model.ImageList[0].FileURL" alt="image" class="col-12 rounded-8">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-pt-md layout-pb-md">
+                    <div class="container">
+                        @Html.Raw(Model.Content)
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

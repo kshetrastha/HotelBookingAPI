@@ -1,0 +1,103 @@
+﻿@using Application.Enum
+@model int
+@{
+    var selected = (HotelMasterTopBar)Model;
+    var detailUrl = Url.Action("Edit", "Hotel", new { hotelId = ViewData["HotelId"] });
+    var addressUrl = Url.Action("Index", "HotelAddress", new { hotelId = ViewData["HotelId"] });
+    var facilitiesUrl = Url.Action("Index", "HotelFacilities", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var amenitiesUrl = Url.Action("Index", "HotelAmenities", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var contactUrl = Url.Action("Index", "ContactPerson", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var roomTypeUrl = Url.Action("Master", "HotelRoom", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var configUrl = Url.Action("Index", "HotelConfiguration", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var popularLandmarkUrl = Url.Action("Index", "PopularLandmark", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+    var PaymentUrl = Url.Action("Payment", "HotelConfiguration", new { hotelId = ViewData["HotelId"], ratePlanId = ViewData["RatePlanId"] });
+}
+
+<div class="d-flex p-1 align-items-center justify-content-between">
+    <ul class="nav nav-pills align-items-center border-0" role="tablist">
+
+        <li class="nav-item">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.Hotel)))
+            {
+                <a id="profile-tab" href="@detailUrl" @(selected == HotelMasterTopBar.Detail ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Detail ? "active" : "")">
+                    <span class="font-weight-medium">Detail</span>
+                </a>
+
+            }
+        </li>
+
+        <li class="nav-item">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelConfiguration)))
+            {
+                <a id="location-tab" href="@addressUrl" @(selected == HotelMasterTopBar.Address ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Address ? "active" : "")">
+                    <span class="font-weight-medium">Address</span>
+                </a>
+            }
+        </li>
+
+        <li class="nav-item">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelConfiguration)))
+            {
+                <a id="facilities-tab" href="@facilitiesUrl" @(selected == HotelMasterTopBar.Facilities ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Facilities ? "active" : "")">
+                    <span class="font-weight-medium">Facilities</span>
+                </a>
+            }
+        </li>
+
+        <li class="nav-item">
+
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelConfiguration)))
+            {
+                <a id="amenities-tab" href="@amenitiesUrl" @(selected == HotelMasterTopBar.Amenities ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Amenities ? "active" : "")">
+                    <span class="font-weight-medium">Amenities</span>
+                </a>
+            }
+        </li>
+
+        <li class="nav-item">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelContactPerson)))
+            {
+                <a id="contact-tab" href="@contactUrl" @(selected == HotelMasterTopBar.Contact ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Contact ? "active" : "")">
+                    <span class="font-weight-medium">Contact</span>
+                </a>
+            }
+        </li>
+
+        @* <li class="nav-item">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.View, DefaultResource.HotelRoom)))
+            {
+                <a id="roomConfiguration-tab" href="@roomTypeUrl" @(selected == HotelMasterTopBar.RoomType ? "data-bs-toggle=tab" : "")
+                   class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.RoomType ? "active" : "")">
+                    <span class="font-weight-medium">Room Type</span>
+                </a>
+            }
+        </li> *@
+
+        <li class="nav-item">
+            <a id="roomConfiguration-tab" href="@popularLandmarkUrl" @(selected == HotelMasterTopBar.PopularLandmark ? "data-bs-toggle=tab" : "")
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.PopularLandmark ? "active" : "")" ">
+                <span class="font-weight-medium">Landmark</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a id="configuration-tab" href="@configUrl" @(selected == HotelMasterTopBar.Configuration ? "data-bs-toggle=tab" : "")
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Configuration ? "active" : "")">
+                <span class="font-weight-medium">Configuration</span>
+            </a>
+        </li>
+        
+        <li class="nav-item">
+            <a id="payment-tab" href="@PaymentUrl" @(selected == HotelMasterTopBar.Payment ? "data-bs-toggle=tab" : "")
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 @(selected == HotelMasterTopBar.Payment ? "active" : "")">
+                <span class="font-weight-medium">Payment</span>
+            </a>
+        </li>
+
+    </ul>
+</div>

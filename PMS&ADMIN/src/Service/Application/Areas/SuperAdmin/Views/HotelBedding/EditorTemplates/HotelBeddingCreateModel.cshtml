@@ -1,0 +1,46 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelBedding
+@model HotelBeddingCreateModel
+
+@Html.HiddenFor(x => x.Id)
+@Html.HiddenFor(x => x.BeddingTypeId)
+@Html.HiddenFor(x => x.HotelRoomTypeId)
+<tr>
+    <td>
+        @Model.Name
+    </td>
+    <td>
+        @Html.CheckBoxFor(x => x.IsProvided, new
+            {
+                @class = $"form-check-input Bedding_Provided_{Model.BeddingTypeId}",
+                @onchange = $"Bedding_Provided_Change('{Model.BeddingTypeId}')"
+            })
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.CheckBoxFor(x => x.IsShared, new
+                {
+                    @class = $"form-check-input IsShared_{Model.BeddingTypeId}",
+                })
+        else
+            @Html.CheckBoxFor(x => x.IsShared, new
+                {
+                    @class = $"form-check-input IsShared_{Model.BeddingTypeId}",
+                    disabled = "disabled"
+                })
+
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.TextBoxFor(x => x.Occupancy, new
+                {
+                    @class = $"Occupancy_{Model.BeddingTypeId} form-control"
+                })
+        else
+            @Html.TextBoxFor(x => x.Occupancy, new
+                {
+                    @class = $"Occupancy_{Model.BeddingTypeId} form-control",
+                    disabled = "disabled"
+                })
+        <span asp-validation-for="Occupancy" class="text-danger field-validation-valid"></span>
+    </td>
+</tr>

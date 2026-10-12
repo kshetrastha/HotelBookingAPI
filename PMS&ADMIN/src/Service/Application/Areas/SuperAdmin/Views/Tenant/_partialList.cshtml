@@ -1,0 +1,103 @@
+﻿@using Application.Models.SuperAdmin.Tenant
+@model TenantsModel
+
+
+<div class="row">
+
+    <div class="row mb-3">
+        <div class="col-md-12 ms-auto">
+            <div class="page-size-selector">
+                <a href="@Url.Action("Create", "Tenant")" class="btn btn-info">
+                    Add Tenant
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                       
+                        <tr>
+                            <th class="border-bottom border-top">Name</th>
+                            <th class="border-bottom border-top">Key</th>
+                            <th class="border-bottom border-top">Status</th>
+                            <th class="border-bottom border-top">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>                        
+                                
+                          
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            foreach (var item in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@item.Name</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@item.Key</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input toggle-status" type="checkbox"
+                                                       data-id="@item.Id"
+                                                       @(item.IsActive ? "checked" : "") />
+                                            </div>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+
+                                                <li>
+                                                    <a 
+                                                       class="btn btn-sm btn-outline-primary">
+                                                        Edit
+                                                    </a>
+                                                    <a class="dropdown-item" href="@Url.Action("Update", "Tenant", new { Id = item.Id })"
+                                                 >
+                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="6"> Result not found</td>
+
+                                
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

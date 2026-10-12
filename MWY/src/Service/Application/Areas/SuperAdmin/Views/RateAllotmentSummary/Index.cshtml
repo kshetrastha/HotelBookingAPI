@@ -1,0 +1,66 @@
+﻿@using Application.Areas.SuperAdmin.Model.Common
+@using Application.Enum
+@model HotelRateCommonModal
+@{
+    ViewData["Title"] = "Rate Detail";
+    ViewData["RatePlanId"] = Model.RatePlanId;
+    ViewData["HotelId"] = Model.Id;
+    ViewData["HotelName"] = Model.Name;
+}
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Summary")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Rate)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="hotelRatesConfigs" role="tabpanel" aria-labelledby="hotelRatesConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @await Html.PartialAsync("_partialHotelRateTopBar", (int)RatePlanType.RateAllotmentSummary)
+                            <div class="tab-content border mt-2 p-3 bg-white">
+                                <div class="mt-2">
+                                    @for (int i = 0; i < Model.RoomTypeList.Count(); i++)
+                                    {
+                                        @Html.RadioButton("InventoryType", Model.RoomTypeList[i].Id, i == 0, new
+                                            {
+                                                @class = "btn-check",
+                                                @id = "InventoryType_" + Model.RoomTypeList[i].Id
+                                            })
+                                        <label class="btn btn-outline-primary rounded-pill" for="InventoryType_@Model.RoomTypeList[i].Id">
+                                            @Model.RoomTypeList[i].Name
+                                        </label>
+                                    }
+                                </div>
+                                <div id="rateAllotmentSummaryCalendar">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script src="~/pagescript/superadmin/rateallotmentsummary/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var rAS = new RateAllotmentSummaary();
+            rAS.ratePlanId = '@Model.RatePlanId';
+            rAS.init();
+        });
+    </script>
+}

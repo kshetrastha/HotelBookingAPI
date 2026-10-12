@@ -1,0 +1,66 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@inject IUtilitiesService utilitiesService
+@model RatePlanDetailModel
+
+<div class="row">
+    <div class="table-responsive">
+        <table class="table customize-table table-hover mb-0 v-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>&nbsp;</th>
+                    @for (int i = 0; i < Model.RateList.Count(); i++)
+                    {
+                        <th class="text-center">@Model.RateList[i].Name</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>Amount</th>
+                    @for (int i = 0; i < Model.RateList.Count(); i++)
+                    {
+                        <input type="hidden" asp-for="@Model.RateList[i].Id" />
+                        <input type="hidden" asp-for="@Model.RateList[i].BeddingRoomTypeMatrixId" />
+                        <td>@Html.TextBoxFor(m => m.RateList[i].Amount, new { @class = "form-control" })</td>
+                    }
+                </tr>
+                <tr>
+                    <th>Markup</th>
+                    @for (int i = 0; i < Model.RateList.Count(); i++)
+                    {
+                        <td>
+                            <div class="row">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(m => m.RateList[i].Markup, new { @class = "form-control currency-amount" })
+                                    <div class="input-group-addon">
+                                        @Html.DropDownListFor(m => m.RateList[i].IsMarkupPercentage, utilitiesService.MarkupDropdown(), new { @class = "form-select addon-dropdown" })
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    }
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="pt-3 row">
+    <div class="col-sm-6">
+        <button class="btn btn-info waves-effect" type="button" onclick="showRatePlanList()">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            Back
+        </button>
+    </div>
+
+    <div class="d-flex justify-content-end col-sm-6">
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRate)))
+        {
+            <button class="btn btn-info waves-effect" type="button" id="submitRatesButton">
+                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+            </button>
+        }
+
+    </div>
+</div>
+

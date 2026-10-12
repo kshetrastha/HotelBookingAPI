@@ -1,0 +1,45 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomAmenities
+@model HotelRoomAmenitiesCreateModel
+
+@Html.HiddenFor(x => x.Id)
+@Html.HiddenFor(x => x.HotelRoomTypeId)
+@Html.HiddenFor(x => x.RoomAmenitiesId)
+
+<tr>
+    <td>
+        @Model.Name
+    </td>
+    <td>
+        @Html.CheckBoxFor(x => x.IsProvided, new
+            {
+                @class = $"form-check-input IsProvided_{Model.RoomAmenitiesId}",
+                @onchange = $"IsProvidedChange('{Model.RoomAmenitiesId}')"
+            })
+    </td>
+    <td>
+        @if (Model.IsProvided)
+            @Html.CheckBoxFor(x => x.IsPaid, new
+                {
+                    @class = $"form-check-input IsPaid_{Model.RoomAmenitiesId}",
+                    @onchange = $"IsPaidChange('{Model.RoomAmenitiesId}')"
+                })
+        else
+            @Html.CheckBoxFor(x => x.IsPaid, new
+                {
+                    @class = $"form-check-input IsPaid_{Model.RoomAmenitiesId}",
+                    @onchange = $"IsPaidChange('{Model.RoomAmenitiesId}')",
+                    disabled = "disabled"
+                })
+    </td>
+    <td>
+        @if (Model.IsPaid)
+            @Html.TextBoxFor(x => x.Price, new { @class = $"Price_{Model.RoomAmenitiesId} form-control" })
+        else
+            @Html.TextBoxFor(x => x.Price, new
+                {
+                    @class = $"Price_{Model.RoomAmenitiesId} form-control",
+                    disabled = "disabled"
+                })
+        <span asp-validation-for="Price" class="text-danger field-validation-valid"></span>
+    </td>
+</tr>

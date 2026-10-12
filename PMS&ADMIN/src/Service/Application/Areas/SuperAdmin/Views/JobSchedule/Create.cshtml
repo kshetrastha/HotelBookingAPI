@@ -1,0 +1,193 @@
+@using Application.Enum
+@using Application.Models.SuperAdmin.Settings
+@model CreateJobScheduleDto
+@{
+    ViewData["Title"] = "Job Schedule";
+}
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Create Job Schedule</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Job Schedule</li>
+        </ol>
+    </div>
+</div>
+<div class="container-fluid" id="dataListContainer">
+    <div class="card">
+        <div class="card-body">
+            <formhelper id="jobScheduleForm">
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="col-md-6 mt-3">
+                        <label>Job Name</label>
+                        <div class="input-group">
+                            <input type="text" asp-for="JobName" class="form-control" placeholder="Job Name" />
+                        </div>
+                        <span asp-validation-for="JobName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label>Job Key</label>
+                        <div class="input-group">
+                            <input type="text" asp-for="JobKey" class="form-control" placeholder="Job Key" />
+                        </div>
+                        <span asp-validation-for="JobKey" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row p-2">
+                    @*  <div class="col-md-6 mt-3">
+                        <label>Cron Expression</label>
+                        <div class="input-group">
+                            <input type="text" asp-for="CronExpression" class="form-control" placeholder="Cron Expression" />
+                        </div>
+                        <span asp-validation-for="CronExpression" class="text-danger"></span>
+                    </div> *@
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h5 class="mb-0">Job Scheduler</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Run Every</label>
+
+                                <div class="form-check">
+                                    <input class="form-check-input schedule-type"
+                                           type="radio"
+                                           name="ScheduleType"
+                                           value="Daily"
+                                           checked>
+
+                                    <label class="form-check-label">
+                                        Daily
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input schedule-type"
+                                           type="radio"
+                                           name="ScheduleType"
+                                           value="Weekly">
+
+                                    <label class="form-check-label">
+                                        Weekly
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input schedule-type"
+                                           type="radio"
+                                           name="ScheduleType"
+                                           value="Monthly">
+
+                                    <label class="form-check-label">
+                                        Monthly
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <div id="weeklySection" class="mb-3 ">
+
+                                <label>Day</label>
+
+                                <select id="WeekDay" class="form-select">
+
+                                    <option value="SUN">Sunday</option>
+                                    <option value="MON">Monday</option>
+                                    <option value="TUE">Tuesday</option>
+                                    <option value="WED">Wednesday</option>
+                                    <option value="THU">Thursday</option>
+                                    <option value="FRI">Friday</option>
+                                    <option value="SAT">Saturday</option>
+
+                                </select>
+
+                            </div>
+
+                            <div id="monthlySection" class="mb-3">
+
+                                <label>Date</label>
+
+                                <select id="MonthDay" class="form-select">
+
+                                    <!--1-31-->
+
+                                </select>
+
+                            </div>
+                            <div class="row">
+
+                           
+                            <div class="mb-3 col-6">
+
+                                <label>Time</label>
+
+                                <input type="time"
+                                       id="RunTime"
+                                       class="form-control"
+                                       value="00:00" />
+
+                            </div>
+
+                            <div class="mb-3 col-6">
+
+                                <label>Cron Expression</label>
+
+                                <input type="text"
+                                       id="CronExpression"
+                                       name="CronExpression"
+                                       class="form-control"
+                                       readonly>
+
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <label>Description</label>
+                        <div class="input-group">
+                            <input type="text" asp-for="Description" class="form-control" placeholder="Description" />
+                        </div>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3 pt-3 mt-4">
+                        <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" checked="@Model.IsActive" />
+                        <label for="IsActive">IsActive</label>
+                    </div>
+                </div>
+
+                <div class="pt-3 row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="d-flex justify-content-end col-sm-6">
+                        @if (User.IsSuperAdmin())
+                        {
+                            <button class="btn btn-info waves-effect" type="button" id="submitJobScheduleButton">
+                                Save Changes
+                                <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </formhelper>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/settings/jobschedule.js"></script>
+    <script>
+        $(document).ready(function () {
+            var js = new JobSchedule();
+            js.init();
+        });
+    </script>
+}

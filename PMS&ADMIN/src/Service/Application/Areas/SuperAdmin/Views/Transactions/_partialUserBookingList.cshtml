@@ -1,0 +1,186 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Booking.UserBooking
+@model UserBookingPaginationModel
+
+<div class="row">
+
+    <div class="row mb-3">
+        <div class="col-md-1 ms-auto">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Booked Date</th>
+                            <th>Service</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Room</th>
+                            <th>Pax</th>
+                            <th>Total</th>
+                            <th>Discount</th>
+                            <th>Paid</th>
+                            <th>Status</th>
+                            <th>Payment Status</th>
+                            <th>Booked From</th>
+                            <th>Action </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            @foreach (var booking in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.CreatedDate.DDMMYYYYFormat()</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@(booking.IsTravelAffiliates ? "Travel Affiliates" : booking.Service.GetDescription()) </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.CheckInDate.DDMMYYYYFormat()</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.CheckOutDate.DDMMYYYYFormat()</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.Room</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">
+                                                <p>
+                                                    @booking.Adult ADT
+                                                </p>
+                                                <p>
+                                                    @booking.Child CHLD
+                                                </p>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.TotalAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.DiscountAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@booking.PaidAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="bg-light-@booking.BookingStatus.GetDisplayPrompt() fw-normal text-@booking.BookingStatus.GetDisplayPrompt()">
+                                                @booking.BookingStatus.GetDescription()
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="bg-light-@booking.PaymentStatus.GetDisplayPrompt() fw-normal text-@booking.PaymentStatus.GetDisplayPrompt()">
+                                                @booking.PaymentStatus.GetDescription()
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@(string.IsNullOrEmpty(booking.TenantName)?"N/A":booking.TenantName)</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+
+                                                @if(booking.IsTravelAffiliates)
+                                                {
+                                                    @if(booking.BookingStatus == BookingStatusEnum.Hold)
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item" href="javascript:void(0);" onclick="showTopBarMessage('error', 'booking information not found','Error')">
+                                                                <i class="fa-regular fa-pen-to-square"></i> Detail
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item" href="javascript:void(0);" onclick="viewBookingDetail('@booking.Id','@TransactionForEnum.TravelAffiliates')">
+                                                                <i class="fa-regular fa-pen-to-square"></i> Detail
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="viewBookingDetail('@booking.BookingNumber','@booking.Service')">
+                                                            <i class="fa-regular fa-pen-to-square"></i> Detail
+                                                        </a>
+                                                    </li>
+                                                }
+                                               
+
+
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="15"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="amenitiesPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

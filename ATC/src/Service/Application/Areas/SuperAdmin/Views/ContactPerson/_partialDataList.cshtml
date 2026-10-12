@@ -1,0 +1,86 @@
+﻿@using Application.Models.SuperAdmin.Hotel.ContactPerson
+@model ContactPersonPaginationModel
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-bordered mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-bottom border-top">Name</th>
+                        <th class="border-bottom border-top">Phone</th>
+                        <th class="border-bottom border-top">Email</th>
+                        <th class="border-bottom border-top">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ContactPersonList != null && Model.ContactPersonList.Any())
+                    {
+                        @foreach (var person in Model.ContactPersonList)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-normal">@person.Name</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-normal">@person.Phone</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-normal">@person.Email</span>
+                                </td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelContactPerson)))
+                                            {
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="updateContactPerson('@person.Id')"><i class="fa-regular fa-pen-to-square"></i> Edit</a></li>
+
+                                            }
+                                            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Delete, DefaultResource.HotelContactPerson)))
+                                            {
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="deleteConfirmation('@person.Id')"><i class="fa-regular fa-trash-can"></i> Delete</a></li>
+
+                                            }
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="amenitiesPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

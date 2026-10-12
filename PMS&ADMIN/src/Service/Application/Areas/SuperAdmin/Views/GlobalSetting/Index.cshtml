@@ -1,0 +1,91 @@
+﻿@using Application.Models.SuperAdmin.GlobalSetting.GlobalConfig
+@model List<GlobalSettingDto>
+
+@{
+    ViewData["Title"] = "Setting";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Setting</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Setting</li>
+        </ol>
+    </div>
+</div>
+
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" id="dataListDiv">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table class="table customize-table table-bordered mb-0 v-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="border-bottom border-top">Name</th>
+                                            <th class="border-bottom border-top">Value</th>
+                                            <th class="border-bottom border-top">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model != null && Model.Any())
+                                        {
+                                            @foreach (var setting in Model)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <span class="fw-normal">@setting.SettingType.GetDisplayName()</span>
+                                                            <small>@setting.SettingType.GetDescription()</small>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <form id="globalSetting_@((int)setting.SettingType)">
+                                                            <input type="hidden" name="Id" asp-for="@setting.Id" />
+                                                            <input type="hidden" name="SettingType" asp-for="@setting.SettingType" />
+                                                            <input type="text" name="Value" asp-for="@setting.Value" />
+                                                        </form>
+                                                    </td>
+                                                    <td>
+                                                        <button type="button" class="btn btn-sm btn-secondary" onclick="handleFormSubmit('@((int)setting.SettingType)')">Save</button>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/globalsetting/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var gs = new GlobalSetting();
+            gs.init();
+        });
+    </script>
+}

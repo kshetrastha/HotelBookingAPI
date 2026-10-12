@@ -1,0 +1,129 @@
+﻿@using HotelBooking_Client.Models.PrologueAPI
+@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.Models.Hotel
+@model CheckOutHotelModel
+
+@{
+    double userLoyalty = (double)User.GetLoyaltyPoint();
+    double totalPrice = 0;
+    float surcharge = 0.0f;
+    float surchargeDisplay = 0.0f;
+}
+
+<div class="text-20 fw-500 mb-20">Your price summary</div>
+
+@foreach (var item in Model.roomList)
+{
+@*     var Roomrates = item.RoomRates.Select(a =>
+                                    a.PriceBreakDown.FirstOrDefault(
+                                        @* a => a.RoomCode == item.RoomCode *@
+@*)).FirstOrDefault(); *@
+
+    var Roomrates = item.RoomRates.Select(a => a.PriceBreakDown);
+    if (Roomrates == null)
+    {
+        <div class="row y-gap-5 justify-between text-red-1">
+            No Rate Found For @item.roomDescription <br />
+            Please Select another Valid Room
+        </div>
+    }
+    else
+    {
+        foreach(var pricesBreakdonws in Roomrates)
+        {
+
+            var pricePerHotel = 0.0;
+            var surcharePerHotel = 0.0;
+            var surcharePerHotelDisplay = 0.0;
+
+            <div class="row y-gap-5 justify-between">
+                <div class="col-auto">
+                    <div class="fw-500"> </div>
+
+                    <div class="text-15">@Html.Raw(string.IsNullOrEmpty(pricesBreakdonws.FirstOrDefault()?.RoomCategory) ? pricesBreakdonws.FirstOrDefault()?.RoomDescription : pricesBreakdonws.FirstOrDefault()?.RoomCategory) x  @item.numberOfRooms</div>
+                </div>
+                <div class="col-auto">
+                
+
+                        @foreach(var priceBreackDown in pricesBreakdonws) // by room. two room two pice breakdowns
+                        {
+                            var surchargeForRoom = SurchargeHelper.CalculateTotalSurcharge(
+                                Model.ExternalSurcharges,
+
+                                 Model.CheckInDate, Model.CheckOutDate, Model.Adult, Model.Child, Model.Room,
+                                    priceBreackDown.TotalCostInclusive );
+                            var surchargeForRoomDisplay = SurchargeHelper.CalculateTotalSurcharge(
+                                Model.ExternalSurcharges,
+
+                                 Model.CheckInDate, Model.CheckOutDate, Model.Adult, Model.Child, Model.Room,
+                                    (double)priceBreackDown.DisplayAmount );
+
+
+                                  surcharge += surchargeForRoom;
+                        surchargeDisplay += surchargeForRoomDisplay;
+
+
+                        surcharePerHotel += surchargeForRoom;
+                        surcharePerHotelDisplay += surchargeForRoomDisplay;
+
+                        pricePerHotel += (double)(priceBreackDown.DisplayAmount);
+
+                        
+
+                        totalPrice += (double)(priceBreackDown.DisplayAmount);
+                        }
+
+                    <div class="text-15">
+                        @Model.Currency  @((int)Math.Round(((pricePerHotel) + surcharePerHotelDisplay), MidpointRounding.AwayFromZero))
+
+
+                    </div>
+                    
+                   
+                </div>
+            </div>
+
+          
+        }
+
+      
+    }
+
+}
+
+@{
+   
+
+}
+
+
+<div class="row y-gap-5 justify-between pt-5">
+    <div class="col-auto">
+        <div class="text-15">Booking Fee</div>
+    </div>
+    <div class="col-auto">
+        <div class="text-15"> FREE </div>
+    </div>
+</div>
+
+@* <div class="px-20 py-20 bg-blue-2 rounded-4 mt-20">
+    <div class="row y-gap-5 justify-between">
+        <div class="col-auto">
+            <div class="text-18 lh-13 fw-500">Price</div>
+        </div>
+        <div class="col-auto">
+            <div class="text-18 lh-13 fw-500">@Model.Currency @totalPrice</div>
+        </div>
+    </div>
+</div> *@
+<div class="px-20 py-20 bg-blue-2 rounded-4 mt-20">
+    <div class="row y-gap-5 justify-between">
+        <div class="col-auto">
+            <div class="text-18 lh-13 fw-500">Total</div>
+        </div>
+        <div class="col-auto">
+            <input type="hidden" id="hdn-Surcharge" value="@surcharge" />
+            <div class="text-18 lh-13 fw-500">@Model.Currency  @((int)Math.Round((totalPrice + surchargeDisplay), MidpointRounding.AwayFromZero))</div>
+        </div>
+    </div>
+</div>

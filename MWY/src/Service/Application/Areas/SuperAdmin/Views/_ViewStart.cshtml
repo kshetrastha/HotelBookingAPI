@@ -1,0 +1,6 @@
+﻿@{
+    if (User.IsSuperAdmin() || User.IsShowAdminSidebar())
+        Layout = "~/Areas/SuperAdmin/Views/Shared/_Layout.cshtml";
+    else
+        Layout = "~/Areas/SuperAdmin/Views/Shared/_HotelLayout.cshtml";
+}

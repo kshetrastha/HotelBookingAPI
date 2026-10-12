@@ -1,0 +1,93 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.Allotment
+@using Application.Repository.Common
+@model AllotmentDetailModel
+@inject IUtilitiesService utilitiesService
+
+
+<div id="updateAllotmentDetail" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Update rate for @Model.Date
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="updateAllotmentDetailForm" method="post" asp-action="/SuperAdmin/Allotment/UpdateAllotment" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.BeddingRoomTypeMatrixId)
+                    @Html.HiddenFor(x => x.Date)
+                    @Html.HiddenFor(x => x.Day)
+
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label>Bedding Type : @Model.HotelBeddingName</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <input type="hidden" name="SelectedDays" id="SelectedDays">
+                        <div class="col-md-6">
+                            <label>Allotment Type</label>
+                            <div class="input-group">
+                                @Html.DropDownListFor(m => m.AllotmentType, Html.GetEnumSelectList<AllotmentTypeEnum>(), new { @class = "form-control" })
+
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Allotment</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="Allotments" class="form-control" placeholder="Allotments" />
+                                <span asp-validation-for="Allotments" class="text-danger"></span>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <input type="hidden" name="SelectedDays" id="SelectedDays">
+                        <div class="col-md-6">
+                            <label>Extra Bed Available</label>
+                            <div class="input-group">
+                                @Html.DropDownListFor(m => m.IsExtraBedAvailable, utilitiesService.BooleanDropdown(), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>On Request</label>
+                            <div class="input-group">
+                                @Html.DropDownListFor(m => m.OnRequest, utilitiesService.BooleanDropdown(), new { @class = "form-control" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <input type="hidden" name="SelectedDays" id="SelectedDays">
+                        <div class="col-md-6">
+                            <label>Cut Off Days</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="CutOffDays" class="form-control" placeholder="Cut Off Days" />
+                                <span asp-validation-for="CutOffDays" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Shared Allotment</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="SharedAllotment" class="form-control" placeholder="Shared Allotment" disabled="disabled" />
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateAllotment)))
+                {
+                    <button type="button" class="btn btn-info waves-effect" id="updateAllotmentDetailButton">Save</button>
+
+                }
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

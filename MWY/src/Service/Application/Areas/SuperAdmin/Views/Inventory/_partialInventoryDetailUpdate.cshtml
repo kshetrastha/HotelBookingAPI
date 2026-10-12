@@ -1,0 +1,110 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomInventory
+@model InventoryDto
+@{
+    Layout = null;
+}
+<div id="update-Inventory">
+    <div class="row">
+        <formhelper id="updateInventoryFrom" method="post" asp-action="/SuperAdmin/Inventory/Update" class="form-horizontal form-material">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="row">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        @Html.HiddenFor(x => x.HotelDetailsId)
+                        @Html.HiddenFor(x => x.Id)
+                        @Html.HiddenFor(x => x.HotelRoomTypeId)
+                        @Html.HiddenFor(x => x.HotelBeddingTypeId)
+                        <div class="col-sm-6">
+                            <div class="mb-4">
+                                Room Type: @Model.RoomTypeName
+                            </div>
+                            <div class="mb-4">
+                                <label>Name</label>
+                                <input asp-for="Name" type="text" class="form-control" placeholder="Name">
+                            </div>
+                            <div class="mb-4">
+                                <label>Max Adult Occupancy</label>
+                                <input asp-for="MaxAdultOccupancy" type="text" class="form-control" placeholder="Occupancy">
+                            </div>
+                            <div class="mb-4">
+                                <label>No of Room ready for sale</label>
+                                <input asp-for="AvailableRooms" type="text" class="form-control" placeholder="AvailableRooms">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="mb-4">
+                                Bedding: @Model.BeddingName
+                            </div>
+                            <div class="mb-4">
+                                <label>No of room</label>
+                                <input asp-for="RoomNumber" type="text" class="form-control" placeholder="RoomNumber">
+                            </div>
+                            <div class="mb-4">
+                                <label>Max Child Occupancy</label>
+                                <input asp-for="MaxChildOccupancy" type="text" class="form-control" placeholder="Occupancy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <input type="checkbox" asp-for="IsEnabled" class="material-inputs filled-in chk-col-light-blue" />
+                            <label for="IsEnabled">Enabled?</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="checkbox" asp-for="IsExtraBed" class="material-inputs filled-in chk-col-light-blue" />
+                            <label for="IsExtraBed">ExtraBed?</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="checkbox" asp-for="IsShared" class="material-inputs filled-in chk-col-light-blue" />
+                            <label for="IsShared">Shared?</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" />
+                            <label for="IsActive">IsActive</label>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-sm-12">
+                            <label>Description</label>
+                            @Html.TextAreaFor(x => x.Description, new
+                                {
+                                    @class = $"form-control"
+                                })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion pt-3" id="InventoryAccordion">
+
+                <div class="accordion-item" id="extrabedContainerShowHide">
+                    @await Html.PartialAsync("_partialExtraBedConfiguration", Model)
+                </div>
+
+                <div class="accordion-item mt-2">
+                    @await Html.PartialAsync("_partialInventoryInclusion", Model)
+                </div>
+            </div>
+
+        </formhelper>
+    </div>
+
+    <div class="pt-3 row">
+        <div class="col-sm-6">
+            <button class="btn btn-info waves-effect" type="button" onclick="showInventoryList()">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                Back
+            </button>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRoomInventory)))
+        {
+            <div class="d-flex justify-content-end col-sm-6">
+                <button class="btn btn-info waves-effect" type="button" id="updateInventoryButton">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+@await Html.PartialAsync("_partialCopyElements")

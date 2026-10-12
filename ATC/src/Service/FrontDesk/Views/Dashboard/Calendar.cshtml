@@ -1,0 +1,149 @@
+﻿@using FrontDesk.Interface.Common
+@using FrontDesk.Models.HotelSearch
+@using FrontDesk.ServiceExtension.DataTypeExtension
+@model HotelReservationModel
+@inject IUtilitiesService _utilities;
+
+@{
+    ViewData["Title"] = "Reservation";
+    var docList = _utilities.DocumentList();
+}
+<link href="~/css/hotel-style.css" rel="stylesheet" />
+<div class="container-fluid">
+    <div class="scheduler-container">
+        <!-- Scheduler Header -->
+        <div id="scheduler-header" class="border-b border-gray-200"></div>
+
+        <!-- Scheduler Toolbar -->
+        <div id="scheduler-toolbar" class="border-b border-gray-200"></div>
+
+        <!-- Scheduler Body -->
+        <div class="scheduler-body">
+            <!-- Sidebar -->
+            <div id="scheduler-sidebar" class="scheduler-sidebar border-r border-gray-200"></div>
+
+            <!-- Main Content -->
+            <div class="scheduler-content">
+                <!-- Grid -->
+                <div id="scheduler-grid" class="scheduler-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="scheduler" class="hidden"></div>
+
+<div id="reservation-modal"></div>
+
+<div id="context-menu"></div>
+@section Scripts {
+    <script src="~/js/hotelscheduler.js"></script>
+
+    <script>
+        const rooms = [
+          { id: "1", roomNumber: "101", roomType: "Standard", floorNumber: 1, capacity: 2, bedType: "Queen", pricePerNight: 100, color: "#3B82F6", available: true, description: "Standard room with city view", createdAt: "2023-01-01" },
+          { id: "2", roomNumber: "102", roomType: "Standard", floorNumber: 1, capacity: 2, bedType: "Twin", pricePerNight: 95, color: "#3B82F6", available: true, description: "Standard room with twin beds", createdAt: "2023-01-01" },
+          { id: "3", roomNumber: "201", roomType: "Deluxe", floorNumber: 2, capacity: 3, bedType: "King", pricePerNight: 150, color: "#8B5CF6", available: true, description: "Deluxe room with king bed", createdAt: "2023-01-01" },
+          { id: "4", roomNumber: "202", roomType: "Deluxe", floorNumber: 2, capacity: 3, bedType: "Queen", pricePerNight: 145, color: "#8B5CF6", available: true, description: "Deluxe room with queen bed", createdAt: "2023-01-01" },
+          { id: "5", roomNumber: "301", roomType: "Suite", floorNumber: 3, capacity: 4, bedType: "King", pricePerNight: 250, color: "#EC4899", available: true, description: "Luxury suite with city view", createdAt: "2023-01-01" }
+        ];
+        const categories = [
+          { id: "1", name: "Regular", color: "#3B82F6", createdAt: "2023-01-01" },
+          { id: "2", name: "Business", color: "#8B5CF6", createdAt: "2023-01-01" },
+          { id: "3", name: "Corporate", color: "#FF9800", createdAt: "2023-01-01" },
+          { id: "4", name: "Tourist", color: "#10B981", createdAt: "2023-01-01" },
+          { id: "5", name: "VIP", color: "#EC4899", createdAt: "2023-01-01" }
+        ];
+        const today = new Date();
+        const formatDate = (date) => date.toISOString().split('T')[0];
+
+        const addDays = (baseDate, days) => {
+          const newDate = new Date(baseDate);
+          newDate.setDate(newDate.getDate() + days);
+          return newDate;
+        };
+
+        const reservations = [
+          {
+            id: 1,
+            guestName: "Prashant Smith",
+            guestEmail: "john@example.com",
+            guestPhone: "123-456-7890",
+            checkInDate: formatDate(addDays(today, 0)),   // today
+            checkOutDate: formatDate(addDays(today, 2)),  // +2 days
+            roomId: 1,
+            categoryId: "1",
+            status: "confirmed",
+            numberOfGuests: 2,
+            totalAmount: 200,
+            specialRequests: "Late check-in requested",
+            createdAt: formatDate(addDays(today, -2))     // -2 days
+          },
+          {
+            id: 2,
+            guestName: "Jane Doe",
+            guestEmail: "jane@example.com",
+            guestPhone: "987-654-3210",
+            checkInDate: formatDate(addDays(today, -2)),
+            checkOutDate: formatDate(addDays(today, 3)),
+            roomId: 2,
+            categoryId: "4",
+            status: "pending",
+            numberOfGuests: 2,
+            totalAmount: 190,
+            specialRequests: null,
+            createdAt: formatDate(addDays(today, -1))
+          },
+          {
+            id: 3,
+            guestName: "Robert Johnson",
+            guestEmail: "robert@example.com",
+            guestPhone: "555-123-4567",
+            checkInDate: formatDate(addDays(today, 1)),
+            checkOutDate: formatDate(addDays(today, 4)),
+            roomId: 3,
+            categoryId: "2",
+            status: "confirmed",
+            numberOfGuests: 3,
+            totalAmount: 600,
+            specialRequests: "Extra pillows please",
+            createdAt: formatDate(today)
+          },
+          {
+            id: 4,
+            guestName: "Emily White",
+            guestEmail: "emily@example.com",
+            guestPhone: "222-333-4444",
+            checkInDate: formatDate(addDays(today, 3)),
+            checkOutDate: formatDate(addDays(today, 6)),
+            roomId: 4,
+            categoryId: "5",
+            status: "checked_in",
+            numberOfGuests: 2,
+            totalAmount: 290,
+            specialRequests: null,
+            createdAt: formatDate(today)
+          },
+          {
+            id: 5,
+            guestName: "Michael Brown",
+            guestEmail: "michael@example.com",
+            guestPhone: "777-888-9999",
+            checkInDate: formatDate(addDays(today, -2)),
+            checkOutDate: formatDate(addDays(today, 5)),
+            roomId: 5,
+            categoryId: "3",
+            status: "confirmed",
+            numberOfGuests: 4,
+            totalAmount: 1250,
+            specialRequests: "Airport shuttle needed",
+            createdAt: formatDate(addDays(today, 1))
+          }
+        ];
+    </script>
+    <script src="~/pagescripts/reservation/hotelcalendar.js"></script>
+    <script>
+        var cal = new HotelCalendar();
+        cal.init();
+    </script>
+}

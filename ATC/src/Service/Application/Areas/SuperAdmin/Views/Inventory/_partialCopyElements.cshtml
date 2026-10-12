@@ -1,0 +1,56 @@
+﻿<table class="d-none inclusionsToBeCopied">
+    <tbody>
+        <tr>
+            <td></td>
+            <input data-val="true" data-val-required="The Id field is required."
+                   id="Inclusions_replaceNumber__Id" name="Inclusions[replaceNumber].Id" type="hidden" value="00000000-0000-0000-0000-000000000000">
+            <input data-val="true" data-val-required="The BeddingRoomTypeMatrixId field is required." id="Inclusions_replaceNumber__BeddingRoomTypeMatrixId"
+                   name="Inclusions[replaceNumber].BeddingRoomTypeMatrixId" type="hidden" value="@Model.Id">
+            <td>
+                <input type="text" class="form-control" data-val="true" data-val-required="The Name field is required."
+                       id="Inclusions_replaceNumber__Name" name="Inclusions[replaceNumber].Name" value="">
+            </td>
+            <td>
+                <input type="text" class="form-control" id="Inclusions_replaceNumber__Description" name="Inclusions[replaceNumber].Description" value="">
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="RemoveInventoryInclusions(this)">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<table class="d-none configurationToBeCopied">
+    <tbody>
+        <tr>
+            <td></td>
+            <input data-val="true" data-val-required="The Id field is required."
+                   id="InventoryConfiguration_replaceNumber__Id" name="InventoryConfiguration[replaceNumber].Id" type="hidden" value="00000000-0000-0000-0000-000000000000">
+            <input data-val="true" data-val-required="The BeddingRoomTypeMatrixId field is required." id="InventoryConfiguration_replaceNumber__BeddingRoomTypeMatrixId"
+                   name="InventoryConfiguration[replaceNumber].BeddingRoomTypeMatrixId" type="hidden" value="@Model.Id">
+            <td>
+                <input type="text" class="form-control" data-val="true" data-val-required="The Adult field is required."
+                       id="InventoryConfiguration_replaceNumber__Adult" name="InventoryConfiguration[replaceNumber].Adult" value="0">
+            </td>
+            <td>
+                <input type="text" class="form-control AdultEB" data-val="true" data-val-required="The AdultEB field is required."
+                       id="InventoryConfiguration_replaceNumber__AdultEB" name="InventoryConfiguration[replaceNumber].AdultEB" value="0" readonly>
+            </td>
+            <td>
+                <input type="text" class="form-control" data-val="true" data-val-required="The Child field is required."
+                       id="InventoryConfiguration_replaceNumber__Child" name="InventoryConfiguration[replaceNumber].Child" value="0">
+            </td>
+            <td>
+                <input type="text" class="form-control ChildEB" data-val="true" data-val-required="The ChildEB field is required."
+                       id="InventoryConfiguration_replaceNumber__ChildEB" name="InventoryConfiguration[replaceNumber].ChildEB" value="0" readonly>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="RemoveHotelConfiguration(this)">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>

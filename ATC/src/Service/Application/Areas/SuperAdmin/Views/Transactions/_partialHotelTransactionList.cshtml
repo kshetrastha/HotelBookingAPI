@@ -1,0 +1,149 @@
+﻿@using Application.Models.SuperAdmin.Payment.HotelTransaction
+@model HotelTransactionPaginationModel
+
+<div class="row">
+
+    <div class="row mb-3">
+        <div class="col-md-1 ms-auto">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-bottom border-top">Hotel</th>
+                            <th class="border-bottom border-top">Check-In</th>
+                            <th class="border-bottom border-top">Check-Out</th>
+                            <th class="border-bottom border-top">Booking Number</th>
+                            <th class="border-bottom border-top">Payment Status</th>
+                            <th class="border-bottom border-top">Total</th>
+                            <th class="border-bottom border-top">Hotel Amount</th>
+                            <th class="border-bottom border-top">Hotel Commission Percentage</th>
+                            <th class="border-bottom border-top">Hotel Payment</th>
+                            <th class="border-bottom border-top">MWY Commission Amount</th>
+                            <th class="border-bottom border-top">MWY Commission Status</th>
+                            <th class="border-bottom border-top">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.TransactionList != null && Model.TransactionList.Any())
+                        {
+                            @foreach (var trans in Model.TransactionList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.HotelName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.CheckInDate</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.CheckOutDate</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.BookingNumber</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="bg-light-@trans.PaymentStatus.GetDisplayPrompt() fw-normal text-@trans.PaymentStatus.GetDisplayPrompt()">
+                                                @trans.PaymentStatus
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.TotalAmount</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.HotelAmount</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.ComissionPercentage</span>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="bg-light-@trans.HotelPaymentStatus.GetDisplayPrompt() fw-normal text-@trans.HotelPaymentStatus.GetDisplayPrompt()">
+                                                @trans.HotelPaymentStatus
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@trans.Commission</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="bg-light-@trans.CommissionStatus.GetDisplayPrompt() fw-normal text-@trans.CommissionStatus.GetDisplayPrompt()">
+                                            @trans.CommissionStatus
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+
+                                                <li>
+                                                    <a class="dropdown-item" href="javascript:void(0);" onclick="updateTransactionStatus('@trans.BookingNumber','@trans.HotelPaymentStatus')">
+                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="amenitiesPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

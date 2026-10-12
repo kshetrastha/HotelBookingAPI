@@ -1,0 +1,52 @@
+﻿@using HotelBooking_Client.Models.Blog
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model BlogDetailViewModel
+
+@{
+    ViewData["Title"] = "Content";
+    ViewData["UserNormalHeader"] = "No";
+}
+<style>
+    .photo-panel {
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+    }
+
+        .photo-panel img {
+            aspect-ratio: 3 / 2;
+        }
+</style>
+<section data-anim="slide-up" class="layout-pt-md">
+    <div class="container">
+        <div class="row y-gap-40 justify-center text-center">
+            <div class="col-auto">
+                <div class="text-15 fw-500 text-blue-1 mb-8">@Model.Category.GetDescription()</div>
+                <h1 class="text-30 fw-600">@Model.Title</h1>
+                <p style="text-align:center;">@Model.Description</p>
+                <div class="text-15 text-light-1 mt-10">@Model.CreatedDate.ToString("MMM dd yyyy")</div>
+            </div>
+
+            <div class="col-12">
+                <img src="@Model.ImageList[0].FileURL" alt="image" class="col-12 rounded-8">
+            </div>
+        </div>
+    </div>
+</section>
+<section data-anim="slide-up" class="layout-pt-md layout-pb-md">
+    <div class="container">
+        @Html.Raw(Model.Content)
+    </div>
+</section>
+@section Scripts {
+    <script>
+        // $(function() {
+        //     ajaxCall({
+        //         url: '/Blog/ViewCount',
+        //         data: {Id :'@Model.Id'},
+        //         type: 'GET',
+        //         success: function () {
+        //         }
+        //     })
+        // });
+    </script>
+}

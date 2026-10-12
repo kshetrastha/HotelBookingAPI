@@ -1,0 +1,76 @@
+﻿@using HotelBooking_Client.Models.Tour
+@model TourListPaginationModel
+@{
+    ViewData["Title"] = "Guide & Tour";
+    ViewData["UserNormalHeader"] = "No";
+}
+<link href="~/assets/css/autocomplete.css" rel="stylesheet" />
+
+<section data-anim-wrap class="layout-pt-md layout-pb-lg">
+    <div class="container">
+        <div data-anim-child="slide-up delay-1" class="row justify-center text-center">
+            <div class="col-auto">
+                <div class="sectionTitle -md mb-3">
+                    <h2 class="sectionTitle__title">Guides & Tips</h2>
+                    <p class=" sectionTitle__text mt-5 sm:mt-0"></p>
+                </div>
+            </div>
+        </div>
+
+        @Html.HiddenFor(x => x.PaginationSetting.PageNum)
+        @Html.HiddenFor(x => x.PaginationSetting.TotalRows)
+        <div class="row y-gap-30" id="dataListRow">
+            @await Html.PartialAsync("_partialTourDataList", Model)
+        </div>
+
+
+        <div id="infiniteLoading" class="row pt-40 sm:pt-20 loading-skeleton" style="display:none;">
+
+            <div class="col-lg-4 col-sm-6">
+                <div class="card">
+                    <img src="//placebear.com/300/200" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-primary mt-2">Go somewhere</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6">
+                <div class="card">
+                    <img src="//placebear.com/300/200" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-primary mt-2">Go somewhere</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6">
+                <div class="card">
+                    <img src="//placebear.com/300/200" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-primary mt-2">Go somewhere</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/pagescript/guideandtips/index.js"></script>
+    <script>
+        var gat = new GuideAndTips();
+        gat.init();
+    </script>
+}

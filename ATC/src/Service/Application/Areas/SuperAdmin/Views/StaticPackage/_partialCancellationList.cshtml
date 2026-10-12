@@ -1,0 +1,94 @@
+﻿@using Application.Models.SuperAdmin.Package
+@inject IUtilitiesService utilities
+@model List<PackageCancelationDto>
+@{
+    Guid Id = Guid.Parse(ViewData["StaticPackageId"].ToString());
+}
+<div class="row m-3">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="carb-body m-2">
+                <h3>Cancellation Policy</h3>
+
+                <div class="table-responsive">
+                    <table class="table customize-table table-bordered mb-0 v-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-bottom border-top">Apply Date</th>
+                                <th class="border-bottom border-top">Day After Booking</th>
+                                <th class="border-bottom border-top">Day before Booking </th>
+                                <th class="border-bottom border-top">Amount</th>
+                                <th class="border-bottom border-top">Amount Type</th>
+                                <th class="border-bottom border-top">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var cnc in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@cnc.ApplyDate.DDMMYYYYFormat()</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@cnc.DaysAfterBooking</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@cnc.DaysBeforeBooking</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@cnc.Amount</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@utilities.AmountTypeValue(cnc.AmountType)</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown dropstart">
+                                                <a href="#"
+                                                   class="link"
+                                                   id="dropdownMenuButton"
+                                                   data-bs-toggle="dropdown"
+                                                   aria-expanded="false">
+                                                    <i class="fa-solid fa-ellipsis"></i>
+                                                </a>
+                                                <ul class="dropdown-menu"
+                                                    aria-labelledby="dropdownMenuButton">
+                                                    <li><a class="dropdown-item" href="javascript:void(0);" onclick="editCancellationSingle('@cnc.Id')"><i class="fa-regular fa-pen-to-square"></i> Edit</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div class="card">
+            <div class="carb-body" id="createUpdateCancellationModel">
+                @await Html.PartialAsync("_partialCancellationCreateUpdate", new PackageCancelationDto() { StaticDetailId = Id })
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,96 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.GlobalSetting.HotelSupplierSetting
+@using Application.Repository.Common
+@inject IUtilitiesService utilitiesService
+@model HotelSupplierSettingDto
+@{
+    ViewData["Title"] = "Hotel Suppliers";
+}
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0"> Hotel Suppliers</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Hotel Suppliers</li>
+        </ol>
+    </div>
+</div>
+<div class="container-fluid" id="dataListContainer">
+    <div class="card">
+        <div class="card-body">
+            <formhelper id="hotelSupplierForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="SelectedDays" id="SelectedDays">
+                @Html.HiddenFor(x => x.Id)
+                <div class="row">                
+
+
+                    <div class="row">
+                        <div class="col-md-6 mt-3">
+                            <label>Supplier Name</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="SupplierName" class="form-control" placeholder="Surcharge Name" />
+                            </div>
+                            <span asp-validation-for="SupplierName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label>Api End point</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="ApiEndpoint" class="form-control" placeholder="Surcharge Name" />
+                            </div>
+                            <span asp-validation-for="ApiEndpoint" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label>Api Key</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="ApiKey" class="form-control" placeholder="Surcharge Name" />
+                            </div>
+                            <span asp-validation-for="ApiKey" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label>Order</label>
+                            <div class="input-group">
+                                <input type="text" asp-for="PrecedenceOrder" class="form-control" placeholder="Surcharge Name" />
+                            </div>
+                            <span asp-validation-for="PrecedenceOrder" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                       
+                        <input type="hidden" asp-for="IsActive" value="True" />
+                    </div>
+
+                </div>
+
+                <div class="pt-3 row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="d-flex justify-content-end col-sm-6">
+                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateSurCharge)))
+                        {
+                            <button class="btn btn-info waves-effect" type="button" id="submitSurchargeButton">
+                                Save Changes
+                                <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </formhelper>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelsuppliersetting/create.js"></script>
+    <script>
+        $(document).ready(function () {
+            var hs = new HotelSupplierSetting();
+            hs.init();
+        });
+    </script>
+}
+

@@ -1,0 +1,62 @@
+﻿@using Application.Models.SuperAdmin.Master.RoomFacilities
+@model RoomFacilitiesPaginationModel
+
+@{
+    ViewData["Title"] = "Room Facilities";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Room Facilities</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Room Facilities</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid" id="dataListContainer">
+    <form method="post" action="@Url.Action("Index","RoomFacilities")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                            <button type="button" id="btn-search" class="btn btn-success">
+                                                <i class="fa fa-search"></i>
+                                                Search
+                                            </button>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialRoomFacilitiesList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/roomFacilities/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var roomfacilities = new RoomFacilities();
+            roomfacilities.init();
+        });
+    </script>
+}

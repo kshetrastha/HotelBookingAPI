@@ -1,0 +1,129 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RateAllotmentSummary
+@model RateAllotmentSummaryModel
+
+<div id="myModal" class="modal fade" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog rate-summery">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h4 class="modal-title" id="myModalLabel">
+                    Rete allotment summary of: @Model.Date
+                </h4><br>
+                <h2>@Model.HotelBeddingName</h2>
+                <table class="table table-bordered bg-white mt-1 table-section">
+                    <tbody>
+                        <tr>
+                            <td>Amount</td>
+                            @* <td>@Model.Amount (@Model.Markup m/u)</td> *@
+                            <td>@Model.Amount (@Model.MarkupText m/u )</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row">
+                    @if (Model.MealPlan.Any())
+                    {
+                        <div class="col-md-6">
+                            <h2>Meal Plan</h2>
+                            <table class="table table-bordered bg-white mt-1 table-section">
+                                <tbody>
+                                    @foreach (var mealPlan in Model.MealPlan)
+                                    {
+                                        <tr>
+                                            <td>Incl @mealPlan.MealType</td>
+                                            <td>@(mealPlan.IsIncluded ? "Yes" : "No") (@mealPlan.Pax)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ADT</td>
+                                            <td>@mealPlan.MarkUpForCalender</td>
+                                        </tr>
+                                        foreach (var child in mealPlan.ChildMealPlan)
+                                        {
+                                            <tr>
+                                                <td>@child.ChildText</td>
+                                                @* <td>@child.ChCharge (@child.ChMarkup m/u)</td> *@
+                                                <td>@child.MarkUpForChildCalender</td>
+                                            </tr>
+                                        }
+
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    @if (Model.ExtraBed.Any())
+                    {
+                        <div class="col-md-6">
+                            <h2>Extra bed</h2>
+                            <table class="table table-bordered bg-white mt-1 table-section">
+                                <tbody>
+                                    @foreach (var extrabed in Model.ExtraBed)
+                                    {
+                                        <tr>
+                                            <td>Incl @extrabed.MealType</td>
+                                            <td>@(extrabed.IsIncluded ? "Yes" : "No")</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ADT</td>
+                                            @* <td>@extrabed.Charge (@extrabed.Markup m/u)</td> *@
+                                            <td>@extrabed.MarkUpForCalender</td>
+                                        </tr>
+                                        foreach (var echild in extrabed.ChildExtraBed)
+                                        {
+                                            <tr>
+                                                <td>@echild.ChildText</td>
+                                                @* <td>@echild.ChCharge (@echild.ChMarkup m/u)</td> *@
+                                                <td>@echild.MarkUpForChildCalender</td>
+                                            </tr>
+                                        }
+
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <h2>Allotment</h2>
+                <table class="table table-bordered bg-white mt-1 table-section">
+                    <tbody>
+                        <tr>
+                            <td>Type</td>
+                            <td>@Model.AllotmentTypeText</td>
+                        </tr>
+                        <tr>
+                            <td>Allotment</td>
+                            <td>@Model.Allotments</td>
+                        </tr>
+                        <tr>
+                            <td>Booked</td>
+                            <td>@Model.BookedRoom</td>
+                        </tr>
+                        <tr>
+                            <td>Cut Off Days</td>
+                            <td>@Model.CutOffDays</td>
+                        </tr>
+                        <tr>
+                            <td>On Request</td>
+                            <td>@(Model.OnRequest.HasValue ? (Model.OnRequest.Value ? "Yes" : "No") : "No")</td>
+                        </tr>  
+                        <tr>
+                            <td>Shared Allotment</td>
+                            <td>@Model.SharedAllotment</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>

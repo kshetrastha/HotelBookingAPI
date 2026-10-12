@@ -1,0 +1,80 @@
+﻿@using Application.Models.SuperAdmin.Package
+@inject IUtilitiesService utilitiesService
+@model StaticPackagePriceModel
+@{
+    var orderedInputList = Model.PriceField.OrderBy(x => x.Order).ToList();
+}
+
+<div class="row m-3">
+    <div class="col-lg-12">
+        <h3>Package price </h3>
+        <formhelper method="post" action="@Url.Action("UpdatePrice","StaticPackage")" id="packagePriceUpdateForm">
+            <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            @foreach (var col in orderedInputList)
+                            {
+                                <th>@col.Name</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.PriceList.Any())
+                        {
+                            <tr>
+                                <td>Cost</td>
+                                @for (int i = 0; i < orderedInputList.Count; i++)
+                                {
+                                    var ix = Model.PriceList.FindIndex(x => x.MasterPriceId == orderedInputList[i].Id);
+                                    <td>
+                                        <input asp-for="PriceList[ix].StaticDetailId" class="form-control" hidden />
+                                        <input asp-for="PriceList[ix].Id" type="text" class="form-control" hidden />
+                                        <input asp-for="PriceList[ix].MasterPriceId" value="@orderedInputList[i].Id"
+                                               class="form-control" hidden />
+                                        <input asp-for="PriceList[ix].Cost" type="number" class="form-control cost-input" data-index="@i" />
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td>Markup</td>
+                                @for (int i = 0; i < orderedInputList.Count; i++)
+                                {
+                                    var ix = Model.PriceList.FindIndex(x => x.MasterPriceId == orderedInputList[i].Id);
+                                    <td>
+                                        <input asp-for="PriceList[ix].Markup" type="number" class="form-control markup-input" data-index="@i" />
+                                        @Html.DropDownListFor(m => m.PriceList[ix].IsMarkupPercentage,
+                                                 utilitiesService.MarkupDropdown(Model.PriceList[ix].IsMarkupPercentage), new { @class = "form-control markup-type", @data_index = i })
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td>Selling</td>
+                                @for (int i = 0; i < orderedInputList.Count; i++)
+                                {
+                                    var ix = Model.PriceList.FindIndex(x => x.MasterPriceId == orderedInputList[i].Id);
+                                    <td>
+                                        <input asp-for="PriceList[ix].Selling" type="number" class="form-control selling-input" data-index="@i" readonly />
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        </formhelper>
+
+    </div>
+
+</div>

@@ -1,0 +1,119 @@
+﻿@using HotelBooking_Client.Models.Transfer
+@model TransferCheckoutModel
+
+<div class="col-xl-8 col-lg-8">
+
+    <form asp-action="CreateBooking" asp-controller="Transfer" method="post" id="transferCheckoutForm">
+        @Html.HiddenFor(model => model.Adult)
+        @Html.HiddenFor(model => model.Child)
+        @Html.HiddenFor(model => model.CheckInDate)
+        @Html.HiddenFor(model => model.CheckInTime)
+        @Html.HiddenFor(model => model.TransferDetailId)
+        @Html.HiddenFor(model => model.From)
+        @Html.HiddenFor(model => model.To)
+        @Html.HiddenFor(model => model.FromName)
+        @Html.HiddenFor(model => model.ToName)
+        @Html.HiddenFor(model => model.PerAdult)
+        @Html.HiddenFor(model => model.PerChild)
+        @Html.HiddenFor(model => model.TotalAmount)
+
+        @Html.HiddenFor(model => model.PricingType)
+        @Html.HiddenFor(model => model.PriceTypeId)
+        @Html.HiddenFor(model => model.VehicleTypeId)
+        @Html.HiddenFor(model => model.VehicleCount)
+
+        @Html.HiddenFor(model => model.LoyaltyPoint)
+        @Html.HiddenFor(model => model.UseLoyaltyPoint)
+        <div class="row x-gap-20 y-gap-20 pt-20">
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.FullName" >
+                    <label class="lh-1 text-16 text-light-1">Full Name</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.FullName, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input">
+                    <input type="text" required asp-for="ContactPerson.Email">
+                    <label class="lh-1 text-16 text-light-1">Email</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.Email, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.PhoneNumber">
+                    <label class="lh-1 text-16 text-light-1">Phone Number</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.PhoneNumber, null, new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.AddressLine1">
+                    <label class="lh-1 text-16 text-light-1">Address line 1</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.AddressLine1, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" asp-for="ContactPerson.AddressLine2">
+                    <label class="lh-1 text-16 text-light-1">Address line 2</label>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.State">
+                    <label class="lh-1 text-16 text-light-1">State/Province/Region</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.State, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="number" required asp-for="ContactPerson.ZipCode">
+                    <label class="lh-1 text-16 text-light-1">ZIP code/Postal code</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.ZipCode, null, new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <textarea rows="6" asp-for="ContactPerson.SpecialRequests"></textarea>
+                    <label class="lh-1 text-16 text-light-1">Special Requests</label>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="row y-gap-20 items-center justify-between">
+                    <div class="col-auto">
+                        <div class="text-14 text-light-1">
+                            By proceeding with this booking, I agree to Malaysia welcome you Terms of Use and Privacy Policy.
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+
+                        <button type="button" id="submitTransferCheckoutButton" class="button h-60 px-24 -dark-1 bg-blue-1 text-white">
+                            Book now <div class="icon-arrow-top-right ml-15"></div>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,99 @@
+﻿@using Application.Models.SuperAdmin.Hotel.PopularLandmark
+@model List<PopularLandmarkDto>
+@{
+    Layout = null;
+}
+
+<div class="inner-item align-items-start">
+
+    <div class="row">
+        <div class="row mb-3">
+            <div class="col-md-5 pull-left">
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.PopularLandmark)))
+                {
+                    <button type="button" class="btn btn-info m-t-10" onclick="pl.AddUpdateModel()">
+                        Add Landmark
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div id="landmarkDataList">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table customize-table table-bordered mb-0 v-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-bottom border-top">Type</th>
+                                <th class="border-bottom border-top">Name</th>
+                                <th class="border-bottom border-top">Distance</th>
+                                <th class="border-bottom border-top">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var landmark in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@landmark.TypeText</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@landmark.Name</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@landmark.Distance km</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown dropstart">
+                                                <a href="#"
+                                                   class="link"
+                                                   id="dropdownMenuButton"
+                                                   data-bs-toggle="dropdown"
+                                                   aria-expanded="false">
+                                                    <i class="fa-solid fa-ellipsis"></i>
+
+                                                </a>
+                                                <ul class="dropdown-menu"
+                                                    aria-labelledby="dropdownMenuButton">
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.PopularLandmark)))
+                                                    {
+                                                        <li>
+
+                                                            <a class="dropdown-item" href="javascript:void(0);"
+                                                               onclick="pl.AddUpdateModel('@landmark.Id','@landmark.Name','@landmark.Distance','@landmark.Type')">
+                                                                <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                    }
+
+                                                    @* <li><a class="dropdown-item" href="javascript:void(0);" onclick="deleteConfirmation('@person.Id')"><i class="fa-regular fa-trash-can"></i> Delete</a></li> *@
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@using Application.Models.Users
+@model UserRoleAddUpdateModel
+
+<div id="AddUpdateRolesModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Assign Roles
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">X</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="assignRoleForm" method="post" asp-action="/SuperAdmin/User/AssignRole" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.userId)
+                    <div class="row">
+                        @if (Model.UserRoles.Any())
+                        {
+                            for (int i = 0; i < Model.UserRoles.Count(); i++)
+                            {
+                                <div class="col-md-3">
+                                    @Html.HiddenFor(model => model.UserRoles[i].RoleId)
+                                    @Html.HiddenFor(model => model.UserRoles[i].RoleName)
+                                    <input type="checkbox" id="@Model.UserRoles[i].RoleId" asp-for="UserRoles[i].Enabled" class="material-inputs filled-in chk-col-light-blue" />
+                                    <label for="@Model.UserRoles[i].RoleId">@Model.UserRoles[i].RoleName</label>
+                                </div>
+                            }
+                        }
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.AssignRole)))
+                {
+                    <button type="button" class="btn btn-info waves-effect" id="assignRoleButton">Save</button>
+
+                }
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

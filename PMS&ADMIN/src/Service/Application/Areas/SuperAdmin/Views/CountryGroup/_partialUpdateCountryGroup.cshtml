@@ -1,0 +1,76 @@
+﻿@using Application.Models.SuperAdmin.Hotel.CountryGroup
+@model UpdateCountryGroupDto
+@{
+    Layout = null;
+}
+<div id="update-CountryGroup" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Create Country Group
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="updateCountryGroupFrom" method="post" asp-controller="CountryGroup" asp-action="Create" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.HotelDetailsId)
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label>Group Name</label>
+                            <input type="text" asp-for="Name" class="form-control" placeholder="Room Property Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @{
+                        var selectedGroupIds = Model.CountryWiseGroup.Select(x => x.Id).ToList();
+                        var selectedCountryIds = Model.CountryWiseGroup.Select(x => x.CountryId).ToList();
+                    }
+
+                    @for (int i = 0; i < selectedGroupIds.Count; i++)
+                    {
+                        @Html.HiddenFor(model => Model.CountryWiseGroup[i].Id, new { Value = selectedGroupIds[i] })
+                        @Html.HiddenFor(model => Model.CountryWiseGroup[i].CountryId, new { Value = selectedCountryIds[i] })
+                    }
+
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label>Select Country</label>
+                            <select asp-for="CountryId" class="form-control" multiple>
+
+                                @foreach (var countryGroup in Model.CountryWiseGroup)
+                                {
+                                    <option value="@countryGroup.CountryId" selected>@countryGroup.CountryName</option>
+                                }
+                                @foreach (var country in Model.CountryList)
+                                {
+                                    <option value="@country.Id">@country.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CountryId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label>Description</label>
+                            <textarea asp-for="Description" type="text" class="form-control" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.CountryGroup)))
+                {
+                    <button type="button" class="btn btn-info waves-effect" id="updateCountryGroupButton">Save</button>
+                }
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

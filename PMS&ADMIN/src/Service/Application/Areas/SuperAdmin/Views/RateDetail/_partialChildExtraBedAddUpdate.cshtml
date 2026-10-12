@@ -1,0 +1,26 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@model ExtraBedChildDetailModel
+@inject IUtilitiesService utilitiesService
+
+<input type="hidden" name="EBConfig[@Model.counter].ChildExtraBedConfig[@Model.childCounter].ChildConfigId" id="@Model.ChildEBId" value="@Model.ChildEBId">
+
+<div class="col-md-3">
+    <label>Charge</label>
+    <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input class="form-control" type="text" name="EBConfig[@Model.counter].ChildExtraBedConfig[@Model.childCounter].Charge" id="Charge" autocomplete="off" value="@Model.ChCharge">
+        <span asp-validation-for="ChCharge" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="col-md-3">
+    <label>Markup</label>
+    <div class="input-group">
+        <input class="form-control" type="text" name="EBConfig[@Model.counter].ChildExtraBedConfig[@Model.childCounter].Markup" id="ChMarkup" autocomplete="off" value="@Model.ChMarkup">
+        <div class="input-group-addon">
+            @Html.DropDownList($"EBConfig[{Model.counter}].ChildExtraBedConfig[{Model.childCounter}].IsMarkupPercentage", new SelectList(utilitiesService.MarkupDropdown(), "Value", "Text"), new { @class = "form-select addon-dropdown" })
+        </div>
+        <span asp-validation-for="ChMarkup" class="text-danger"></span>
+    </div>
+</div>
+

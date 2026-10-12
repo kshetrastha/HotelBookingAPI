@@ -1,0 +1,111 @@
+﻿@using HotelBooking_Client.Models.Cregis
+@model CregisAddressData
+@{
+    Layout = null;
+}
+
+
+<!-- Modal -->
+<div class="modal fade" id="cregisModal" tabindex="-1" aria-labelledby="depositModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <input  type="hidden" id="BookingOrderId" value="@Model.BookingOrderId"/>
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="depositModalLabel">Payment Information</h5>
+
+
+                <button type="button" class="btn-close btnclose" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body row mb-2">
+                <div class="col-12">
+                    <p>
+                        <h6> Notes * </h6>
+                        <ul>
+                            <li>
+                                Our wallet is dynamic and updates every 45 minutes, so please top up
+                                within 45 minutes to ensure your balance remains active.
+                            </li>
+                            <li>
+                                The company will not be responsible for any funds added to the wallet
+                                more than 45 minutes after the top-up is created.
+                            </li>
+                            <li>
+                                If the amount paid is less than the displayed amount, the company will not
+                                be responsible and the tier will not be activated.
+                            </li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+
+                <div class="row mb-2">
+                    <div class="col-12">
+                        Total Amount To Send:
+                        <strong>
+                            <span class="amounttoSend">@Model.RequestedAmount</span>
+                            @Model.Currency
+                        </strong>
+                        <small class="text-muted">(total confirms needed: 10)</small>
+                    </div>
+                </div>
+
+                @if (Model.TokenRate.HasValue && Model.TokenRate.Value > 0)
+                {
+                    <div class="row mb-2">
+                        <div class="col-12">
+                            Rate : <strong>@Model.TokenRate</strong>
+                        </div>
+                    </div>
+                }
+
+                <div class="row my-3 text-center">
+                    <div class="col-12">
+                        <input type="hidden" id="paymentaddress_qr" value="@Model.Address" />
+                        <div id="qrCode_depositv2"></div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row mb-2">
+                    <div class="col-md-12 fw-bold">Send To Address     : <span class="paymentAddress">@Model.Address</span></div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <small class="text-danger">
+                            Do not send value to us if address status is expired!
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer ">
+                <button type="button"
+                        class="btn btn-info"
+                        id="btnCopyAddressv2"
+                        data-clipboard-text="@Model.Address">
+                    Copy Address
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnCopyAmtv2"
+                        data-clipboard-text="@Model.RequestedAmount">
+                    Copy Amount
+                </button>
+                <button type="button" class="btn btn-secondary btnclose" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

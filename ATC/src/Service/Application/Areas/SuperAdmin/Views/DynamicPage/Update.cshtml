@@ -1,0 +1,36 @@
+﻿@using Application.Models.SuperAdmin.DynamiPage
+@model DynamicPageDto
+@{
+    Layout = null;
+}
+<div id="dynamicFormModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Update
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="dynamicFormModalFrom" method="post" asp-action="/SuperAdmin/DynamicPage/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.SettingType)
+                    @Html.HiddenFor(x => x.SettingTypeDescription)
+                    <div class="form-group">
+                        <label>Description</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Description" class="form-control" placeholder="Description" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="dynamicFormModalButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

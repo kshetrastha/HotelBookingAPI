@@ -1,0 +1,45 @@
+﻿@using Application.Models.SuperAdmin.Authorization.RoleModel
+@model RoleUpdateModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Home</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="/SuperAdmin/Role">
+                    Role
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Update</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid " id="dataListContainer">
+    <div class="row">
+        <div class="col-lg-12">
+            @await Html.PartialAsync("_partialRoleAddOrUpdate", Model.Detail)
+
+
+            <div class="card" id="permissionContainer">
+                @await Html.PartialAsync("_partialPermissionUpdate", Model)
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/role/roleupdate.js"></script>
+    <script>
+        $(document).ready(function () {
+            var ru = new roleUpdate();
+            ru.init();
+        });
+    </script>
+}

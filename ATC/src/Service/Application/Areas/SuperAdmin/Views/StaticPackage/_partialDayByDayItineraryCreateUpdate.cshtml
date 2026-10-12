@@ -1,0 +1,71 @@
+﻿@using Application.Models.SuperAdmin.Package
+@inject IUtilitiesService utilitiesService
+@model DayToDayItineraryCreateUpdateModel
+@{
+    var textToShow = Model.Id != Guid.Empty ? "Update" : "Create New";
+}
+<div class="row">
+    <div class="col-md-12 m-2">
+        <h3>@textToShow</h3>
+        <formhelper method="post" action="@Url.Action("DayByDayItineraryUpdate","StaticPackage")" id="updateDayByDayItineraryDataForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+            <input type="hidden" id="StaticDetailId" name="StaticDetailId" value="@Model.StaticDetailId" />
+            <div class="row">
+
+                <div class="row mb-1">
+                    <div class="col-md-3">
+                        <label>Day</label>
+                        <input asp-for="Days" type="number" class="form-control" placeholder="Day" value="@(Model.Days == 0 ? "" : Model.Days)" />
+                        <span asp-validation-for="Days" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3 pt-4">
+                        <input type="checkbox" asp-for="HasLunch" class="material-inputs filled-in chk-col-light-blue" />
+                        <label asp-for="HasLunch">Has Lunch?</label>
+                    </div>
+                    <div class="col-md-3 mb-3 pt-4">
+                        <input type="checkbox" asp-for="HasBreakfast" class="material-inputs filled-in chk-col-light-blue" />
+                        <label asp-for="HasBreakfast">Has Breakfast?</label>
+                    </div>
+                    <div class="col-md-3 mb-3 pt-4">
+                        <input type="checkbox" asp-for="HasDinner" class="material-inputs filled-in chk-col-light-blue" />
+                        <label asp-for="HasDinner">Has Dinner?</label>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <label>Description</label>
+                        <textarea asp-for="Info" type="text" class="form-control initializeTinyMce" placeholder="Info"></textarea>
+                        <span asp-validation-for="Info" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-md-6">
+                        <label>Image</label>
+                        <input asp-for="File" type="file" class="form-control">
+                        <span asp-validation-for="File" class="text-danger"></span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.FileURL))
+                    {
+                        <div class="col-md-6">
+                            <div class="row image-container" id="packageImageList">
+                                <div class="col-lg-2 col-md-4 text-center uploaded-image m-2">
+                                    <img src="@Model.FileURL" alt="Picture" class="img-responsive radius equal-size-image d-sm-table" />
+                                    <br>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        </formhelper>
+    </div>
+</div>

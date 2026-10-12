@@ -1,0 +1,80 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.Surcharge
+@using Application.ServiceExtension
+@model List<SurChargeDetailModel>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-hover mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th></th>
+                        <th>Surcharge Name</th>
+                        <th>Room Category</th>
+                        <th>Surcharge Type </th>
+                        <th>Period</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var surcharge in Model)
+                        {
+                            @Html.HiddenFor(x => surcharge.HotelRoomTypeId)
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="@surcharge.Id" class="material-inputs filled-in chk-col-light-blue" name="selectedSurcharge" value="@surcharge.Id"
+                                           data-id="@surcharge.Id">
+                                    <label for="@surcharge.Id"></label>
+                                </td>
+                                <td>@surcharge.Name</td>
+                                <td>@surcharge.RoomTypeName</td>
+                                <td>@surcharge.SurChargeTypeName.ToString()</td>
+                                <td>@(surcharge.StartDate.FormatDate() + " - " + surcharge.EndDate.FormatDate())</td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            <li>
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateSurCharge)))
+                                                {
+                                                    <a href="javascript:void(0);" onclick="editHotelSurchargeDetail('@surcharge.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Edit
+                                                    </a>
+                                                }
+                                            </li>
+                                            <li>
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Delete, DefaultResource.RateSurCharge)))
+                                                {
+                                                    <a href="javascript:void(0);" onclick="deleteHotelSuechargeDetail('@surcharge.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Delete
+                                                    </a>
+                                                }
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-center" colspan="5">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

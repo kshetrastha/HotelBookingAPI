@@ -1,0 +1,42 @@
+﻿@using Application.Models.SuperAdmin.Hotel.ContactPerson
+@model ContactPersonPaginationModel
+
+<div class="inner-item align-items-start">
+    <div id="personListContainer">
+        <form method="post" action="@Url.Action("Index","Amenities")" id="contactPersonForm">
+            <div class="row">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input type="text" asp-for="Name" class="form-control" placeholder="Search by name" />
+                        </div>
+                    </div>
+                    @Html.HiddenFor(model => model.HotelId)
+                    <div class="col-md-3">
+                        <button type="button" id="btn-search" class="btn btn-success">
+                            <i class="fa fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.HotelContactPerson)))
+                    {
+                        <div class="col-md-5 pull-left">
+                            <button type="button" class="btn btn-info m-t-10" onclick="openCreateModel()">
+                                Add Contact
+                            </button>
+                        </div>
+                    }
+
+                    <div class="col-md-1 pull-right">
+                        <div class="page-size-selector">
+                            @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contactPersonDataList">
+                @await Html.PartialAsync("_partialDataList", Model)
+            </div>
+        </form>
+    </div>
+</div>

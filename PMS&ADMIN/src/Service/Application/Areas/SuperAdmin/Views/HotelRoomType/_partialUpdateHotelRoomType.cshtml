@@ -1,0 +1,66 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomType
+
+@model RoomTypeDto
+
+<div id="update-hotelRoomType" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Update Room Type
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="updateHotelRoomTypeFrom" method="post" asp-action="/SuperAdmin/HotelRoomType/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.HotelDetailsId)
+                    @Html.HiddenFor(x=>x.RoomTypeId)
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="RoomTypeName" class="control-label col-form-label">
+                                Room Type
+                            </label>
+                            <input type="number" asp-for="RoomTypeName" class="form-control" placeholder="Name" readonly/>
+                            <span asp-validation-for="RoomTypeName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="AvailableRooms" class="control-label col-form-label">
+                                Available Rooms
+                            </label>
+                            <input type="number" asp-for="AvailableRooms" class="form-control" placeholder="Available Rooms" />
+                            <span asp-validation-for="AvailableRooms" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="RoomNumber" class="control-label col-form-label">
+                                Number of Rooms
+                            </label>
+                            <input type="text" asp-for="RoomNumber" class="form-control" placeholder="Number of Rooms" />
+                            <span asp-validation-for="RoomNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Description" class="control-label col-form-label">
+                                Description
+                            </label>
+                            <input type="textarea" asp-for="Description" class="form-control" placeholder="Description" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+
+                        </div>
+                    </div>
+                </formhelper>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="updateHotelRoomTypeButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@using HotelBooking_Client.Models.Blog
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@using HotelBooking_Client.ServiceExtension.Helpers
+@model BlogPaginationModel
+@{
+    var maxWords = 450;
+}
+
+<div class="row y-gap-30">
+    @if (Model.DataList != null && Model.DataList.Any())
+    {
+        foreach (var item in Model.DataList)
+        {
+            var detailURL = Url.Action("Detail", "Blog", new { Id = item.Id });
+            <a href="@detailURL" class="blogCard -type-1 col-12">
+                <div class="row y-gap-15 items-center md:justify-center md:text-center">
+                    <div class="col-auto">
+                        <div class="blogCard__image rounded-4">
+                            <div class="ratio ratio-1:1 w-250">
+                                <img src="@item.FileUrl" alt="image" class="img-ratio rounded-4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md">
+                        <div class="text-15 text-light-1">
+                            @item.CreatedDate.MMMddYYYYFormat()
+                            <span class="mr-10 ml-10">|</span>
+                            <span>
+                                <i class="icon-eye"></i> @item.TotalView views
+                            </span>
+                        </div>
+
+                        <h3 class="text-22 text-dark-1 mt-10 md:mt-5">
+                            @item.Title
+                        </h3>
+
+                        <div class="text-15 lh-16 text-light-1 mt-10 md:mt-5">
+                            @{
+                                var desc = string.IsNullOrWhiteSpace(item.Description) ? "N/A" : item.Description;
+                                if (desc.Length >= maxWords)
+                                {
+                                    desc = string.Join("", desc.Take(maxWords)) + "...";
+                                }
+                            }
+                            @desc
+                        </div>
+                    </div>
+                </div>
+            </a>
+        }
+    }
+    else
+    {
+        <p>Data not found.</p>
+    }
+</div>
+<div class="border-top-light mt-30 pt-30">
+    <div class="row justify-between">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage)
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+</div>

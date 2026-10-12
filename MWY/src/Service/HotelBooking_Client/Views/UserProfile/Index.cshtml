@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_ProfileLayout.cshtml";
+    ViewData["UserNormalHeader"] = "Yes";
+    ViewData["ActiveSideBar"] = SideBarEnum.Dashboard;
+}
+
+<div class="row y-gap-20 justify-between items-end pb-60 lg:pb-40 md:pb-32">
+    <div class="dashboard-inner">
+        <div class="col-auto">
+
+            <h1 class="text-30 lh-14 fw-600">Dashboard</h1>
+            <div class="text-15 text-light-1">Mayaysia welcomes you</div>
+
+        </div>
+        <div class="row y-gap-30 mt-5">
+
+            <div class="col-xl-3 col-md-6">
+                <div class="py-30 px-30 rounded-4 bg-white shadow-3">
+                    <a href="/" class="dashboard-item">
+                        <i class="icon-bed text-30 mr-10"></i>
+                        <h4>Hotels</h4>
+                        <p>Manage &amp; access the history of your flights</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="py-30 px-30 rounded-4 bg-white shadow-3">
+                    <a href="@Url.Action("Profile", "UserProfile")" class="dashboard-item">
+                        <i class="icon-user text-30 mr-10"></i>
+                        <h4>Personal Info</h4>
+                        <p>Manage &amp; access the your personal information</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="py-30 px-30 rounded-4 bg-white shadow-3">
+                    <a href="@Url.Action("MyBooking", "UserProfile")" class="dashboard-item">
+                        <i class="icon-price-label text-30 mr-10"></i>
+                        <h4>Payments &amp; Wallet</h4>
+                        <p>Review payment wallet history and add fund</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="py-30 px-30 rounded-4 bg-white shadow-3">
+                    <a href="#" class="dashboard-item">
+                        <i class="icon-shield text-30 mr-10"></i>
+                        <h4>Login &amp; Security</h4>
+                        <p>Update your password and secure your account</p>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

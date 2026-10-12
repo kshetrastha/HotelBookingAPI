@@ -1,0 +1,46 @@
+﻿@using FrontDesk.Models.Allotment
+@using FrontDesk.ServiceExtension
+@model List<HotelRoomTypeListModel>
+@{
+    ViewData["Title"] = "Allotment";
+    var hotelId = User.HotelList()?.FirstOrDefault();
+}
+<link href="~/css/allotment-style.css" rel="stylesheet" />
+
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-body">
+
+            <div class="scheduler-container">
+                <div id="allotment-calendar">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/allotmentcalendar.js"></script>
+    <script>
+        $(document).ready(function () {
+            const roomListData = @(Json.Serialize(Model));
+            const HotelDetailsId = '@hotelId'
+            $("#allotment-calendar").roomTypeScheduler({
+                roomTypes: roomListData ,
+                fetchData: async function (startDate, endDate) {
+                    const response = await fetch(`https://localhost:7203/api/hotel/allotment/list?HotelDetailsId=${HotelDetailsId}&StartDate=${startDate}&EndDate=${endDate}`);
+                    const json = await response.json();
+                    return {allotments: json.data, statusDates: null};
+                },
+                onCellClick: function (roomTypeId, date, Id) {
+                    console.log("Single click:", roomTypeId, date, Id);
+                },
+                onRangeSelect: function ({ roomTypeId, startDate, endDate, dates,Ids }) {
+                    console.log("Muti select:", roomTypeId, startDate,endDate, dates,Ids);
+                    alert(`Booking for ${roomTypeId}: ${startDate} to ${endDate}`);
+                }
+            });
+        });
+    </script>
+}

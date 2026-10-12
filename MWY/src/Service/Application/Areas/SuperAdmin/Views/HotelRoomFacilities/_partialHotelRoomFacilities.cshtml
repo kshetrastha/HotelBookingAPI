@@ -1,0 +1,55 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomFacilities
+@model HotelRoomFacilitiesCreateListModel
+@{
+    Layout = null;
+}
+
+<div id="updateFacilitiesModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Select Facilities
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="updateFacilitiesForm" asp-AddDOMContentLoaded="false" method="post"
+                            asp-controller="HotelRoomFacilities" asp-action="Update" class="form-horizontal form-material">
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table class="table customize-table table-hover mb-0 v-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Provided</th>
+                                        <th>Chargeable</th>
+                                        <th>Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.FacilitiesList.Any())
+                                    {
+                                        @Html.EditorFor(x => x.FacilitiesList)
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td class="text-center" colspan="4">Room facilities not found</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </formhelper>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info waves-effect" id="saveRoomFacilities">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+

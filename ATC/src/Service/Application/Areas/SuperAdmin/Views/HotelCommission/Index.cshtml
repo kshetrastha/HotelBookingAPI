@@ -1,0 +1,67 @@
+﻿@using Application.Models.SuperAdmin.GlobalSetting.HotelCommission
+@model List<HotelCommissionModel>
+
+@{
+    ViewData["Title"] = "Setting";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Setting</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Hotel Commission</li>
+        </ol>
+    </div>
+</div>
+
+
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <input type="text" id="Keyword" class="form-control" placeholder="Search by hotel name" />
+                            <button type="button" id="btn-search" class="btn btn-success">
+                                <i class="fa fa-search"></i>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" id="dataListDiv">
+
+                    @await Html.PartialAsync("_partialHotelCommissionList", Model)
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelcommission/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var hc = new HotelCommission();
+            hc.init();
+        });
+    </script>
+}

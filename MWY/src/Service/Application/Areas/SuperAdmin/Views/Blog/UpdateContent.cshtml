@@ -1,0 +1,66 @@
+﻿@using Application.Models.SuperAdmin.Blog
+@model BlogCreateUpdateModel
+@{
+    ViewData["Title"] = "Create Template";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" type="text/css" href="~/lib/bootstrap-3.4.1/css/bootstrap.min.css" data-type="keditor-style" />
+    <link rel="stylesheet" type="text/css" href="~/lib/font-awesome-4.7.0/css/font-awesome.min.css" data-type="keditor-style" />
+    <!-- Start of KEditor styles -->
+    <link rel="stylesheet" type="text/css" href="~/lib/keditor/dist/css/keditor.css" data-type="keditor-style" />
+    <link rel="stylesheet" type="text/css" href="~/lib/keditor/dist/css/keditor-components.css" data-type="keditor-style" />
+    <!-- End of KEditor styles -->
+    <link rel="stylesheet" type="text/css" href="~/lib/code-prettify/src/prettify.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/examples.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div data-keditor="html" style="max-width: 1200px; margin: 0 auto;">
+        <div id="content-area">
+            @if (Model.Content != null)
+            {
+                @Html.Raw(Model.Content)
+            }
+        </div>
+    </div>
+    <form id="keditor-form" method="post" action="@Url.Action("SaveContent","Blog")" enctype="multipart/form-data">
+        <input type="hidden" name="Id" value="@Model.Id">
+        <input type="hidden" name="Content" id="keditor-content">
+    </form>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <!-- jQuery UI JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <!-- CKEditor -->
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+    <!-- KEditor -->
+    <script src="https://cdn.jsdelivr.net/gh/Kademi/keditor/dist/js/keditor.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/Kademi/keditor/dist/js/keditor-components.min.js"></script>
+    <!-- Code Prettify -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/google-code-prettify/1.0.7/src/prettify.js"></script>
+    <!-- js-beautify -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.7.5/js/lib/beautify.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.7.5/js/lib/beautify-html.js"></script>
+    <script type="text/javascript" data-keditor="script">
+        $(function () {
+            $('#content-area').keditor({
+                snippetsUrl: '@Url.Action("LoadSnippets", "Tour", new { area = "SuperAdmin" })',
+                onSave: function (content) {
+                    $('#keditor-content').val(content);
+                    $('#keditor-form').submit();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

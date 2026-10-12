@@ -1,0 +1,90 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelAddress
+@model HotelAddressCreateModel
+
+<div class="inner-item align-items-start">
+    <formhelper id="hotelAddressForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="HotelAddress" asp-action="SaveAddress" class="form-horizontal">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.HiddenFor(model => model.HotelDetailsId)
+                    @Html.HiddenFor(model => model.IsActive)
+                    <div class="row mb-1">
+                        <div class="col-md-6">
+                            <label>Address Line 1</label>
+                            <input type="text" asp-for="AddressLine1" class="form-control" placeholder="Address Line 1">
+                            <span asp-validation-for="AddressLine1" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Address Line 2</label>
+                            <input type="text" asp-for="AddressLine2" class="form-control" placeholder="Address Line 2">
+                            <span asp-validation-for="AddressLine2" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-1">
+                        <div class="col-md-6">
+                            <label>Country</label>
+                            @Html.DropDownListFor(model => model.CountryId, new SelectList(Model.CountryList, "Id", "Text"), new { @class = "form-control" })
+                            <span asp-validation-for="CountryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>State</label>
+                            @if (Model.StateList != null && Model.StateList.Any())
+                                @Html.DropDownListFor(model => model.StateId, new SelectList(Model.StateList, "Id", "Text"), new { @class = "form-control" })
+                            else
+                                @Html.DropDownListFor(model => model.StateId, new SelectList("", ""), "Select State", new { @class = "form-control", @disabled = "disabled" })
+                            <span asp-validation-for="StateId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-1">
+                        <div class="col-md-6">
+                            <label>City</label>
+                            <input type="text" asp-for="City" class="form-control" placeholder="City">
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Zip</label>
+                            <input type="text" asp-for="Zip" class="form-control" placeholder="Zip">
+                            <span asp-validation-for="Zip" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label>Latitude</label>
+                            <input type="text" asp-for="Latitude" class="form-control" placeholder="Latitude">
+                            <span asp-validation-for="Latitude" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Longitude</label>
+                            <input type="text" asp-for="Longitude" class="form-control" placeholder="Longitude">
+                            <span asp-validation-for="Longitude" class="text-danger"></span>
+                        </div>
+                    </div>                    
+                    <div class="row mb-1">
+                        <div class="col-md-6">
+                            <label>Area</label>
+                            <input type="text" asp-for="Area" class="form-control" placeholder="Area">
+                            <span asp-validation-for="Area" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Distance from airport</label>
+                            <input type="text" asp-for="DistanceFromAirport" class="form-control" placeholder="DistanceFromAirport">
+                            <span asp-validation-for="DistanceFromAirport" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.Hotel)))
+        {
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+
+    </formhelper>
+</div>

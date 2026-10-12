@@ -1,0 +1,53 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Hotel.PopularLandmark
+@model PopularLandmarkDto
+@{
+    Layout = null;
+}
+<div id="addUpdateLandMarkModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    LandMark
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="addUpdateLandmarkFrom" method="post" asp-action="/SuperAdmin/PopularLandMark/AddUpdate" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.HotelDetailId)
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Type</label>
+                                <div class="input-group">
+                                    @Html.DropDownListFor(m => m.Type, Html.GetEnumSelectListWithDescription<LandmarkEnum>(), "Select Type", new { @class = "form-control" })
+                                </div>
+                                <span asp-validation-for="Type" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label>Name</label>
+                                <input type="text" asp-for="Name" class="form-control" placeholder="Landmark Name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label>Distance(km)</label>
+                                <input type="number" asp-for="Distance" class="form-control" placeholder="Description" step="any" />
+                                <span asp-validation-for="Distance" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="addUpdateLandmarkButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

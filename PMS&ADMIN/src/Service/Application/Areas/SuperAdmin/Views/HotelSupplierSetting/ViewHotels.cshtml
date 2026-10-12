@@ -1,0 +1,115 @@
+﻿@using Application.Models.SuperAdmin.GlobalSetting.HotelSupplierSetting
+@model List<InternalHotelModel>
+
+<div id="viewHotelModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog  modal-xl">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    View Supplier Hotels
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="col-lg-12">
+                    <div class="">
+                        <div class="" id="dataListDiv">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="table-responsive">
+                                        <table class="table customize-table table-bordered mb-0 v-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="border-bottom border-top">Hotel Name</th>
+                                                    <th class="border-bottom border-top">Tp-Hotel ID</th>
+                                                    <th class="border-bottom border-top">Hotel Bed ID</th>
+                                                    <th class="border-bottom border-top">Status</th>
+                                                      <th class="border-bottom border-top">Actions</th>  
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model != null && Model.Any())
+                                                {
+                                                    @foreach (var hotel in Model)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                <div class="d-flex align-items-center">
+                                                                    <span class="fw-normal">@hotel.HotelName</span>
+                                                                </div>
+                                                            </td>
+                                                           
+                                                            <td>
+                                                                @hotel.TpHotelId
+                                                            </td>
+                                                            <td>
+                                                                @(string.IsNullOrEmpty(hotel.HotelBedId) ? "N/A" : hotel.HotelBedId)
+                                                            </td>
+                                                            <td>
+                                                                @(hotel.IsActive ? "Active" : "Inactive")
+                                                            </td>
+                                                           <td>
+                                                                <div class="dropdown dropstart">
+                                                                    <a href="#"
+                                                                       class="link"
+                                                                       id="dropdownMenuButton"
+                                                                       data-bs-toggle="dropdown"
+                                                                       aria-expanded="false">
+                                                                        <i class="fa-solid fa-ellipsis"></i>
+                                                                    </a>
+                                                                    <ul class="dropdown-menu"
+                                                                        aria-labelledby="dropdownMenuButton">
+                                                                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.Roles)))
+                                                                        {
+                                                                            <li>
+                                                                                @if (hotel.IsActive)
+                                                                                {
+                                                                                    <a class="dropdown-item" href="javaScript:void(0)" onclick="ToggleStatus('@hotel.Id',false)">
+                                                                                        <i class="fa-solid fa-toggle-off"></i> Set Inactive
+                                                                                    </a>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <a class="dropdown-item" href="javaScript:void(0)" onclick="ToggleStatus('@hotel.Id',true)">
+                                                                                        <i class="fa-solid fa-toggle-on"></i> Set Active
+                                                                                    </a>
+                                                                                }                                                                              
+                                                                             
+                                                                            </li>
+                                                                            <li>
+
+                                                                               
+                                                                                <a class="dropdown-item" href="javaScript:void(0)" onclick="DeleteStatus('@hotel.Id')">
+                                                                                    <i class="fa-solid fa-trash"></i> Delete
+                                                                                </a>
+                                                                            </li>
+                                                                        }
+
+                                                                    </ul>
+                                                                </div>
+                                                            </td> 
+                                                        </tr>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <tr>
+                                                        <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

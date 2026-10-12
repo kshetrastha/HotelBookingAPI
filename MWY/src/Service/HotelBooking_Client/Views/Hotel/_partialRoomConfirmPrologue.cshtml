@@ -1,0 +1,60 @@
+﻿@using HotelBooking_Client.Models.PrologueAPI
+@model CheckOutHotelModel
+@{
+    Layout = null;
+    var totalRoomCount = Model.roomList.Sum(x => x.numberOfRooms);
+    var totalPrice = Model.roomList.Sum(x => x.PriceSelected);
+}
+<div class="sticky-wrapper">
+    <div class="sidebar sticky">
+        @if (Model.roomList.Any())
+        {
+            <div class="text-14 lh-1">@totalRoomCount rooms for</div>
+            <div class="text-22 fw-500 lh-17 mt-5">@Model.Currency @totalPrice</div>
+
+            <form asp-action="RoomCheckout" asp-controller="Hotel" id="roomConfirmationForm" method="GET">
+                @Html.HiddenFor(model => model.Adult)
+                @Html.HiddenFor(model => model.Child)
+                @Html.HiddenFor(model => model.Room)
+                @Html.HiddenFor(model => model.Nationality)
+                @Html.HiddenFor(model => model.DateRange)
+                @Html.HiddenFor(model => model.Address)
+                @Html.HiddenFor(model => model.Currency)
+                @for (int i = 0; i < Model.PAX.Count; i++)
+                {
+                    @Html.HiddenFor(model => Model.PAX[i].RoomNumber)
+                    @Html.HiddenFor(model => Model.PAX[i].Adult)
+                    @Html.HiddenFor(model => Model.PAX[i].Child)
+                }
+                @for (int i = 0; i < Model.roomList.Count; i++)
+                {
+                    @Html.HiddenFor(model => Model.roomList[i].HotelId)
+                    @Html.HiddenFor(model => Model.roomList[i].RequestCode)
+                    @Html.HiddenFor(model => Model.roomList[i].AvailToken)
+                    @Html.HiddenFor(model => Model.roomList[i].ProviderCode)
+                    @Html.HiddenFor(model => Model.roomList[i].roomDescription)
+                    @Html.HiddenFor(model => Model.roomList[i].roomTotalCoastInclusive)
+                    @Html.HiddenFor(model => Model.roomList[i].PriceSelected)
+                    @Html.HiddenFor(model => Model.roomList[i].RoomTypeCode)
+                    @Html.HiddenFor(model => Model.roomList[i].RoomCategoryCode)
+                    @Html.HiddenFor(model => Model.roomList[i].RoomCode)
+                    @Html.HiddenFor(model => Model.roomList[i].numberOfRooms)
+                }
+                <button type="submit" class="button h-50 px-24 -dark-1 bg-blue-1 text-white mt-10">
+                    Reserve <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </form>
+            <div class="text-15 fw-500 mt-30">You'll be taken to the next step</div>
+        }
+        else
+        {
+            <div class="text-14 lh-1">
+                Select room before reservation
+            </div>
+        }
+
+        <ul class="list-disc y-gap-4 pt-5">
+            <li class="text-14">Confirmation is immediate</li>
+        </ul>
+    </div>
+</div>

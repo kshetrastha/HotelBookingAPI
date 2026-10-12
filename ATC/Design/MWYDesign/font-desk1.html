@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en" data-x="html" data-x-toggle="html-overflow-hidden">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="UTF-8">
+  <title>Malasia Welcomes You | Front Desk</title>
+  <meta content="" name="description"/>
+    <meta content="" name="keywords"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta content="telephone=no" name="format-detection"/>
+    <meta name="HandheldFriendly" content="true"/>
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.png"/>
+  <!--[if lt IE 9 ]>
+    <script src="/assets/js/separate-js/html5shiv-3.7.2.min.js" type="text/javascript"></script><meta content="no" http-equiv="imagetoolbar">
+    <![endif]-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" type="text/css" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+   <!-- Google fonts -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/vendors.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+  
+
+  
+
+ .front-desk-search .form-control {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #54667a;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #e9ecef;
+    appearance: none;
+    border-radius: 4px;
+    box-shadow: unset;
+    transition: border-color 0.15sease-in-out, box-shadow 0.15sease-in-out;
+    position: relative;
+}
+
+.datepicker-dropdown
+{
+  position: absolute !important;
+  background: #fff;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+z-index: 999;}
+
+.datepicker .day, .datepicker .dow {
+    padding: 5px 10px;
+}
+
+/* 
+    .font-desk .roomGrid__header {
+    display: grid;
+    grid-template-columns:160px 160px 123px auto auto 270px;
+    }
+
+    .font-desk .roomGrid__content {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 30px;
+}
+
+.font-desk .room-type-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: 160px auto;
+} */
+.font-desk .form-control {
+    border: 1px solid #dddddd;
+    padding: 3px 10px;
+    max-width: 100px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+/* 
+img.profile-hotel
+{max-width: 100px;
+height: auto;} */
+
+
+
+
+
+.table-header {
+      background-color: #13357B;
+      color: white;
+      font-weight: bold;
+    }
+    .room-card {
+      padding: 20px 0;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .room-card:last-child{
+      border-bottom: none;
+    }
+    .room-img {
+      width: 120px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .side-info {
+      background-color: #f6f7fb;
+      padding: 30px;
+     
+      height: 100%;
+    }
+    .side-info h6 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .info-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .info-list li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 20px;
+    }
+    .info-list li::before {
+      content: '•';
+      color: #0d2c74;
+      position: absolute;
+      left: 0;
+    }
+
+    @media only screen and (max-width: 991px) {
+
+      .d-none-991
+      {display:none;}
+      
+    }
+
+    .container{
+      max-width: 1500px;
+    }
+
+
+
+  </style>
+
+
+ 
+</head>
+
+<body>
+  <div class="preloader js-preloader">
+    <div class="preloader__wrap">
+      <div class="preloader__icon">
+        <img src="assets/img/preloader.gif">
+      </div>
+    </div>
+    <div class="preloader__title">Malaysia Welcomes You</div>
+  </div>
+
+  <main>
+    <div class="header-margin"></div>
+    <header data-add-bg="" class="header bg-dark-3 js-header" data-x="header" >
+      <div data-anim="fade" class="header__container container-fluid container-fluid--alternate">
+        <div class="row justify-between items-center">
+
+          <div class="col-auto">
+            <div class="d-flex items-center">
+              <a href="index.html" class="header-logo mr-20" data-x="header-logo" data-x-toggle="is-logo-dark">
+                <img src="assets/img/logo.png" alt="logo icon">
+                <img src="assets/img/logo.png" alt="logo icon">
+              </a>
+            </div>
+          </div>
+          
+
+          <div class="col-auto">
+            <div class="d-flex items-center">
+
+              <div class="header-menu " data-x="mobile-menu" data-x-toggle="is-menu-active">
+                <div class="mobile-overlay"></div>
+
+                <div class="header-menu__content">
+                  <div class="mobile-bg js-mobile-bg"></div>
+
+                  <div class="menu js-navList">
+                    <ul class="menu__nav text-white -is-active">
+
+                        <li>
+                            <a href="index.html">
+                              Home
+                            </a>
+                          </li>
+
+                          <li>
+                            <a href="#">
+                              Guide Tips
+                            </a>
+                          </li>
+
+
+                    </ul>
+                  </div>
+                  <div class="mobile-footer px-20 py-20 border-top-light js-mobile-footer">
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="dropdown js-dropdown account">
+                <div class="dropdown__button d-flex items-center text-white rounded-4 px-15 h-50 text-14" data-el-toggle=".js-account-toggle">
+                  <span class="js-dropdown-title icon-user text-inherit text-22 "></span>
+                  <i class="icon icon-chevron-sm-down text-7 ml-10"></i>
+                </div>
+                <div class="toggle-element -dropdown  js-click-dropdown js-account-toggle">
+                  <div class="text-14 js-dropdown-list">
+
+                    <div><a href="index.html" class="d-block">My account</a></div>
+
+                    <div><a href="login.html" class="d-block">Profile</a></div>
+
+                    <div><a href="signup.html" class="d-block">Setting</a></div>
+
+                    <div><a href="#" class="d-block">Logout</a></div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-none xl:d-flex x-gap-20 items-center pl-30 text-white" data-x="header-mobile-icons" data-x-toggle="text-white">
+                
+                <div><button class="d-flex items-center icon-menu text-inherit text-20" data-x-click="html, header, header-logo, header-mobile-icons, mobile-menu"></button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>   
+ 
+
+    <section class="pt-40 pb-40 bg-blue-2 front-desk-search ">
+      <div class="container">
+        <div class="bg-white px-10 py-10 ">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="form-group mb-4">
+              <label for="">Check in</label>
+              <div class="input-group">
+                <input type="text" class="form-control datepickerinit" />
+                
+              </div>
+              
+
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-4">
+              <label for="">Check out</label>
+              <div class="input-group">
+                <input type="text" class="form-control datepickerinit" />
+                
+              </div>
+              
+            </div>
+          </div>
+          <div class="col-md-1">
+            <div class="form-group mb-4">
+              <label for="">Room</label>
+              <input name="" type="text" class="form-control" placeholder="">
+              
+            </div>
+          </div>
+          <div class="col-md-1">
+            <div class="form-group mb-4">
+              <label for="">Adult</label>
+              <input name="" type="text" class="form-control" placeholder="">
+              
+            </div>
+          </div>
+          <div class="col-md-1">
+            <div class="form-group mb-4">
+              <label for="">Child</label>
+              <input name="" type="text" class="form-control" placeholder="">
+              
+            </div>
+          </div>
+          <div class="col-md-2 ms-auto">
+            <div class="button-item mt-15">
+              <button class="mainSearch__submit button -dark-1 py-15 px-40 col-12 rounded-4 bg-blue-1 text-white">
+                <i class="icon-search text-20 mr-10"></i>
+                Search
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    </section>    
+
+    <section id="rooms" class="pt-30 font-desk">
+      <div class="container">
+        <div class="row pb-20">
+          <div class="col-auto">
+            <h3 class="text-22 fw-500">Available Rooms</h3>
+          </div>
+        </div>
+      
+          <div class="border-light rounded-4 px-20 py-20 sm:px-20 sm:py-20">
+            <div class="row g-0">
+              <!-- Left Content -->
+              <div class="table-header d-flex px-10 py-10">
+                <div class="col-md-12 col-lg-9">
+                  <div class="row">
+                    <div class="col-md-3 col-lg-3 d-none-991">Name</div>
+                    <div class="col-md-12 col-lg-9">
+                       <div class="row">
+                        <div class="col-3">Occupy</div>
+                        <div class="col-3">Available rooms</div>
+                        <div class="col-3">Price</div>
+                        <div class="col-3">Select Rooms</div>
+                       </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3"></div>
+              </div>
+              
+            </div>
+            <div class="relative row">
+              <div class="col-lg-9">
+              
+    
+              <!-- Room 1 -->
+              <div class="px-4 room-card">
+                <div class="col-12"><h3 class="text-18 fw-500 mb-10">Deluxe King Room/ 1 King Bed</h3></div>
+                <div class="row">
+                  
+                  <div class="col-md-12 col-lg-3 d-none-991">
+                    <img src="assets/img/hotels/1.png" alt="Room" class="room-img mt-2">
+                  </div>
+                  <div class="col-md-12 col-lg-9">
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT</span></div>
+                      <div class="col-3">15</div>
+                      <div class="col-3">$105</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT - 2CHD</span></div>
+                      <div class="col-3">12</div>
+                      <div class="col-3">$110</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+    
+              <!-- Room 2 -->
+              <div class="px-4 room-card">
+                <div class="col-12"><h3 class="text-18 fw-500 mb-10">Executive King Room/ 1 King Bed</h3></div>
+                <div class="row">
+                  
+                  <div class="col-md-12 col-lg-3 d-none-991">
+                    <img src="assets/img/hotels/2.png" alt="Room" class="room-img mt-2">
+                  </div>
+                  <div class="col-md-12 col-lg-9">
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT - 1CHD</span></div>
+                      <div class="col-3">5</div>
+                      <div class="col-3">$180</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">1ADT - 1CHD</span></div>
+                      <div class="col-3">3</div>
+                      <div class="col-3">$200</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT</span></div>
+                      <div class="col-3">9</div>
+                      <div class="col-3">$250</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT - 2CHD</span></div>
+                      <div class="col-3">3</div>
+                      <div class="col-3">$210</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Room 2 -->
+              <div class="px-4 room-card">
+                <div class="col-12"><h3 class="text-18 fw-500 mb-10">Executive Deluxe Room/ 1 King Bed</h3></div>
+                <div class="row">
+                  
+                  <div class="col-md-12 col-lg-3 d-none-991">
+                    <img src="assets/img/hotels/3.png" alt="Room" class="room-img mt-2">
+                  </div>
+                  <div class="col-md-12 col-lg-9">
+                    <div class="row">
+                      <div class="col-3"><span class="text-15">2ADT - 1CHD</span></div>
+                      <div class="col-3">5</div>
+                      <div class="col-3">$200</div>
+                      <div class="col-3">
+                        <select class="form-control">
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <!-- Right Content -->
+            <div class="col-lg-3">
+              <div class="sticky-wrapper side-info">
+                <div class="sidebar sticky">                   
+
+                    <div class="text-15 fw-500 mt-30">You'll be taken to the next step</div>
+
+                    <ul class="list-disc y-gap-4 pt-5">
+
+                      <li class="text-14">Confirmation is immediate</li>
+
+                      <li class="text-14">No registration required</li>
+
+                      <li class="text-14">No booking or credit card fees!</li>
+
+                    </ul>
+                  </div>
+                </div>
+            </div>
+            </div>
+          </div>
+
+        <!-- <div class="border-light rounded-4 px-30 py-30 sm:px-20 sm:py-20">
+          <div class="row y-gap-20">
+            <div class="col-12">              
+              <div class="roomGrid">
+                <div class="roomGrid__header">
+                  <div>Name</div>
+                  <div>Occupy</div>
+                  <div>Available rooms</div>
+                  <div>Price</div>
+                  <div>Select Rooms</div>
+                  <div></div>
+                </div>
+
+                <div class="roomGrid__grid"  style="position: relative;">
+                  <div class="room-wrapper-grid">
+                    <h3 class="text-18 fw-500 mb-15">Standard Twin Room</h3>
+                    <div class="room-type-grid">
+                      <div>
+                          <img src="assets/img/hotels/1.png" alt="image" class="rounded-4 profile-hotel">
+    
+                      </div>
+    
+                      <div class="y-gap-30">
+    
+                        <div class="roomGrid__content">                    
+    
+                          <div>
+                            <div class="text-15">2ADT 2CHD</div>                          
+                          </div>
+    
+                          <div>
+                            <div class="text-18 lh-15">5</div>
+                          </div>
+
+                          <div class="f-price">
+                            $200
+                          </div>
+    
+                          <div>
+                             <input type="number" class="form-control">
+                           
+                          </div>
+                        </div>    
+                        <div class="roomGrid__content">                    
+    
+                          <div>
+                            <div class="text-16">2ADT 2CHD</div>
+                          </div>
+    
+                          <div>
+                            <div class="text-18 lh-15">5</div>                      
+                          </div>
+                          <div class="f-price">
+                            $200
+                          </div>
+    
+                          <div>
+    
+                             <input type="number" class="form-control">
+    
+                          </div>
+                        </div>  
+                      </div>  
+                    </div>
+                    <hr>
+                    <h3 class="text-18 fw-500 mb-15">Standard Twin Room</h3>
+                    <div class="room-type-grid">
+                      <div>
+                          <img src="assets/img/hotels/1.png" alt="image" class="rounded-4 profile-hotel">
+    
+                      </div>
+    
+                      <div class="y-gap-30">
+    
+                        <div class="roomGrid__content">                    
+    
+                          <div>
+                            <div class="text-16">2ADT 2CHD</div>
+                          </div>
+    
+                          <div>
+                            <div class="text-18 lh-15">5</div>
+                          </div>
+                          <div class="f-price">
+                            $200
+                          </div>
+    
+                          <div>
+    
+                             <input type="number" class="form-control">
+    
+                          </div>
+                        </div>    
+    
+                      </div>  
+                    </div>
+                                 
+
+                </div>
+                <div class="sticky-wrapper">
+                <div class="sidebar sticky">                   
+
+                    <div class="text-15 fw-500 mt-30">You'll be taken to the next step</div>
+
+                    <ul class="list-disc y-gap-4 pt-5">
+
+                      <li class="text-14">Confirmation is immediate</li>
+
+                      <li class="text-14">No registration required</li>
+
+                      <li class="text-14">No booking or credit card fees!</li>
+
+                    </ul>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </section>
+
+    
+
+       
+
+    <footer class="footer -type-2 bg-dark-2 text-white mt-30">
+        <div class="container">
+            
+    
+          <div class="text-center copyright py-20">
+            © 2025 Malaysia Welcomes You. All rights reserved.
+          </div>
+          </div>
+    </footer>
+
+  </main>
+
+
+  <!-- JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+  
+  
+  <script src="assets/js/vendors.js"></script>
+  <script src="assets/js/main.js"></script>
+  
+ 
+    <script>
+$(function(){
+  $('.datepickerinit').datepicker();
+});
+    </script>
+  
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+  const sticky = document.querySelector('.sticky');
+  const stopper = document.querySelector('.sticky-stopper');
+
+  if (!sticky || !stopper) return;
+
+  const stickOffset = 120;
+  const sidebarHeight = sticky.offsetHeight;
+  const stickyTop = sticky.getBoundingClientRect().top + window.scrollY;
+  const stopperTop = stopper.getBoundingClientRect().top + window.scrollY;
+
+  const stopPoint = stopperTop - sidebarHeight - stickOffset;
+  const diff = stopPoint + stickOffset;
+
+  function onScroll() {
+    const windowTop = window.scrollY;
+
+    if (windowTop >= stopPoint) {
+      sticky.style.position = 'absolute';
+      sticky.style.top = diff + 'px';
+    } else if (windowTop + stickOffset >= stickyTop) {
+      sticky.style.position = 'fixed';
+      sticky.style.top = stickOffset + 'px';
+    } else {
+      sticky.style.position = 'absolute';
+      sticky.style.top = 'initial';
+    }
+  }
+
+  // Throttle function (optional)
+  function throttle(func, limit) {
+    let lastFunc;
+    let lastRan;
+    return function() {
+      const context = this;
+      const args = arguments;
+      if (!lastRan) {
+        func.apply(context, args);
+        lastRan = Date.now();
+      } else {
+        clearTimeout(lastFunc);
+        lastFunc = setTimeout(function() {
+          if ((Date.now() - lastRan) >= limit) {
+            func.apply(context, args);
+            lastRan = Date.now();
+          }
+        }, limit - (Date.now() - lastRan));
+      }
+    };
+  }
+
+  window.addEventListener('scroll', throttle(onScroll, 20));
+});
+    
+    </script>
+</body>
+
+</html>

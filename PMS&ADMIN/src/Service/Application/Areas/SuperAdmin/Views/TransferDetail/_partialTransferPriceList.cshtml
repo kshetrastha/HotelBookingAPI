@@ -1,0 +1,211 @@
+﻿@using Application.Models.SuperAdmin.Transfer.TransferPrice
+@model TransferPriceDetailListDto
+
+<style>
+    .pull-right {
+        float: right !important;
+    }
+</style>
+<div class="row m-3">
+    <div class="col-lg-12">
+
+        <div class="row pb-2">
+            <div class="col-md-11 pull-left">
+                <button type="button" class="btn btn-info m-t-10" onclick="createTransferPrice()">
+                    <i class="fa fa-plus"></i>
+                    Add
+                </button>
+            </div>
+        </div>
+        @if (Model.PriceList != null && Model.PriceList.Any())
+        {
+            foreach (var pl in Model.PriceList)
+            {
+                bool perServicePriceQuot = pl.TransferPricePerService?.FirstOrDefault()?.IsForPackageAndQuotation ?? false;
+                bool SICServicePackage = pl.TransferSICPrice?.FirstOrDefault()?.IsForPackageAndQuotation ?? false;
+                bool PriceRangePackage = pl.TransferPriceRange?.FirstOrDefault()?.IsForPackageAndQuotation ?? false;
+                <div class="row">
+                    <div class="pricing-head brsdHead">
+                        <div class="row col-sm-12 col-md-12 col-xl-12 brsd">
+                            <p>
+                                <label><b>Price Title: </b> @pl.Title </label>
+                                <span>|</span><b> Sales Start: </b>@pl.SaleStartDate.DDMMYYYYFormat()
+                                <span>|</span><b> Sales End: </b>@pl.SaleEndDate.DDMMYYYYFormat()
+                                <span>|</span><b> Travel Period From: </b>@pl.TravelStart.DDMMYYYYFormat()
+                                <span>|</span><b> Travel Period To: </b>@pl.TravelEnd.DDMMYYYYFormat()
+                            </p>
+                        </div>
+                        <div class="row col-sm-12 col-md-12 col-xl-12">
+                            <ul class="d-flex list-unstyled gap-2">
+                                <li> <button onclick="updateTransferPrice('@pl.Id')" type="button" class="btn btn-info m-t-10"><span> Edit </span></button></li>
+                                <li> <button type="button" class="btn btn-info m-t-10"><span> Delete </span></button> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="4">
+                                        Per Service Price Table
+                                        <div class="form-check pull-right">
+                                            <input disabled class="form-check-input" type="checkbox"
+                                                   @(perServicePriceQuot ? "checked" : "")>
+                                            <label class="form-check-label">For Package &amp; Quotation</label>
+                                        </div>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th>Vehicle Type</th>
+                                    <th>Cost of Service</th>
+                                    <th>Selling Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (pl.TransferPricePerService != null && pl.TransferPricePerService.Any())
+                                    @foreach (var item in pl.TransferPricePerService)
+                                    {
+                                        var name = Model.VehicleList.FirstOrDefault(x => x.Id == item.TransferVehicleTypeId).Name;
+                                        <tr>
+                                            <td>@name</td>
+                                            <td>
+                                                @item.CostPrice
+                                            </td>
+                                            <td>
+                                                @item.SellingPrice
+                                            </td>
+                                        </tr>
+                                    }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="6">
+                                        SIC Price Table
+                                        <div class="form-check pull-right">
+                                            <input disabled class="form-check-input" type="checkbox"
+                                                   @(SICServicePackage ? "checked" : "")>
+                                            <label class="form-check-label">For Package &amp; Quotation</label>
+                                        </div>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th>Vehicle Type</th>
+                                    <th>Breakeven</th>
+                                    <th colspan="2">Cost</th>
+                                    <th colspan="2">Selling</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th>Per Adult</th>
+                                    <th>Per Child</th>
+                                    <th>Per Adult</th>
+                                    <th>Per Child</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (pl.TransferSICPrice != null && pl.TransferSICPrice.Any())
+                                    @foreach (var item in pl.TransferSICPrice)
+                                    {
+                                        var name = Model.VehicleList.FirstOrDefault(x => x.Id == item.TransferVehicleTypeId).Name;
+
+                                        <tr>
+                                            <td>@name</td>
+                                            <td>
+                                                @item.Breakeven
+                                            </td>
+                                            <td>
+                                                @item.CostPerAdult
+                                            </td>
+                                            <td>
+                                                @item.CostPerChild
+                                            </td>
+                                            <td>
+                                                @item.SellingPerAdult
+                                            </td>
+                                            <td>
+                                                @item.SellingPerChild
+                                            </td>
+                                        </tr>
+                                    }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="8">
+                                        Price Range Table
+                                        <div class="form-check pull-right">
+                                            <input disabled class="form-check-input" type="checkbox"
+                                                   @(PriceRangePackage ? "checked" : "")>
+                                            <label class="form-check-label">For Package &amp; Quotation</label>
+                                        </div>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td> Vehicle Type </td>
+                                    <td> Range </td>
+                                    <td colspan="3"> Cost </td>
+                                    <td colspan="3"> Selling</td>
+                                </tr>
+                                <tr>
+                                    <th> </th>
+                                    <th> </th>
+                                    <th>Per Adult</th>
+                                    <th>Per Child1</th>
+                                    <th>Per Child2</th>
+                                    <th>Per Adult</th>
+                                    <th>Per Child1</th>
+                                    <th>Per Child2</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (pl.TransferPriceRange != null && pl.TransferPriceRange.Any())
+                                    foreach (var item in pl.TransferPriceRange)
+                                    {
+                                        var name = Model.VehicleList.FirstOrDefault(x => x.Id == item.TransferVehicleTypeId).Name;
+                                        <tr>
+                                            <td> @name </td>
+                                            <td> @item.MinRange - @item.MaxRange </td>
+                                            <td> @item.CostPerAdult </td>
+                                            <td> @item.CostPerChild1 </td>
+                                            <td> @item.CostPerChild2 </td>
+                                            <td> @item.SellingPerAdult </td>
+                                            <td> @item.SellingPerChild1 </td>
+                                            <td> @item.SellingPerChild2 </td>
+                                        </tr>
+                                    }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <p>
+                        No price found.
+                    </p>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

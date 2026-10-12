@@ -1,0 +1,537 @@
+﻿@using HotelBooking_Client.Models.Package
+@model StaticPackageDetailModel
+@{
+    ViewData["Title"] = "Detail";
+    ViewData["UserNormalHeader"] = "No";
+}
+
+<style>
+
+    .roomGrid__header {
+        display: grid;
+    }
+
+    .roomGrid__content {
+        display: grid;
+    }
+
+    @@media(min - width: 1024px) and(max - width: 1920px) {
+        .daterangepicker {
+            left: auto !important;
+        }
+    }
+
+    .daterangepicker {
+        max-width: 372px;
+        left: auto !important;
+    }
+</style>
+<section class="py-10 d-flex items-center bg-light-2">
+    <div class="container">
+        <div class="row y-gap-10 items-center justify-between">
+            <div class="col-auto">
+                <div class="row x-gap-10 y-gap-5 items-center text-14 text-light-1">
+                    <div class="col-auto">
+                        <div class="">Home</div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">></div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">Package</div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">></div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="text-dark-1">@Model.Name</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="pt-40">
+    <div class="container">
+        <div class="row y-gap-15 justify-between items-end">
+
+            <div class="col-auto">
+
+                <h1 class="text-30 fw-600">@Model.Name (@Model.Code)</h1>
+
+                <div class="row x-gap-20 y-gap-20 items-center pt-10">
+                    <div class="col-auto">
+                        <div class="row x-gap-10 items-center">
+                            <div class="col-auto">
+                                <div class="d-flex x-gap-5 items-center">
+                                    <i class="icon-placeholder text-16 text-light-1"></i>
+                                    <div class="text-15 text-light-1">
+                                        @Model.CountryName, @Model.Destination
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-auto">
+                <div class="row x-gap-10 y-gap-10">
+
+                    <div class="col-auto">
+                        <button class="button px-15 py-10 -blue-1">
+                            <i class="icon-share mr-10"></i>
+                            Share
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="pt-40 js-pin-container">
+    <div class="container">
+        <div class="row y-gap-30">
+            <div class="col-lg-8">
+                <div class="relative d-flex justify-center overflow-hidden js-section-slider" data-slider-cols="base-1" data-nav-prev="js-img-prev" data-nav-next="js-img-next">
+                    <div class="swiper-wrapper">
+                        @foreach (var item in Model.Images.Take(5))
+                        {
+                            <div class="swiper-slide">
+                                <img src="@item.FileURL" alt="image" class="rounded-4 col-12 h-full object-cover">
+                            </div>
+                        }
+                    </div>
+                    @if (Model.Images.Count > 1)
+                    {
+                        <div class="absolute h-full col-11">
+
+                            <button class="section-slider-nav -prev flex-center button -blue-1 bg-white shadow-1 size-40 rounded-full sm:d-none js-img-prev">
+                                <i class="icon icon-chevron-left text-12"></i>
+                            </button>
+
+                            <button class="section-slider-nav -next flex-center button -blue-1 bg-white shadow-1 size-40 rounded-full sm:d-none js-img-next">
+                                <i class="icon icon-chevron-right text-12"></i>
+                            </button>
+
+                        </div>
+                    }
+                    <div class="absolute h-full col-12 z-2 px-20 py-20 d-flex justify-end items-end">
+                        @foreach (var (i, imglist) in Model.Images.Select((imglist, i) => (i, imglist)))
+                        {
+                            if (i == 0)
+                            {
+                                @if (Model.Images.Count > 1)
+                                {
+                                    <a href="@imglist.FileURL" class="button -blue-1 px-24 py-15 bg-white text-dark-1 js-gallery" data-gallery="gallery2">
+                                        See All @Model.Images.Count Photos
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <a href="@imglist.FileURL" class="js-gallery" data-gallery="gallery2"></a>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <h3 class="text-22 fw-500 mt-30">
+                    Tour snapshot
+                </h3>
+
+                <div class="row y-gap-30 justify-between pt-20">
+
+                    <div class="col-md-auto col-6">
+                        <div class="d-flex">
+                            <i class="icon-clock text-22 text-blue-1 mr-10"></i>
+                            <div class="text-15 lh-15">
+                                Duration:<br> @($"{Model.Days}D{Model.Night}N")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-auto col-6">
+                        <div class="d-flex">
+                            <i class="icon-customer text-22 text-blue-1 mr-10"></i>
+                            <div class="text-15 lh-15">
+                                Adult :<br> @Model.MinAdt - @Model.MaxAdt
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-auto col-6">
+                        <div class="d-flex">
+                            <i class="icon-customer text-22 text-blue-1 mr-10"></i>
+                            <div class="text-15 lh-15">
+                                Child :<br> @Model.MinChld - @Model.MaxChld
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="border-top-light mt-40 mb-40"></div>
+
+                <div class="row x-gap-40 y-gap-40">
+                    <div class="col-12">
+                        <h3 class="text-22 fw-500">
+                            Overview
+                        </h3>
+
+                        <p class="text-dark-1 text-15 mt-20">
+                            @Html.Raw(Model.Description)
+                        </p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <h5 class="text-16 fw-500">Highlight</h5>
+                        <div class="text-15 mt-10">
+                            @Html.Raw(Model.Highlight)
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <h5 class="text-16 fw-500">Important Note </h5>
+                        <div class="text-15 mt-10">
+                            @Html.Raw(Model.ImportantNote)
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <h5 class="text-16 fw-500">Terms And Condition</h5>
+                        <div class="text-15 mt-10">
+                            @Html.Raw(Model.TermsAndCondition)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+                <div class="d-flex justify-end js-pin-content">
+                    <div class="w-360 lg:w-full d-flex flex-column items-center">
+                        @if (Model.HotelList != null && Model.HotelList.Any())
+                        {
+                            <div class="mapFilter-results scroll-bar-1" style="min-height: 0; max-height: 520px; overflow-x: hidden;">
+                                @foreach (var hotelDetail in Model.HotelList)
+                                {
+                                    <div class="row x-gap-20 y-gap-20 mb-5">
+                                        <div class="col-md-4">
+                                            <img class="rounded-4 col-12" src="@hotelDetail.FileURL" alt="image">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="d-flex flex-column justify-between">
+                                                <div class="">
+
+                                                    <h3 class="text-18 lh-16 fw-500">
+                                                        @hotelDetail.Name
+                                                    </h3>
+                                                    <div class="d-flex x-gap-5 items-center">
+                                                        <i class="icon-placeholder text-16 text-light-1"></i>
+                                                        <div class="text-15 text-light-1">@hotelDetail.CityName @hotelDetail.CountryName </div>
+                                                    </div>
+                                                    <span class="text-10 text-yellow-2">
+                                                        @for (int i = 0; i < hotelDetail.Star; i++)
+                                                        {
+                                                            <i class="icon-star"></i>
+                                                        }
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+
+                        <div class="px-30 py-30 rounded-4 border-light bg-white shadow-4" id="searchDetailForm">
+                            <div class="text-14 text-light-1">
+                                From <span class="text-20 fw-500 text-dark-1 ml-5">MYR @Model.PriceList.Where(x => x.Selling > 0).Min(x => x.Selling)</span>
+                            </div>
+                            @Html.HiddenFor(x => x.Id)
+                            <div class="row y-gap-20 pt-30">
+                                <div class="col-12">
+
+                                    <div class="searchMenu-date px-20 py-10 border-light rounded-4 -right js-form-dd js-calendar js-calendar-el">
+
+                                        <div data-x-dd-click="searchMenu-date">
+                                            <h4 class="text-15 fw-500 ls-2 lh-16">Date</h4>
+
+                                            <div class="capitalize text-15 text-light-1 ls-2 lh-16">
+                                                <input asp-for="CheckInDate" type="text" value="Pick Your" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <div class="searchMenu-guests px-20 py-10 border-light rounded-4 js-form-dd js-form-counters">
+
+                                        <div data-x-dd-click="searchMenu-guests">
+                                            <h4 class="text-15 fw-500 ls-2 lh-16">Guest</h4>
+
+                                            <div class="text-15 text-light-1 ls-2 lh-16">
+                                                <span class="js-count-adult" id="AdultCount">@Model.Adult </span> adults
+                                                -
+                                                <span class="js-count-child" id="ChildCount">@Model.Child</span> children
+                                                -
+                                                <span class="js-count-room" id="RoomCount">@Model.Room</span> room
+                                            </div>
+                                            @Html.HiddenFor(x=>x.CheckInDate)
+                                            @Html.HiddenFor(x=>x.Destination)
+                                            @Html.HiddenFor(x=>x.Id)
+                                        </div>
+
+
+                                        <div class="searchMenu-guests__field shadow-2" data-x-dd="searchMenu-guests" data-x-dd-toggle="-is-active">
+                                            <div class="bg-white px-30 py-30 rounded-4">
+                                                <div class="row y-gap-10 justify-between items-center">
+                                                    <div class="col-auto">
+                                                        <div class="text-15 fw-500">Adults</div>
+                                                    </div>
+
+                                                    <div class="col-auto">
+                                                        <div class="d-flex items-center js-counter" data-value-change=".js-count-adult">
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-down">
+                                                                <i class="icon-minus text-12"></i>
+                                                            </button>
+
+                                                            <div class="flex-center size-20 ml-15 mr-15">
+                                                                <div class="text-15 js-count">@Model.Adult</div>
+                                                            </div>
+
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-up">
+                                                                <i class="icon-plus text-12"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="border-top-light mt-24 mb-24"></div>
+
+                                                <div class="row y-gap-10 justify-between items-center">
+                                                    <div class="col-auto">
+                                                        <div class="text-15 lh-12 fw-500">Children</div>
+                                                        <div class="text-14 lh-12 text-light-1 mt-5">Ages 0 - 17</div>
+                                                    </div>
+
+                                                    <div class="col-auto">
+                                                        <div class="d-flex items-center js-counter" data-value-change=".js-count-child">
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-down">
+                                                                <i class="icon-minus text-12"></i>
+                                                            </button>
+
+                                                            <div class="flex-center size-20 ml-15 mr-15">
+                                                                <div class="text-15 js-count">@Model.Child</div>
+                                                            </div>
+
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-up">
+                                                                <i class="icon-plus text-12"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="border-top-light mt-24 mb-24"></div>
+
+                                                <div class="row y-gap-10 justify-between items-center">
+                                                    <div class="col-auto">
+                                                        <div class="text-15 fw-500">Rooms</div>
+                                                    </div>
+
+                                                    <div class="col-auto">
+                                                        <div class="d-flex items-center js-counter" data-value-change=".js-count-room">
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-down">
+                                                                <i class="icon-minus text-12"></i>
+                                                            </button>
+
+                                                            <div class="flex-center size-20 ml-15 mr-15">
+                                                                <div class="text-15 js-count">@Model.Room</div>
+                                                            </div>
+
+                                                            <button class="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-up">
+                                                                <i class="icon-plus text-12"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12">
+                                    <button id="bookNowButton" class="button -dark-1 py-15 px-35 h-60 col-12 rounded-4 bg-blue-1 text-white">
+                                        Book Now
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex items-center pt-20">
+                                <div class="size-40 flex-center bg-light-2 rounded-full">
+                                    <i class="icon-heart text-16 text-green-2"></i>
+                                </div>
+                                <div class="text-14 lh-16 ml-10">94% of travelers recommend this experience</div>
+                            </div>
+                        </div>
+
+                        <div class="px-30">
+                            <div class="text-14 text-light-1 mt-30">Not sure? You can cancel this reservation up to 24 hours in advance for a full refund.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="pt-40">
+    <div class="container">
+        <div class="pt-40 border-top-light">
+
+            <div class="row x-gap-40 y-gap-40 pt-40">
+                <div class="col-6">
+                    <h3 class="text-22 fw-500">Inclusion</h3>
+
+                    <div class="row x-gap-40 y-gap-40 pt-20">
+                        @Html.Raw(Model.Inclusion)
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <h3 class="text-22 fw-500">Exclusion</h3>
+
+                    <div class="row x-gap-40 y-gap-40 pt-20">
+                        @Html.Raw(Model.Exclustion)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pt-40">
+    <div class="container">
+        <h3 class="text-22 fw-500 mb-20">Price</h3>
+
+        <div class="pt-40 border-top-light">
+
+            <div class="flight-detail-row m-0">
+                <div class="flight-info table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                @foreach (var item in Model.PriceList.Where(x => x.Selling > 0))
+                                {
+                                    <th>
+                                        @item.Type
+                                    </th>
+                                }
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr>
+                                @foreach (var item in Model.PriceList.Where(x => x.Selling > 0))
+                                {
+                                    <td>
+                                        SGD @item.Selling
+                                    </td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="container mt-40 mb-40">
+    <div class="border-top-light"></div>
+</div>
+
+<section>
+    <div class="container">
+        <h3 class="text-22 fw-500 mb-20">Itinerary</h3>
+        <p class="text-dark-1 text-15 mt-20">
+            @Html.Raw(Model.Description)
+        </p>
+        <div class="row y-gap-30">
+            <div class="col-lg-12">
+                <div class="relative">
+                    <div class="border-test"></div>
+
+                    <div class="accordion -map row y-gap-20 js-accordion">
+                        @foreach (var (i, itinerary) in Model.DayToDyItinerary.Select((itinerary, i) => (i, itinerary)))
+                        {
+                            <div class="col-12">
+                                <div class="accordion__item ">
+                                    <div class="d-flex">
+                                        <div class="accordion__icon size-40 flex-center bg-blue-2 text-blue-1 rounded-full">
+                                            <div class="text-14 fw-500">@(i + 1)</div>
+                                        </div>
+
+                                        <div class="ml-20">
+                                            <div class="text-16 lh-15 fw-500">Day @itinerary.Days</div>
+                                            <div class="text-14 lh-15 text-light-1 mt-5">@itinerary.SubText</div>
+
+                                            <div class="accordion__content">
+                                                <div class="pt-15 pb-15">
+                                                    <div class="row">
+                                                        <div class="@(!string.IsNullOrWhiteSpace(itinerary.FileURL) ?"col-md-7" : "col-md-12")">
+                                                            <div class="text-14 lh-17 mt-15">
+                                                                @Html.Raw(itinerary.Info)
+                                                            </div>
+                                                        </div>
+                                                        @if (!string.IsNullOrWhiteSpace(itinerary.FileURL))
+                                                        {
+                                                            <div class="col-md-5">
+                                                                <div class="mt-10 max-w-400">
+                                                                    <img src="@itinerary.FileURL">
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="accordion__button">
+                                                <button data-open-change-title="See less" class="d-block lh-15 text-14 text-blue-1 underline fw-500 mt-5">
+                                                    See Details
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="recommendationList"></div>
+@section Scripts {
+    <script src="~/pagescript/package/detail.js"></script>
+    <script>
+        var dt = new Detail();
+        dt.start = '@Model.CheckInDate';
+        dt.init();
+    </script>
+}

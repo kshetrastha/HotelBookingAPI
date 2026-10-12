@@ -1,0 +1,46 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomAttribute
+@model HotelRoomAttributeCreateModal
+@{
+    Layout = null;
+}
+
+<div id="update-HotelRoomAttribute">
+    <div class="row">
+        <formhelper id="updateHotelRoomAttributeFrom" method="post" asp-action="SaveHotelRoomAttribute" asp-controller="Inventory" class="form-horizontal form-material">
+            <div class="row">
+                @if (Model.RoomAttributeList.Any())
+                {
+
+                    for (int i = 0; i < Model.RoomAttributeList.Count(); i++)
+                    {
+                        @Html.HiddenFor(x => Model.RoomAttributeList[i].Id)
+                        @Html.HiddenFor(x => Model.RoomAttributeList[i].RoomAttributeId)
+                        @Html.HiddenFor(x => Model.RoomAttributeList[i].BeddingRoomTypeMatrixId)
+                        <div class="col-md-3 mb-2">
+                            @Html.CheckBoxFor(x => Model.RoomAttributeList[i].IsProvided, new { @class = "material-inputs filled-in chk-col-light-blue" })
+                            <label asp-for="@Model.RoomAttributeList[i].IsProvided">@Model.RoomAttributeList[i].Name</label>
+                        </div>
+                    }
+
+                }
+            </div>
+            <div class="pt-3 row">
+                <div class="col-sm-6">
+                    <button class="btn btn-info waves-effect" type="button" onclick="showInventoryList()">
+                        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                        Back
+                    </button>
+                </div>
+                <div class="d-lg-inline-block text-end col-sm-6">
+                    <button class="btn btn-info" type="submit">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+
+        </formhelper>
+    </div>
+
+</div>
+
+

@@ -1,0 +1,30 @@
+﻿@using Application.Models.SuperAdmin.DynamiPage
+@model DynamicPageDto
+@{
+    Layout = null;
+}
+<link href="/css/main.css" rel="stylesheet" id="modalCss" />
+
+<div id="pageDetailViewModel" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    @Model.SettingType.GetDescription()
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <section class="">
+                    <div class="container">
+                        @Html.Raw(Model.Description)
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

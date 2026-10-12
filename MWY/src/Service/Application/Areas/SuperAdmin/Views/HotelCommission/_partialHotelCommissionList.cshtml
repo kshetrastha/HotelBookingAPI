@@ -1,0 +1,50 @@
+﻿@using Application.Models.SuperAdmin.GlobalSetting.HotelCommission
+@model List<HotelCommissionModel>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-bordered mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-bottom border-top">Name</th>
+                        <th class="border-bottom border-top">Value</th>
+                        <th class="border-bottom border-top">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var setting in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-normal">@setting.HotelName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <form id="HotelCommission_@setting.Id">
+                                        <input type="hidden" name="Id" asp-for="@setting.Id" />
+                                        <input type="hidden" name="HotelDetailsId" asp-for="@setting.HotelDetailsId" />
+                                        <input type="hidden" name="HotelName" asp-for="@setting.HotelName" />
+                                        <input type="text" name="CommissionPercentage" asp-for="@setting.CommissionPercentage" />
+                                    </form>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-secondary" onclick="handleFormSubmit('@setting.Id')">Save</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

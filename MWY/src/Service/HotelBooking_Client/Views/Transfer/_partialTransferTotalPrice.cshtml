@@ -1,0 +1,63 @@
+﻿@using HotelBooking_Client.Models.Transfer
+@using HotelBooking_Client.ServiceExtension
+@model TransferCheckoutModel
+@{
+    decimal userLoyalty = User.GetLoyaltyPoint();
+    decimal totalPrice = Model.TotalAmount;
+}
+<div class="text-20 fw-500 mb-20">Your price summary</div>
+
+
+<div class="row y-gap-5 justify-between">
+    <div class="col-auto">
+        <div class="text-15">Transfer</div>
+    </div>
+    <div class="col-auto">
+        <div class="text-15">@Model.TotalAmount </div>
+    </div>
+</div>
+
+
+@if (Model.UseLoyaltyPoint != LoyaltyDropdown.None)
+{
+    <div class="row y-gap-5 justify-between pt-5">
+        <div class="col-auto">
+            <div class="text-15">Point used</div>
+        </div>
+        <div class="col-auto">
+            @if (Model.UseLoyaltyPoint == LoyaltyDropdown.UseAll)
+            {
+                <div class="text-15">
+                    @userLoyalty
+                </div>
+                totalPrice -= userLoyalty;
+            }
+            else
+            {
+                <div class="text-15">
+                    @Model.LoyaltyPoint
+                </div>
+                totalPrice -= Model.LoyaltyPoint;
+            }
+        </div>
+    </div>
+}
+<div class="row y-gap-5 justify-between pt-5">
+    <div class="col-auto">
+        <div class="text-15">Booking fees</div>
+    </div>
+    <div class="col-auto">
+        <div class="text-15">FREE</div>
+    </div>
+</div>
+
+<div class="px-20 py-20 bg-blue-2 rounded-4 mt-20">
+    <div class="row y-gap-5 justify-between">
+        <div class="col-auto">
+            <div class="text-18 lh-13 fw-500">Price</div>
+        </div>
+        <div class="col-auto">
+            <div class="text-18 lh-13 fw-500">@totalPrice</div>
+        </div>
+    </div>
+</div>

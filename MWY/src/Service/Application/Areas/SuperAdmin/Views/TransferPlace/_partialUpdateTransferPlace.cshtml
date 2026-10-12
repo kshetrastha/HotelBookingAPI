@@ -1,0 +1,62 @@
+﻿@using Application.Models.SuperAdmin.Transfer.TransferPlace
+@model TransferPlaceDto
+@{
+    var cityDropdown = new List<SelectListItem>();
+    cityDropdown.Add(new SelectListItem { Text = Model.CityName, Value = Model.CityId.ToString() });
+}
+
+<div id="updateDataModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Update Place
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="updateDataFrom" method="post" asp-action="/SuperAdmin/TransferPlace/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x => x.Id)
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Name</label>
+                                <input type="text" asp-for="Name" class="form-control" placeholder="Name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Alternative Name</label>
+                                <input type="text" asp-for="AlternativeName" class="form-control" placeholder="Alternative Name" />
+                                <span asp-validation-for="AlternativeName" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>City</label>
+                                @Html.DropDownListFor(x => x.CityId, cityDropdown, new { @class = "form-control" })
+                                <span asp-validation-for="CityId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 pt-4 mt-3">
+                                <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" />
+                                <label for="IsActive">IsActive</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </formhelper>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="updateDataButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

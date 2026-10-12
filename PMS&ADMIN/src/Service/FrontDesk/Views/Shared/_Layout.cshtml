@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - FrontDesk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="~/images/favicon.png">
+
+    <!-- Bootstrap Css -->
+    <link href="~/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="~/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/boxicons.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <!-- App Css-->
+    <link href="~/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- App js -->
+    <script src="~/js/plugin.js"></script>
+
+
+</head>
+<body data-sidebar="dark">
+    <div id="preloader">
+        <div id="status">
+            <div class="spinner-chase">
+                <div class="chase-dot"></div>
+                <div class="chase-dot"></div>
+                <div class="chase-dot"></div>
+                <div class="chase-dot"></div>
+                <div class="chase-dot"></div>
+                <div class="chase-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="layout-wrapper">
+
+        <partial name="_Navbar" />
+
+        <partial name="_SideBar" />
+
+        <div class="main-content">
+            <div class="page-content">
+                @RenderBody()
+            </div>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>document.write(new Date().getFullYear())</script> © Hotel.
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Design & Develop by Malaysia Welcomes You
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+    <!-- JAVASCRIPT -->
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/metisMenu.min.js"></script>
+    <script src="~/js/simplebar.min.js"></script>
+    <script src="~/js/waves.min.js"></script>
+
+    <!-- dashboard init -->
+    <script src="~/js/dashboard.init.js"></script>
+    <!-- apexcharts -->
+    <script src="~/js/apexcharts.min.js"></script>
+
+    <!-- apexcharts init -->
+    <script src="~/js/apexcharts.init.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Tuicalendar -->
+    @*     <script src="https://uicdn.toast.com/tui.code-snippet/latest/tui-code-snippet.min.js"></script>
+    <script src="~/js/tui-dom.min.js"></script>
+    *@
+
+    <script src="~/js/tui-time-picker.min.js"></script>
+    <script src="~/js/tui-date-picker.min.js"></script>
+
+    <script src="~/js/moment.min.js"></script>
+    <script src="~/js/chance.min.js"></script>
+
+    <script src="~/js/bootstrap-datepicker.min.js"></script>
+    @* <script src="~/js/tui-calendar.min.js"></script> *@
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="~/js/calendars.js"></script>
+    <script src="~/js/schedules.js"></script>
+    @* <script src="~/js/calendar.init.js"></script> *@
+    <script src="~/pagescripts/sharedmain.js"></script>
+    <!-- App js -->
+    <script src="~/js/app.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

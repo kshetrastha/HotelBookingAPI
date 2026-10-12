@@ -1,0 +1,69 @@
+﻿@using Application.Models.SuperAdmin.Hotel.Common
+@model List<HotelDropdownWithSelection>
+@{
+    Guid Id = Guid.Parse(ViewData["StaticPackageId"].ToString());
+    var selectedHotels = string.Join(",", Model.Where(x => x.IsSelected).Select(x => x.Id));
+
+}
+<div class="row m-3">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="carb-body m-2">
+                <h3>Hotel Policy</h3>
+
+                <formhelper id="hotelAddUpdateForm" method="post" asp-action="/SuperAdmin/TransferZone/UpdateHotel" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" id="PackageId" name="PackageId" value="@Id" />
+
+                    <div class="form-group">
+                        <div class="row">
+
+                            <div class="col-md-3 mb-3">
+                                <div class="col-md-12">
+                                    <label>Add Hotel</label>
+                                    @Html.TextBox("hotelSearchField", "", new { @class = "form-control" })
+                                    <input type="hidden" id="HotelDetailIds" value="@selectedHotels" />
+                                </div>
+                            </div>
+                            <div class="col-md-9 mb-3">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="d-flex">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input primary check-outline outline-primary" type="checkbox" id="checkAllHotel">
+                                                <label class="form-check-label" for="checkAllHotel">Select / Unselect All</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input primary check-outline outline-primary" type="checkbox">
+                                                <label class="form-check-label" for="selectedHotelList" id="selectedHotelList">
+                                                    Selected List (@Model.Count(x => x.IsSelected))
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="border p-2" id="hotelSearchDiv">
+                                            @await Html.PartialAsync("_partialSelectHotel", Model)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-12">
+                            <button id="updatePackageHotelButton" class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                </formhelper>
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+

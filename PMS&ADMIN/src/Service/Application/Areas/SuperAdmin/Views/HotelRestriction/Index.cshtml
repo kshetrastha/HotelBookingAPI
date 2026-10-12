@@ -1,0 +1,88 @@
+﻿@using Application.Areas.SuperAdmin.Model.Common
+@using Application.Enum
+@model HotelRateCommonModal
+
+@{
+    ViewData["Title"] = "Rate";
+    ViewData["RatePlanId"] = Model.RatePlanId;
+    ViewData["HotelId"] = Model.Id;
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Rate</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Hotel",new{Area="SuperAdmin"})">
+                    Hotel
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Rate</li>
+        </ol>
+    </div>
+</div>
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Rate)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.Id, new { @id = "HotelId" })
+
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="hotelRatesConfigs" role="tabpanel" aria-labelledby="hotelRatesConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @await Html.PartialAsync("_partialHotelRateTopBar", (int)RatePlanType.HotelRestriction)
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="hotelrestrictionContainer" role="tabpanel">
+                                    <div id="restrictionListAddOrUpdateContainer" class="mt-3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-content border mt-2 p-3 bg-white">
+                                <div class="justify-content-end col-sm-2">
+                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateRestriction)))
+                                    {
+                                        <button class="btn btn-info waves-effect" type="button" id="editSelectedItem">
+                                            Edit Selected
+                                            <div class="icon-arrow-top-right ml-15"></div>
+                                        </button>
+
+                                    }
+                                </div>
+                                <div id="hotelRestrictionList" class="mt-2">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelrestriction/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var hR = new HotelRestriction();
+            hR.ratePlanId = '@Model.RatePlanId';
+            hR.init();
+        });
+    </script>
+}

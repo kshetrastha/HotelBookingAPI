@@ -1,0 +1,276 @@
+﻿@using HotelBooking_Client.Enum
+@using HotelBooking_Client.Models.Hotel
+
+@model List<PopularLandmarkSearchModel>
+@if (Model.Where(x => x.Type != (int)LandmarkEnum.PopularLandmark).Any())
+{
+    <section class="mt-20 mb-10">
+        <div class="container">
+            <div class="row x-gap-40 y-gap-40">
+                <div class="col-12">
+                    <h3 class="text-22 fw-500">Hotel Surrounding</h3>
+                        <div class="row post-list pt-20 ">
+                        @{
+                            var nearBy = Model.Where(x => x.Type == (int)LandmarkEnum.Nearby).ToList();
+                            if (nearBy != null && nearBy.Any())
+                            {
+                                <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                            <i class="icon-nearby text-20 mr-10"></i>
+                                            What's nearby
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var nby in nearBy)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@nby.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@nby.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var topAttr = Model.Where(x => x.Type == (int)LandmarkEnum.TopAttraction).ToList();
+                            if (topAttr != null && topAttr.Any())
+                            {
+                                            <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                            <i class="icon-ticket text-20 mr-10"></i>
+                                            Top Attraction
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var attr in topAttr)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@attr.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@attr.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var closestAirport = Model.Where(x => x.Type == (int)LandmarkEnum.ClosestAirport).ToList();
+                            if (closestAirport != null && closestAirport.Any())
+                            {
+                                            <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                            <i class="icon-airplane text-20 mr-10"></i>
+                                            Closest Airport
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var airport in closestAirport)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@airport.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@airport.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var pubTrans = Model.Where(x => x.Type == (int)LandmarkEnum.PublicTransportation).ToList();
+                            if (pubTrans != null && pubTrans.Any())
+                            {
+                                <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-solid fa-train-tram text-20 mr-10"></i>
+                                            Public Transportation
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var attr in pubTrans)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@attr.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@attr.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var restaurants = Model.Where(x => x.Type == (int)LandmarkEnum.Restaurants).ToList();
+                            if (restaurants != null && restaurants.Any())
+                            {
+                                            <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                            <i class="icon-food text-20 mr-10"></i>
+                                            Restaurants and cafes
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var rst in restaurants)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@rst.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@rst.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var shopping = Model.Where(x => x.Type == (int)LandmarkEnum.Shopping).ToList();
+                            if (shopping != null && shopping.Any())
+                            {
+                                            <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                            <i class="fa-solid fa-cart-shopping text-20 mr-10"></i>
+                                            Shopping
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var sho in shopping)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@sho.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@sho.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var hosCli = Model.Where(x => x.Type == (int)LandmarkEnum.HospitalClinic).ToList();
+                            if (hosCli != null && hosCli.Any())
+                            {
+                                <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-regular fa-hospital text-20 mr-10"></i>
+                                            Hospital or Clinic
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var attr in hosCli)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@attr.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@attr.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                            var conv = Model.Where(x => x.Type == (int)LandmarkEnum.Convenience).ToList();
+                            if (conv != null && conv.Any())
+                            {
+                                <div class="col-lg-4 col-md-6 col-sm-12 post-card p-4">
+                                    <div class="">
+                                        <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-solid fa-store text-20 mr-10"></i>
+                                            Convenience store
+                                        </div>
+
+                                        <div class="row y-gap-10 pt-1">
+                                            @foreach (var attr in conv)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="row items-center justify-between">
+                                                        <div class="col-auto">
+                                                            <div class="text-15">@attr.Name</div>
+                                                        </div>
+
+                                                        <div class="col-auto">
+                                                            <div class="text-15 text-right">@attr.Distance km</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+}

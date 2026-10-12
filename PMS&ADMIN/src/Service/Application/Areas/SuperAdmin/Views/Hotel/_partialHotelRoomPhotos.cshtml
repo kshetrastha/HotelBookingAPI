@@ -1,0 +1,38 @@
+﻿@using Application.Models.SuperAdmin.Master.RoomPhoto
+@model RoomPhotoPaginationModel
+
+<div class="tab-pane p-3 active show" id="hotelPhotosContent" role="tabpanel">
+    <div class="row">
+        <div class="col-sm-6">
+            <label for="RoomTypeId" class="form-label"> Hotel Room Type:</label>
+            <select asp-for="RoomTypeId" asp-items="Model.RoomTypeList" class="form-control hotelRoomTypeList"></select>
+        </div>
+        <div class="col-sm-6">
+            <label for="FileTypeId" class="form-label">Room Photo Type:</label>
+            <select asp-for="RoomPhotoId" asp-items="Model.RoomPhotoDDL" class="form-control hotelRoomPhotoList"></select>
+        </div>
+    </div>
+</div>
+<form class="form-horizontal" id="hotelRoomPhotoForm" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Files" name="Files" multiple />
+    <div class="row image-container" id="roomPhotoContainer">
+        @await Html.PartialAsync("~/Areas/SuperAdmin/Views/Hotel/_partialImagePreview.cshtml", Model.fileList)
+    </div>
+    <div class="row">
+        <div class="align-items-center flex-column">
+            <div id="hoteRoomImageContainer" class="dropzone">
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 mt-2">
+        <button type="button" class="button h-50 px-24 dark-1 bg-blue-1 text-white m-2" id="roomImageUpload">
+            Save Changes
+            <div class="icon-arrow-top-right ml-15"></div>
+        </button>
+    </div>
+</form>
+
+
+
+
+

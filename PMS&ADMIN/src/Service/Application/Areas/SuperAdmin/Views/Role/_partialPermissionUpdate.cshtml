@@ -1,0 +1,86 @@
+﻿@using Application.Models.SuperAdmin.Authorization.RoleModel
+@model RoleUpdateModel
+
+<form method="post" action="@Url.Action("Update","Role")" id="permissionForm">
+    <div class="card-body">
+        <input type="hidden" id="RoleId" name="RoleId" value="@Model.Detail.Id">
+        <div class="d-flex">
+            <strong style="font-weight: bold; text-decoration: underline;">Permission</strong>
+            <div class="form-check  ms-3">
+                <input class="form-check-input" type="checkbox" id="fullPermission">
+                <label class="form-check-label" for="fullPermission">
+                    Full Permission
+                </label>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            @foreach (var resource in Model.Resource)
+            {
+                var allPermissions = Model.Detail.IsHotelUser ? DefaultPermissions.Hotel : DefaultPermissions.All;
+
+                if (allPermissions.Any(x => x.Resource == resource))
+                {
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-header bg-primary">
+                                <h4 class="mb-0 text-white">
+                                    @Model.ResourceDescriptions[resource]
+                                </h4>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="mb-2">
+                                </div>
+                                <div class="mb-2">
+                                    <input type="checkbox" class="material-inputs filled-in chk-col-light-blue"
+                                           id="@resource" onclick='resourceChange(this)'>
+                                    <label for="@resource"> Full  access </label>
+                                </div>
+
+
+                                @foreach (var action in Model.Action)
+                                {
+                                    var name = DefaultPermission.NameFor(action, resource);
+                                    var forDescription = DefaultPermissions.All.Where(x => x.Name == name).FirstOrDefault();
+
+                                    if (forDescription != null && name == forDescription?.Name)
+                                    {
+                                        var isChecked = Model.Detail.Permissions.Contains(name);
+                                        <div class="mb-2">
+                                            <input data-resource="@resource" id="@name" type="checkbox"
+                                                   class="material-inputs filled-in chk-col-light-blue permissionClassValues"
+                                            @((isChecked ? "checked=checked" : ""))>
+                                            <label for="@name">@forDescription.Description </label>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mb-2">
+                                            <input data-resource="@resource" id="@name" type="checkbox"
+                                                   class="form-check-input secondary permissionClassValues" disabled>
+                                            <label for="@name">@action</label>
+                                        </div>
+                                    }
+                                }
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                }
+            }
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-md-12 pt-3">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-primary" type="button" id="submitPermissionButton">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>

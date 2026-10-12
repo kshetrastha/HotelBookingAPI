@@ -1,0 +1,30 @@
+﻿using FormHelper;
+using FrontDesk.Middleware;
+
+namespace FrontDesk.ServiceExtension;
+
+public static class ConfigBuilder
+{
+    public static IApplicationBuilder ConfigureBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        app.UseRouting();
+        app.UseSession();
+        app.UseAuthentication();
+        app.UseHttpsRedirection();
+        app.UseStaticFiles();
+        app.UseFormHelper();
+        app.UseAuthorization();
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
+        app.UseMiddleware<AuthorizationMiddleware>();
+
+        app.UseEndpoints(endpoints =>
+        {
+            endpoints.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Dashboard}/{action=index}/{id?}");
+        });
+
+        return app;
+    }
+
+}

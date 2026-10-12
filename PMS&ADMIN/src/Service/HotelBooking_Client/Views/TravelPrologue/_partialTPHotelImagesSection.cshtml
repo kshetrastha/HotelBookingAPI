@@ -1,0 +1,106 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.Models.PrologueAPI
+@model Tp_HotelDetailsModel
+@{
+    var minPrice = Model.LstRooms.Any() ? Model.LstRooms.Min(x => x.LstRoomDetails.Min(x => x.AverageNightlyRate)) : 0;
+}
+<section class="pt-40">
+    <div class="container">
+        <div class="row y-gap-20 justify-between items-end">
+            <div class="col-auto">
+                <div class="row x-gap-20  items-center">
+                    <div class="col-auto">
+                        <h1 class="text-30 sm:text-25 fw-600">@Model.HotelName</h1>
+                    </div>
+
+                    <div class="col-auto">
+                        @{
+                            var starRating = Model.StarRating;
+                            int.TryParse(starRating, out int IntStarRating);
+                        }
+                        @for (int i = 0; i < IntStarRating; i++)
+                        {
+                            <i class="icon-star text-10 text-yellow-1"></i>
+                        }
+                    </div>
+                </div>
+
+                <div class="row x-gap-20 y-gap-20 items-center">
+                    <div class="col-auto">
+                        <div class="d-flex items-center text-15 text-light-1">
+                            <i class="icon-location-2 text-16 mr-5"></i>
+                            @Model.street1, @(!string.IsNullOrEmpty(Model.postalCode)?$"{Model.postalCode},":"") @Model.city, @Model.Destination
+                        </div>
+                    </div>
+                    @* @if (!string.IsNullOrWhiteSpace(Model.Website))
+                    {
+                        <div class="col-auto">
+                            <a data-x-click="mapFilter" class="text-blue-1 text-15 underline" href="@Model.Website" target="_blank">Visit Website</a>
+                        </div>
+                    } *@
+                </div>
+            </div>
+            @if (minPrice > 0)
+            {
+                <div class="col-auto">
+                    <div class="row x-gap-15 y-gap-15 items-center">
+                        <div class="col-auto">
+                            <div class="text-14">
+                                From
+                                <span class="text-22 text-dark-1 fw-500">MYR @minPrice</span>
+                            </div>
+                        </div>
+
+                        <div class="col-auto">
+                            <a href="#rooms" class="button h-50 px-24 -dark-1 bg-blue-1 text-white">
+                                Select Room <div class="icon-arrow-top-right ml-15"></div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="galleryGrid -type-1 pt-30">
+
+            <div class="galleryGrid__item relative d-flex">
+                <img src="@Model.LstHotelImages.FirstOrDefault()?.URL" alt="image" class="rounded-4">
+            </div>
+            @foreach (var (index, item) in Model.LstHotelImages.Skip(1).Select((item, index) => (index, item)))
+            {
+                if (index > 3) continue;
+                if (index != 3)
+                {
+                    <div class="galleryGrid__item">
+                        <img src="@item.URL" alt="image" class="rounded-4">
+                    </div>
+                }
+                else
+                {
+                    <div class="galleryGrid__item relative d-flex">
+                        <img src="@item.URL" alt="image" class="rounded-4">
+
+                        <div class="absolute px-10 py-10 col-12 h-full d-flex justify-end items-end">
+                            @foreach (var (i, imglist) in Model.LstHotelImages.Select((imglist, i) => (i, imglist)))
+                            {
+                                if (index == 3 && i == 0)
+                                {
+                                    <a href="@imglist.URL" class="button -blue-1 px-24 py-15 bg-white text-dark-1 js-gallery" data-gallery="gallery2">
+                                        See All @Model.LstHotelImages.Count Photos
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@imglist.URL" class="js-gallery" data-gallery="gallery2"></a>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+</section>
+

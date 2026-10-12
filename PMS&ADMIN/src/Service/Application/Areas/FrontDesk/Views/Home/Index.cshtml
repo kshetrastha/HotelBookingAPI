@@ -1,0 +1,114 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Hotel.SelfBooking
+@model HotelDetailSearchModel
+@{
+    Layout = "~/Areas/SuperAdmin/Views/Shared/_FrontDeskLayout.cshtml";
+    ViewData["Title"] = "Self Booking";
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+}
+
+
+<div class="email-app todo-box-container" id="frontDeskContainer">
+
+    <div class="mail-list bg-white">
+        <div class="todo-listing">
+            <div class="p-1 tab-content">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="col-md-5 col-12 align-self-center">
+                            <h3 class="text-themecolor mb-0">@Model.HotelName</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <form id="searchForm" method="POST">
+
+                            <div class="row">
+                                @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+                                @Html.Hidden("HotelName", Model.HotelName, new { @id = "HotelName" })
+
+                                <div class="col-md-3">
+                                    <label>CheckIn Date</label>
+                                    <div class="input-group">
+                                        <input class="form-control date-pick" asp-for="CheckInDate" placeholder="CheckIn Date" type="text">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar-days"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>CheckOut Date</label>
+                                    <div class="input-group">
+                                        <input class="form-control date-pick" asp-for="CheckOutDate" placeholder="CheckOut Date" type="text">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar-days"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <label>Room</label>
+                                    <div class="input-group">
+                                        <input type="number" asp-for="Room" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <label>Adult</label>
+                                    <div class="input-group">
+                                        <input type="number" asp-for="Adult" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <label>Child</label>
+                                    <div class="input-group">
+                                        <input type="number" asp-for="Child" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <button type="button" id="btn-search" class="btn btn-success">
+                                        <i class="fa fa-search"></i>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialBookingAvailable", Model)
+                    </div>
+                </div>
+                <div class="card" id="dataListTotal">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/frontdesk/home/index.js"></script>
+    <script>
+        var selectedRoom = [];
+        $(document).ready(function () {
+            var sb = new FrontDesk();
+            sb.hotelId = '@Model.HotelId'
+            sb.hotelName = '@Model.HotelName'
+            sb.checkInDate = '@Model.CheckInDate'
+            sb.checkOutDate = '@Model.CheckOutDate'
+            sb.adult = '@Model.Adult'
+            sb.child = '@Model.Child'
+            sb.room = '@Model.Room'
+            sb.init();
+        });
+    </script>
+}
+

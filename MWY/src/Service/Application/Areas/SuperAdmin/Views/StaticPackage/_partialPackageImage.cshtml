@@ -1,0 +1,50 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@using Application.Models.SuperAdmin.Package
+@model List<FileDetailModel>
+@{
+    Guid Id = Guid.Parse(ViewData["StaticPackageId"].ToString());
+}
+<style>
+    .equal-size-image {
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<div class="row m-3">
+    <div class="col-lg-12 m-2">
+
+        <formhelper enctype="multipart/form-data" method="post" action="@Url.Action("DayByDayItineraryUpdate","StaticPackage")" id="packageImageUpoadForm">
+            <input id="Id" name="Id" value="@Id" hidden />
+            @if (Model != null && Model.Any())
+            {
+                <label for="Image">Upload Image:</label>
+                <div class="row image-container" id="packageImageList">
+                    @foreach (var i in Model)
+                    {
+                        <div class="col-lg-2 col-md-4 text-center uploaded-image m-2">
+                            <img src="@i.FileURL" alt="Picture" class="img-responsive radius equal-size-image d-sm-table" />
+                            <input name="DeleteImage" type="checkbox" id="@(i.Id)" value="@i.Id" />
+                            <label for="DeleteImage-@i.Id">Remove</label>
+                            <br>
+                        </div>
+                    }
+                </div>
+            }
+            <div class="row mt-2">
+                <div class="align-items-center flex-column">
+                    <div id="packageImageContainer" class="dropzone">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+
+        </formhelper>
+
+    </div>
+
+</div>

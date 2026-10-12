@@ -1,0 +1,83 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.RoomType
+@model List<HotelRoomTypeDetailModel>
+
+
+<div id="hotelInventoryListContainer">
+    <div class="row">
+        <div class="row mb-3">
+            <div class="col-md-11 pull-left">
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.HotelRoom)))
+                {
+                    <button type="button" class="btn btn-info m-t-10" onclick="openCreateModel()">
+                        <i class="fa fa-plus"></i>
+                        Add Hotel Room Type
+                    </button>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table customize-table table-hover mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var data in Model)
+                        {
+                            <tr>
+                                <td>@data.Code</td>
+                                <td>@data.Name</td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRoom)))
+                                            {
+                                                <li>
+                                                    <a href="javascript:void(0);" onclick="editRoomType('@data.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Edit
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="javascript:void(0);" onclick="updateRoomFacility('@data.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Facilities
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="javascript:void(0);" onclick="updateRoomAmenities('@data.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Amenities
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="javascript:void(0);" onclick="updateRoomNumber('@data.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Room Number
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

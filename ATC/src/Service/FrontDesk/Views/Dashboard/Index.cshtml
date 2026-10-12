@@ -1,0 +1,347 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+
+                <h4 class="mb-sm-0 font-size-18">Dashboard</h4>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row d-flex align-items-stretch mb-4">
+        <div class="col-md-3">
+            <div class="card mini-stats-wid h-100 mb-0">
+                <div class="card-body">
+                    <h5 class="text-muted fw-medium mb-2 font-size-14">Total Arrival</h5>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div id="donut-chart-1" data-colors='["--bs-primary", "--bs-success", "--bs-danger"]' class="apex-charts"></div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="text-muted">
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-success me-1"></i> Pending: 38</p>
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-primary me-1"></i> Arrived: 50</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mini-stats-wid h-100 mb-0">
+                <div class="card-body">
+                    <h5 class="text-muted fw-medium mb-2 font-size-14">Check Out</h5>
+
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div id="donut-chart-2" data-colors='["--bs-primary", "--bs-success", "--bs-danger"]' class="apex-charts"></div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="text-muted">
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-success me-1"></i> Pending: 38</p>
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-primary me-1"></i> Check out: 50</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card mini-stats-wid h-100 mb-0">
+                <div class="card-body">
+                    <h5 class="text-muted fw-medium mb-2 font-size-14">Guest in House</h5>
+
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div id="donut-chart-3" data-colors='["--bs-primary", "--bs-success", "--bs-danger"]' class="apex-charts"></div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="text-muted">
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-success me-1"></i> Adult: 20</p>
+                                <p class="mb-2 text-truncate"><i class="mdi mdi-circle text-primary me-1"></i> Child: 8</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card mini-stats-wid h-100 mb-0">
+                <div class="card-body">
+                    <h5 class="text-muted fw-medium mb-2 font-size-14">Room Status</h5>
+
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div id="donut-chart-4" data-colors='["--bs-primary", "--bs-success", "--bs-danger"]' class="apex-charts"></div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="text-muted">
+                                <p class="text-truncate mb-0"><i class="mdi mdi-circle text-success me-1"></i> Vacant: 9</p>
+                                <p class="text-truncate mb-0"><i class="mdi mdi-circle text-primary me-1"></i> Sold : 18</p>
+                                <p class="text-truncate mb-0"><i class="mdi mdi-circle text-secondary me-1"></i> Day Use : 18</p>
+                                <p class="text-truncate mb-0"><i class="mdi mdi-circle text-warning me-1"></i> Complimentary : 18</p>
+                                <p class="text-truncate mb-0"><i class="mdi mdi-circle text-danger me-1"></i> Blocked : 18</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- end row -->
+
+    <div class="row d-flex align-items-stretch mb-4">
+        <div class="col-xl-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-start">
+                        <div class="me-2">
+                            <h5 class="card-title mb-3">House Keeping Status</h5>
+                        </div>
+                        <div class="dropdown ms-auto">
+                            <a class="text-muted font-size-16" role="button" data-bs-toggle="dropdown" aria-haspopup="true">
+                                <i class="mdi mdi-dots-horizontal"></i>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="#">Action</a>
+                                <a class="dropdown-item" href="#">Another action</a>
+                                <a class="dropdown-item" href="#">Something else here</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">Separated link</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="mt-3">
+                                <p class="text-muted mb-1">Total Room</p>
+                                <h5>150</h5>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="mt-3">
+                                <p class="text-muted mb-1">Occupied</p>
+                                <h5>75 <span class="text-success font-size-13">2 % <i class="mdi mdi-arrow-up ms-1"></i></span></h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <div class="py-2">
+                                    <h5 class="font-size-14">Clean <span class="float-end">78</span></h5>
+                                    <div class="progress animated-progess progress-sm">
+                                        <div class="progress-bar" role="progressbar" style="width: 52%" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="py-2">
+                                    <h5 class="font-size-14">HK Assigned <span class="float-end">69</span></h5>
+                                    <div class="progress animated-progess progress-sm">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 46%" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="py-2">
+                                    <h5 class="font-size-14">Dirty <span class="float-end">3</span></h5>
+                                    <div class="progress animated-progess progress-sm">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 2%" aria-valuenow="2" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h4 class="card-title mb-4">Notifications</h4>
+
+
+                    <div class="jobs-categories">
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Work Order <span class="badge text-bg-info float-end bg-opacity-100">52</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Booking Enquery <span class="badge text-bg-info float-end bg-opacity-100">10</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Over Booking <span class="badge text-bg-info float-end bg-opacity-100">64</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Guest Portal <span class="badge text-bg-info float-end bg-opacity-100">105</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Guest Message <span class="badge text-bg-info float-end bg-opacity-100">142</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Card Verification Failed <span class="badge text-bg-info float-end bg-opacity-100">01</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block mb-2">Tasks<span class="badge text-bg-info float-end bg-opacity-100">254</span></a>
+                        <a href="#!" class="px-3 py-2 rounded bg-light bg-opacity-50 d-block">Review <span class="badge text-bg-info float-end bg-opacity-100">79</span></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-start">
+                        <div class="me-2">
+                            <h5 class="card-title mb-3">Activity</h5>
+                        </div>
+                        <div class="dropdown ms-auto">
+                            <a class="text-muted font-size-16" role="button" data-bs-toggle="dropdown" aria-haspopup="true">
+                                <i class="mdi mdi-dots-horizontal"></i>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="#">Action</a>
+                                <a class="dropdown-item" href="#">Another action</a>
+                                <a class="dropdown-item" href="#">Something else here</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">Separated link</a>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="verti-timeline list-unstyled">
+                        <li class="event-list">
+                            <div class="event-timeline-dot">
+                                <i class="bx bx-right-arrow-circle font-size-18"></i>
+                            </div>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <h5 class="font-size-14">10 Mar <i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></h5>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div>
+                                        Responded to need “Volunteer Activities
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="event-list">
+                            <div class="event-timeline-dot">
+                                <i class="bx bx-right-arrow-circle font-size-18"></i>
+                            </div>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <h5 class="font-size-14">10 Mar <i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></h5>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div>
+                                        Everyone realizes why a new common language would be desirable... <a href="javascript: void(0);">Read more</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="event-list active">
+                            <div class="event-timeline-dot">
+                                <i class="bx bxs-right-arrow-circle font-size-18 bx-fade-right"></i>
+                            </div>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <h5 class="font-size-14">9 Mar <i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></h5>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div>
+                                        Joined the group “Boardsmanship Forum”
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="event-list">
+                            <div class="event-timeline-dot">
+                                <i class="bx bx-right-arrow-circle font-size-18"></i>
+                            </div>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <h5 class="font-size-14">8 Mar <i class="bx bx-right-arrow-alt font-size-16 text-primary align-middle ms-2"></i></h5>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div>
+                                        Responded to need “In-Kind Opportunity”
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="text-center mt-4"><a href="javascript: void(0);" class="btn btn-primary waves-effect waves-light btn-sm">View More <i class="mdi mdi-arrow-right ms-1"></i></a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+    const chartConfigs = {
+        "donut-chart-1": {
+            series: [50, 38],
+            labels: ["Arrived", "Pending"]
+        },
+        "donut-chart-2": {
+            series: [50, 38],
+            labels: ["Check out", "Pending"]
+        },
+        "donut-chart-3": {
+            series: [20, 8],
+            labels: ["Adult", "Child"]
+        },
+        "donut-chart-4": {
+            series: [9, 18, 18, 18, 18],
+            labels: ["Vacant", "Sold", "Day Use", "Complimentary", "Blocked"],
+            colors: ["#3ac47d", "#5b73e8", "#6c757d", "#f1b44c", "#f46a6a"] // Custom colors
+        }
+    };
+
+    Object.keys(chartConfigs).forEach(function (id) {
+        const defaultColors = getChartColorsArray(id); // fallback if not provided
+        const config = chartConfigs[id];
+
+        const options = {
+            series: config.series,
+            chart: {
+                type: "donut",
+                height: 262
+            },
+            labels: config.labels,
+            colors: config.colors || defaultColors,
+            legend: { show: false },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: "70%",
+                        labels: { show: false }
+                    }
+                }
+            },
+            dataLabels: { enabled: false }
+        };
+
+        const chart = new ApexCharts(document.querySelector("#" + id), options);
+        chart.render();
+    });
+</script>

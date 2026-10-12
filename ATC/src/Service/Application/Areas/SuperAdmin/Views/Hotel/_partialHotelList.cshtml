@@ -1,0 +1,160 @@
+﻿@using Application.Helpers
+@using Application.Models.SuperAdmin.Hotel.HotelModel
+@model HotelDetailPaginationModel
+
+
+<div class="d-flex p-3 bg-white align-items-center justify-content-between">
+    <!-- Nav tabs -->
+    <ul class="nav nav-pills bg-white align-items-center border-0"
+        role="tablist">
+        <li class="nav-item">
+            <a href="#list"
+               data-bs-toggle="tab"
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center active px-3 px-md-3 me-0 me-md-2">
+                <i class="fa-solid fa-grip fill-white me-0 me-md-1"></i><span class="d-none d-md-block font-weight-medium">List View </span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#grid"
+               data-bs-toggle="tab"
+               class="nav-link rounded-pill d-flex align-items-center justify-content-center px-3 px-md-3 me-0 me-md-2">
+                <i class="fa-solid fa-list fill-white me-0 me-md-1"></i><span class="d-none d-md-block font-weight-medium">Grid View</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="dataTables_length"
+         id="zero_config_length">
+        <label>
+            Show
+            @Html.RenderPageSizeForCard("pageSize", Model.PaginationSetting.PageSize)
+            entries
+        </label>
+    </div>
+</div>
+
+<div class="tab-content border mt-2 bg-white">
+    <div class="tab-pane p-3 active show"
+         id="list"
+         role="tabpanel">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table customize-table table-bordered mb-0 v-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-bottom border-top">Name</th>
+                                <th class="border-bottom border-top">Established year</th>
+                                <th class="border-bottom border-top">Hotel chain</th>
+                                <th class="border-bottom border-top">Status</th>
+                                <th class="border-bottom border-top">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.HotelList != null && Model.HotelList.Any())
+                            {
+                                foreach (var hotel in Model.HotelList)
+                                {
+                                    <tr>
+                                        <td class="border-bottom">
+                                            <div class="d-flex align-items-center">
+                                                <span class="fw-normal">@hotel.Name</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @hotel.EstablishedYear
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                @hotel.HotelChainName
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light-@hotel.ActiveClass text-@hotel.ActiveClass fw-normal">@hotel.ActiveText</span>
+                                        </td>
+                                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.Hotel)))
+                                        {
+                                            <td>
+                                                <a href="@Url.Action("Edit","Hotel", new{HotelId = hotel.Id})" class="btn btn-light-primary btn-primary--alternate">View Detail</a>
+                                                <a href="javascript:void(0);" class="btn btn-light-primary btn-primary--alternate"
+                                                   onclick="updateHotelStatus('@hotel.Id','@hotel.ButtonText')">@hotel.ButtonText</a>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane p-3"
+         id="grid"
+         role="tabpanel">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="grid-view">
+                    <div class="row">
+                        @if (Model.HotelList != null && Model.HotelList.Any())
+                        {
+                            foreach (var hotel in Model.HotelList)
+                            {
+                                <div class="col-md-6 col-lg-4 col-xl-3 d-flex align-items-stretch">
+                                    <div class="card w-100">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-0">@hotel.Name</h4>
+                                            <div class="d-flex align-items-center my-3">
+                                                <div class="border-end pe-3">
+                                                    <h6 class="text-muted fw-normal">Year</h6>
+                                                    <b>@hotel.EstablishedYear</b>
+                                                </div>
+                                                <div class="ms-3 border-end pe-3">
+                                                    <h6 class="text-muted fw-normal">Status</h6>
+                                                    <span class="btn btn--alternate btn-@hotel.ActiveClass">@hotel.ActiveText</span>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <h6 class="text-muted fw-normal">Hotel chain</h6>
+                                                    <b>@hotel.HotelChainName</b>
+                                                </div>
+                                            </div>
+                                            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.Hotel)))
+                                            {
+                                                <a href="@Url.Action("Edit", "Hotel", new { HotelId = hotel.Id })"
+                                                   class="btn btn-light-primary btn-primary--alternate">View Detail</a>
+                                                <a href="javascript:void(0);" class="btn btn-light-primary btn-primary--alternate"
+                                                   onclick="updateHotelStatus('@hotel.Id','@hotel.ButtonText')">@hotel.ButtonText</a>
+                                            }
+
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-striped bg-primary progress-bar-animated"
+                                                 style="width: 100%; height: 6px"
+                                                 role="progressbar">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-9" id="dataPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@using Application.Models.SuperAdmin.Transfer.TransferPlace
+@model TransferPlacePaginationModel
+
+@{
+    ViewData["Title"] = "Place";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Place</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Place</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid" id="dataListContainer">
+    <form method="post" action="@Url.Action("Index","TransferPlace")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <button type="button" id="btn-search" class="btn btn-success">
+                                            <i class="fa fa-search"></i>
+                                            Search
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialTransferPlaceList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/pagescript/shared/address.js"></script>
+    <script src="~/pagescript/superadmin/transferplace/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var tp = new TransferPlace();
+            tp.init();
+        });
+    </script>
+}

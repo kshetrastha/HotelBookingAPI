@@ -1,0 +1,36 @@
+﻿@using Application.Models.SuperAdmin.Master.PhotoCategory
+@model PhotoCategoryDetailsViewModel
+
+<div class="tab-pane p-3 active show col-sm-4" id="hotelPhotosContent" role="tabpanel">
+    <label for="FileTypeId" class="form-label"> Photo Category:</label>
+    <select asp-for="FileTypeId" asp-items="Model.HotelPhotoList" class="form-control hotelPhotoList"></select>
+</div>
+
+<form class="form-horizontal" id="hotelPhotoForm" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Files" name="Files" multiple />
+    <input type="hidden" asp-for="HotelId" name="HotelId" />
+
+    <div class="row image-container" id="hotelCategoryImageList">
+        @Html.Partial("_partialImagePreview", Model.fileList)
+    </div>
+    <div class="row">
+        <div class="align-items-center flex-column">
+            <div id="hotelImageContainer" class="dropzone">
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 mt-2">
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelPhotos)))
+        {
+            <button type="button" class="button h-50 px-24 dark-1 bg-blue-1 text-white m-2 " id="saveImageUpload">
+                Save Changes
+                <div class="icon-arrow-top-right ml-15"></div>
+            </button>
+        }
+    </div>
+</form>
+
+
+
+
+

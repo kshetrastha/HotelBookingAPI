@@ -1,0 +1,418 @@
+﻿@using HotelBooking_Client.Models.PrologueAPI
+@model CheckOutHotelModel
+@using HotelBooking_Client.Interface
+@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@inject IUtilitiesService _utilities;
+@{
+    bool isLoggedIn = User?.Identity?.IsAuthenticated ?? false;
+    var countriesDropdown = await _utilities.GetCountriesDropdown();
+    int userIndex = 0;
+    double totalPrice = 0.0;
+    var paxCount = 1;
+}
+@foreach (var item in Model.roomList)
+{
+    @*  var Roomrates = item.RoomRates.Select(a =>
+                                    a.PriceBreakDown.FirstOrDefault(a =>
+
+                                    a.RoomCode == item.RoomCode
+
+                                    )).FirstOrDefault(); *@
+
+    var Roomrates = item.RoomRates.Select(a => a.PriceBreakDown);
+    if (Roomrates != null)
+    {
+        foreach (var pricesBreakdonws in Roomrates)
+        {
+            totalPrice += pricesBreakdonws.Sum(a => a.TotalCostInclusive);
+            
+        }
+    }
+
+}
+<div class="col-xl-7 col-lg-8">
+    <form asp-action="BookRooms" asp-controller="Hotel" method="post" id="hotelCheckoutForm">
+        <input type="hidden" asp-for="Currency" />
+        <input type="hidden" asp-for="Surcharge" />
+        <input type="hidden" asp-for="TotalAmount" value="@totalPrice" />
+        <input type="hidden" asp-for="RoomInfo" value="@Newtonsoft.Json.JsonConvert.SerializeObject(Model)" />
+        @Html.HiddenFor(model => model.Adult)
+        @Html.HiddenFor(model => model.Child)
+        @Html.HiddenFor(model => model.Room)
+        @Html.HiddenFor(model => model.Nationality)
+        @Html.HiddenFor(model => model.DateRange)
+
+
+
+
+        @for (int i = 0; i < Model.PAX.Count; i++)
+        {
+            @Html.HiddenFor(model => Model.PAX[i].RoomNumber)
+            @Html.HiddenFor(model => Model.PAX[i].Adult)
+            @Html.HiddenFor(model => Model.PAX[i].Child)
+        }
+        @for (int i = 0; i < Model.roomList.Count; i++)
+        {
+
+            @Html.HiddenFor(model => Model.roomList[i].HotelId)
+            @Html.HiddenFor(model => Model.roomList[i].RequestCode)
+            @Html.HiddenFor(model => Model.roomList[i].AvailToken)
+            @Html.HiddenFor(model => Model.roomList[i].ProviderCode)
+            @Html.HiddenFor(model => Model.roomList[i].roomDescription)
+            @Html.HiddenFor(model => Model.roomList[i].roomTotalCoastInclusive)
+            @Html.HiddenFor(model => Model.roomList[i].numberOfRooms)
+            @Html.HiddenFor(model => Model.roomList[i].PriceSelected)
+            @Html.HiddenFor(model => Model.roomList[i].RoomTypeCode)
+            @Html.HiddenFor(model => Model.roomList[i].RoomCategoryCode)
+            @Html.HiddenFor(model => Model.roomList[i].RoomCode)
+            var room = Model.roomList[i];
+            var Roomrates = room.RoomRates.Select(a =>
+            a.PriceBreakDown.FirstOrDefault(a =>
+
+            a.RoomCode == room.RoomCode
+
+            )).FirstOrDefault();
+            if (Roomrates != null)
+            {
+                <input type="hidden" id="roomList[@i].SelectedRoomRates" name="roomList[@i].SelectedRoomRates"
+                       value="@(Newtonsoft.Json.JsonConvert.SerializeObject(Roomrates))" />
+            }
+        }
+
+        @if (!isLoggedIn)
+        {
+            <div class="py-15 px-20 rounded-4 text-15 bg-blue-1-05">
+                Sign in to book with your saved details or
+                <a href="javascript:void(0);" class="text-blue-1 fw-500">register</a>
+                to manage your bookings on the go!
+            </div>
+            <h2 class="text-22 fw-500 mt-40 md:mt-24">Guest Details</h2>
+        }
+        @for (int i = 0; i < Model.PAX.Count; i++)
+        {
+            <div class="room-details">
+                <h2 class="text-22 fw-500 mt-40 md:mt-24 mb-20">Room @Model.PAX[i].RoomNumber</h2>
+
+                @for (int j = 0; j < Model.PAX[i].Adult; j++)
+                {
+                    <div class="mb-4">
+                        <h6 class="fw-500 text-14">ADULT @(j + 1)</h6>
+                        <br />
+
+                        <div class="row">
+                            <input type="hidden" name="PAXDetail[@userIndex].InRoomNo" value="@Model.PAX[i].RoomNumber" />
+                            <input type="hidden" name="PAXDetail[@userIndex].TravellerType" value="Adult" />
+                            <input type="hidden" name="PAXDetail[@userIndex].Index" value="@paxCount" />
+                            @{
+                                paxCount++;
+                            }
+                            <div class="col-md-2">
+                                <div class="form-input position-relative">
+                                    <select id="PAXDetail[@userIndex]_Salutation" name="PAXDetail[@userIndex].Salutation" class="form-select" @(j == 0 ? "required" : "")>
+
+                                        <option value="Mr">Mr</option>
+                                        <option value="Mrs">Mrs</option>
+                                        <option value="Ms">Ms</option>
+                                        <option value="Miss">Miss</option>
+                                        <option value="Dr">Dr</option>
+                                    </select>
+                                    <label class="lh-1 text-16 text-light-1">Salutation</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Salutation" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_FirstName" name="PAXDetail[@userIndex].FirstName" @(j == 0 ? "required" : "")>
+                                    <label class="lh-1 text-16 text-light-1">First Name</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].FirstName" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_LastName" name="PAXDetail[@userIndex].LastName" @(j == 0 ? "required" : "")>
+                                    <label class="lh-1 text-16 text-light-1">Last Name</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].LastName" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mt-3">
+                                <div class="form-input">
+                                    <input type="email" id="PAXDetail[@userIndex]_Email" name="PAXDetail[@userIndex].Email" @(j == 0 ? "required" : "")>
+                                    <label class="lh-1 text-16 text-light-1">Email</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Email" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-3">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_CountryCode" name="PAXDetail[@userIndex].CountryCode" @(j == 0 ? "required" : "")>
+                                    <label class="lh-1 text-16 text-light-1">Country Code</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].CountryCode" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-3">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_PhoneNumber" name="PAXDetail[@userIndex].PhoneNumber" @(j == 0 ? "required" : "")>
+                                    <label class="lh-1 text-16 text-light-1">Phone Number</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].PhoneNumber" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+                                <div class="form-input position-relative">
+                                    <select id="PAXDetail[@userIndex]_Nationality" name="PAXDetail[@userIndex].Nationality" class="form-select js-country-select" @(j == 0 ? "required" : "")>
+                                        <option value="">Select Nationality</option>
+                                        @foreach (var item in countriesDropdown)
+                                        {
+                                            <option value="@item.Alpha2Code">@item.Text</option>
+                                        }
+                                    </select>
+                                    <label class="lh-1 text-16 text-light-1">Nationality</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Nationality" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    userIndex += 1;
+                }
+
+                @for (int j = 0; j < Model.PAX[i].Child; j++)
+                {
+                    <div class="mb-4">
+                        <h6 class="fw-500 text-14">CHILD @(j + 1)</h6>
+                        <br />
+                        <div class="row">
+                            <input type="hidden" name="PAXDetail[@userIndex].InRoomNo" value="@Model.PAX[i].RoomNumber" />
+                            <input type="hidden" name="PAXDetail[@userIndex].TravellerType" value="Child" />
+                            <input type="hidden" name="PAXDetail[@userIndex].Index" value="@paxCount" />
+                            @{
+                                paxCount++;
+                            }
+                            <div class="col-md-2">
+                                <div class="form-input position-relative">
+                                    <select id="PAXDetail[@userIndex]_Salutation" name="PAXDetail[@userIndex].Salutation" class="form-select">
+
+                                        <option value="Mr">Mr</option>
+                                        <option value="Mrs">Mrs</option>
+                                        <option value="Ms">Ms</option>
+                                        <option value="Miss">Miss</option>
+                                        <option value="Dr">Dr</option>
+                                    </select>
+                                    <label class="lh-1 text-16 text-light-1">Salutation</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Salutation" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_FirstName" name="PAXDetail[@userIndex].FirstName">
+                                    <label class="lh-1 text-16 text-light-1">First Name</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].FirstName" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_LastName" name="PAXDetail[@userIndex].LastName">
+                                    <label class="lh-1 text-16 text-light-1">Last Name</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].LastName" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mt-3">
+                                <div class="form-input">
+                                    <input type="email" id="PAXDetail[@userIndex]_Email" name="PAXDetail[@userIndex].Email">
+                                    <label class="lh-1 text-16 text-light-1">Email</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Email" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-3">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_CountryCode" name="PAXDetail[@userIndex].CountryCode">
+                                    <label class="lh-1 text-16 text-light-1">Country Code <small class="text-grey">(+977)</small></label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].CountryCode" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-3">
+                                <div class="form-input">
+                                    <input type="text" id="PAXDetail[@userIndex]_PhoneNumber" name="PAXDetail[@userIndex].PhoneNumber">
+                                    <label class="lh-1 text-16 text-light-1">Phone Number</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].PhoneNumber" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+                                <div class="form-input position-relative">
+                                    <select id="PAXDetail[@userIndex]_Nationality" name="PAXDetail[@userIndex].Nationality" class="form-select js-country-select">
+                                        <option value="">Select Nationality</option>
+                                        @foreach (var item in countriesDropdown)
+                                        {
+                                            <option value="@item.Alpha2Code">@item.Text</option>
+                                        }
+                                    </select>
+                                    <label class="lh-1 text-16 text-light-1">Nationality</label>
+                                    <span class="text-danger field-validation-error" data-valmsg-for="PAXDetail[@userIndex].Nationality" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    userIndex += 1;
+                }
+            </div>
+            <div class="border-top-light mt-10"></div>
+        }
+
+        <div class="row x-gap-20 y-gap-20 pt-20">
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.FullName">
+                    <label class="lh-1 text-16 text-light-1">Full Name</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.FullName, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.Email">
+                    <label class="lh-1 text-16 text-light-1">Email</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.Email, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.PhoneNumber">
+                    <label class="lh-1 text-16 text-light-1">Phone Number</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.PhoneNumber, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.AddressLine1">
+                    <label class="lh-1 text-16 text-light-1">Address line 1</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.AddressLine1, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <input type="text" asp-for="ContactPerson.AddressLine2">
+                    <label class="lh-1 text-16 text-light-1">Address line 2</label>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.Country">
+                    <label class="lh-1 text-16 text-light-1">Country</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.Country, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.City">
+                    <label class="lh-1 text-16 text-light-1">City</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.City, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="text" required asp-for="ContactPerson.State">
+                    <label class="lh-1 text-16 text-light-1">State/Province/Region</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.State, null, new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="form-input ">
+                    <input type="number" required asp-for="ContactPerson.ZipCode">
+                    <label class="lh-1 text-16 text-light-1">ZIP code/Postal code</label>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContactPerson.ZipCode, null, new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-input ">
+                    <textarea rows="6" asp-for="ContactPerson.SpecialRequests"></textarea>
+                    <label class="lh-1 text-16 text-light-1">Special Requests</label>
+                </div>
+                <input type="hidden" asp-for="PaymentType" />
+            </div>
+            @* <span>Pay Via</span> *@
+            <div class="row y-gap-5 items-center ">
+                @* <div class="col-3">
+                    <div class="d-flex items-center">
+                        <div class="form-checkbox">
+                            <input type="radio" name="paymentMethod" value="senangPay">
+                            <div class="form-checkbox__mark">
+                                <div class="form-checkbox__icon icon-check"></div>
+                            </div>
+                        </div>
+                        <div class="text-14 lh-10 text-light-1 ml-10"><img src="~/assets/img/senangpay.png" alt="Senang Pay" style="max-width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="d-flex items-center">
+                        <div class="form-checkbox">
+                            <input type="radio" name="paymentMethod" value="USDT-BEP20">
+                            <div class="form-checkbox__mark">
+                                <div class="form-checkbox__icon icon-check"></div>
+                            </div>
+                        </div>
+                        <div class="text-14 lh-10 text-light-1 ml-10"><img src="~/assets/img/usdt.png" alt="USDT" style="max-width: 100%;"></div>
+                    </div>
+                </div> *@
+
+                @* <div class="col-12">
+                    <div class="d-flex items-center">
+                        <div class="form-checkbox">
+                            <input type="radio" name="paymentMethod" value="GVC-BEP20">
+                            <div class="form-checkbox__mark">
+                                <div class="form-checkbox__icon icon-check"></div>
+                            </div>
+                        </div>
+                        <div class="text-14 lh-10 text-light-1 ml-10">Cregis GVC Token</div>
+                    </div>
+                </div> *@
+            </div>
+          @*   <div class="col-12">
+                <div class="row y-gap-20 items-center justify-between">
+                    <div class="col-auto">
+                        <div class="text-14 text-light-1">
+                            By proceeding with this booking, I agree to Malaysia welcome you Terms of Use and Privacy Policy.
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+
+                        <button type="button" id="submitHotelCheckoutButton" class="button h-60 px-24 -dark-1 bg-blue-1 text-white">
+                            Book <div class="icon-arrow-top-right ml-15"></div>
+                        </button>
+
+                    </div>                   
+                </div>
+            </div> *@
+        </div>
+    </form>
+</div>

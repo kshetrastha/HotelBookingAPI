@@ -1,0 +1,1849 @@
+
+<!DOCTYPE html>
+<html lang="en" data-x="html" data-x-toggle="html-overflow-hidden">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="UTF-8">
+  <title>Malasia Welcomes You</title>
+  <meta content="" name="description"/>
+    <meta content="" name="keywords"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta content="telephone=no" name="format-detection"/>
+    <meta name="HandheldFriendly" content="true"/>
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.png"/>
+  <!--[if lt IE 9 ]>
+    <script src="/assets/js/separate-js/html5shiv-3.7.2.min.js" type="text/javascript"></script><meta content="no" http-equiv="imagetoolbar">
+    <![endif]-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" media="all" href="assets/css/daterangepicker.css" />
+<link rel="stylesheet" href="assets/css/autocomplete.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/vendors.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    select, input:not([type="range"]), textarea {
+    
+    color: #999;
+    font-size: 15px;
+}
+
+ /* ═══════════════════════════════════════
+   GUEST SELECTOR — BOOKING.COM STYLE
+═══════════════════════════════════════ */
+.gs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.gs-label-col { flex: 1; }
+
+.gs-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.3;
+}
+
+.gs-sub {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* Counter +/- row */
+.gs-counter {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.gs-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1.5px solid #336CFB;
+  background: transparent;
+  color: #336CFB;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  padding: 0;
+  line-height: 1;
+}
+
+.gs-btn:hover {
+  background: #336CFB;
+  color: #fff;
+}
+
+.gs-btn:disabled {
+  border-color: #d1d5db;
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.gs-btn:disabled:hover {
+  background: transparent;
+  color: #d1d5db;
+}
+
+.gs-num {
+  width: 40px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  display: inline-block;
+}
+
+/* Child age dropdowns */
+.gs-child-ages { padding: 4px 0; }
+
+.gs-age-hint {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.4;
+  margin: 6px 0 10px;
+}
+
+.gs-age-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.gs-age-row label {
+  font-size: 13px;
+  color: #555;
+}
+
+.gs-age-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #e5e7eb;
+  font-size: 13px;
+  color: #111;
+  background: #fff;
+  cursor: pointer;
+  min-width: 130px;
+  max-width: 180px;
+  outline: none;
+  appearance: auto;
+}
+
+.gs-age-select.gs-invalid {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.gs-age-select:focus { border-color: #336CFB; }
+
+/* Pets */
+.gs-divider {
+  border-top: 1px solid #f0f0f0;
+  margin: 8px 0;
+}
+
+.gs-pets-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 4px;
+}
+
+.gs-pets-note {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 0 0 2px;
+}
+
+.gs-pets-link {
+  font-size: 12px;
+  color: #336CFB;
+  text-decoration: none;
+}
+
+.gs-pets-link:hover { text-decoration: underline; }
+
+/* Toggle switch */
+.gs-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.gs-toggle input { opacity: 0; width: 0; height: 0; }
+
+.gs-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #d1d5db;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.gs-toggle-slider:before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: .2s;
+}
+
+.gs-toggle input:checked + .gs-toggle-slider { background: #336CFB; }
+.gs-toggle input:checked + .gs-toggle-slider:before { transform: translateX(20px); }
+
+/* Done button */
+.gs-done-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1.5px solid #336CFB;
+  background: transparent;
+  color: #336CFB;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.gs-done-btn:hover {
+  background: #336CFB;
+  color: #fff;
+}
+
+/* Wider panel to fit age selectors */
+.searchMenu-guests__field {
+  width: 380px !important;
+}
+
+@media (max-width: 991px) {
+  .searchMenu-guests__field { width: 100% !important; }
+}
+
+
+.date-wrapper
+{  display: flex; font-size:14px; line-height:16px;}
+
+.date-wrapper i, .guest-wraper>i
+{margin-right:8px;}
+
+
+/* ── Single month on mobile ── */
+@media (max-width: 991px) {
+  .daterangepicker {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 320px !important;
+    max-width: 95vw !important;
+  }
+
+  /* Hide the right calendar on mobile */
+  .daterangepicker .drp-calendar.right {
+    display: none !important;
+  }
+
+  /* Make left calendar full width */
+  .daterangepicker .drp-calendar.left {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px !important;
+    float: none !important;
+  }
+
+  .daterangepicker .ranges {
+    display: none;
+  }
+
+  /* Shrink cells slightly to fit */
+  .daterangepicker .calendar-table th,
+  .daterangepicker .calendar-table td {
+    min-width: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* ── Desktop: sit flush below search bar ── */
+@media (min-width: 992px) {
+  .daterangepicker {
+    margin-top: 8px !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .daterangepicker .drp-calendar.left,
+  .daterangepicker .drp-calendar.right {
+    float: left;
+  }
+}
+
+
+  </style> 
+</head>
+
+<body>
+  <div class="preloader js-preloader">
+    <div class="preloader__wrap">
+      <div class="preloader__icon">
+        <img src="assets/img/preloader.gif">
+      </div>
+    </div>
+
+    <div class="preloader__title">Malaysia Welcomes You</div>
+  </div>
+
+  <main>
+    <header data-add-bg="bg-dark-1" class="header  js-header" data-x="header" data-x-toggle="is-menu-opened">
+      <div data-anim="fade" class="header__container container">
+        <div class="row justify-between items-center">
+
+          <div class="col-auto">
+            <div class="d-flex items-center">
+              <a href="index.html" class="header-logo mr-20" data-x="header-logo" data-x-toggle="is-logo-dark">
+                <img src="assets/img/logo.svg" alt="logo icon">
+              </a>
+            </div>
+          </div>
+
+
+          <div class="col-auto">
+            <div class="d-flex items-center">
+
+              <div class="header-menu " data-x="mobile-menu" data-x-toggle="is-menu-active">
+                <div class="mobile-overlay"></div>
+
+                <div class="header-menu__content">
+                  <div class="mobile-bg js-mobile-bg"></div>
+
+                  <div class="menu js-navList">
+                    <ul class="menu__nav text-white -is-active">
+
+                        <li>
+                            <a href="index.html">
+                              Home
+                            </a>
+                          </li>
+
+                          <li>
+                            <a href="#">
+                              Guide Tips
+                            </a>
+                          </li>
+
+                          <li class="menu-item-has-children">
+                            <a data-barba href="">
+                              <span class="mr-10">Fun in State</span>
+                              <i class="icon icon-chevron-sm-down"></i>
+                            </a>
+    
+                            <ul class="subnav">
+                              <li class="subnav__backBtn js-nav-list-back">
+                                <a href="#"><i class="icon icon-chevron-sm-down"></i> Fun in State</a>
+                              </li>
+    
+                              <li><a href="#">Kuala Lumpur</a></li>
+    
+                              <li><a href="#">Melaka</a></li>
+    
+                              <li><a href="#">Johor</a></li>
+    
+                              <li><a href="#">Selangor</a></li>
+    
+                              <li><a href="#">Pahang</a></li>
+    
+                              <li><a href="#">Kedah</a></li>
+    
+                              <li><a href="#">Kelantan</a></li>
+                              <li><a href="#">Terengganu</a></li>
+                              <li><a href="#">Negeri Sembilan</a></li>
+                              <li><a href="#">Penang</a></li>
+                              <li><a href="#">Perak</a></li>
+                              <li><a href="#">Perlis</a></li>
+                              <li><a href="#">Sabah</a></li>
+                              <li><a href="#">Sarawak</a></li>    
+                            </ul>    
+                          </li>
+
+                      <li>
+                        <a href="destinations.html">
+                          Book Hotes
+                        </a>
+                      </li>
+
+                      <li>
+                        <a href="destinations.html">
+                          Book Tours
+                        </a>
+                      </li>
+
+                      <li class="menu-item-has-children">
+                        <a data-barba href="">
+                          <span class="mr-10">About MWY</span>
+                          <i class="icon icon-chevron-sm-down"></i>
+                        </a>
+
+                        <ul class="subnav">
+                          <li class="subnav__backBtn js-nav-list-back">
+                            <a href="#"><i class="icon icon-chevron-sm-down"></i> About Us</a>
+                          </li>
+
+                          <li><a href="#">About Us</a></li>
+
+                          <li><a href="#">Events Activities ESR</a></li>
+
+                          <li><a href="db-settings.html">Book of Wisdom</a></li>
+
+                          <li><a href="db-wishlist.html">Campaing-CSR Projects</a></li>
+
+                          <li><a href="db-vendor-dashboard.html">Our Partners</a></li>
+
+                          <li><a href="db-vendor-add-hotel.html">About MyBha</a></li>
+
+                          <li><a href="db-vendor-booking.html">MWY FAQ-Consumers</a></li>
+
+                        </ul>
+                      </li>
+
+                    </ul>
+                  </div>
+
+                  <div class="mobile-footer px-20 py-20 border-top-light js-mobile-footer">
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
+                <a href="signup.html" class="button px-30 fw-400 text-14 border-white -blue-1 h-50 text-white ml-20">Sign In / Register</a>
+              </div>
+
+              <div class="d-none xl:d-flex x-gap-20 items-center pl-30 text-white" data-x="header-mobile-icons" data-x-toggle="text-white">
+                <div><a href="login.html" class="d-flex items-center icon-user text-inherit text-22"></a></div>
+                <div><button class="d-flex items-center icon-menu text-inherit text-20" data-x-click="html, header, header-logo, header-mobile-icons, mobile-menu"></button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+
+    <section data-anim-wrap class="masthead -type-6">
+      <div data-anim-child="fade" class="masthead__bg bg-dark-3">
+        <img src="assets/img/slider/1.jpg" alt="image">
+      </div>
+
+      <div class="container search-box">
+        <div class="row justify-center">
+          <div class="col-xl-10">
+            <div class="text-center">
+              <h1 data-anim-child="slide-up delay-4" class="text-40 lg:text-40 md:text-30 text-white">
+                Malaysia Welcomes You<br>
+Enticing, Warmth, Heartfelt Diversity
+
+              </h1>
+              <p data-anim-child="slide-up delay-5" class="text-white mt-5">Discover amzaing places at exclusive deals</p>
+            </div>
+
+            <div data-anim-child="slide-up delay-6" class="mainSearch  bg-white px-10 py-10 lg:px-20 lg:pt-5 lg:pb-20 rounded-100 mt-40">
+              <div class="button-grid items-center">
+
+                <div class="searchMenu-loc px-30 lg:py-20 lg:px-0" style="padding-left: 0 !important;">
+
+                  <div data-x-dd-click="searchMenu-loc">
+                    <!-- <h4 class="text-15 fw-500 ls-2 lh-16">Location</h4> -->
+
+                    <div class="text-15 text-light-1 ls-2 lh-16">
+                      <div class="autoComplete_wrapper">
+                      <input id="autoComplete" type="text" tabindex="1">
+                    </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="searchMenu-date px-30 lg:py-20 lg:px-0">
+
+                  <div data-x-dd-click="searchMenu-date">
+                    <h4 class="text-15 fw-500 ls-2 lh-16">Check in - Check out</h4>
+
+                    <div class="text-15 text-light-1 ls-2 lh-16">
+                      <input type="text" name="daterange" value="Pick Your" />
+                    </div>
+                  </div>
+
+
+                  
+                </div>
+
+                 <!-- NEW: Nationality -->
+           <div class="searchMenu-nationality px-30 lg:py-20 lg:px-0 js-form-dd">
+  <div data-x-dd-click="searchMenu-nationality">
+    <h4>Nationality</h4>
+    <div class="nat-placeholder" data-x-dd-click="searchMenu-nationality">
+      Select Nationality <i class="fa fa-chevron-down nat-arrow"></i>
+    </div>
+  </div>
+
+  <div class="searchMenu-nationality__field shadow-2" data-x-dd="searchMenu-nationality" data-x-dd-toggle="-is-active">
+    <ul class="nat-list">
+      <li data-value="">Select Nationality</li>
+      <li data-value="Nepalese">Nepalese</li>
+      <li data-value="Indian">Indian</li>
+      <li data-value="Chinese">Chinese</li>
+      <li data-value="American">American</li>
+      <li data-value="British">British</li>
+      <li data-value="Australian">Australian</li>
+      <li data-value="Other">Other</li>
+    </ul>
+    <!-- hidden real select for form submission -->
+    <select name="nationality" id="nationality-value" style="display:none;">
+      <option value="">Select Nationality</option>
+      <option value="Nepalese">Nepalese</option>
+      <option value="Indian">Indian</option>
+      <option value="Chinese">Chinese</option>
+      <option value="American">American</option>
+      <option value="British">British</option>
+      <option value="Australian">Australian</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+</div>
+
+                <div class="searchMenu-guests px-30 lg:py-20 lg:px-0 js-form-dd js-form-counters">
+            <div data-x-dd-click="searchMenu-guests">
+              <h4 class="text-15 fw-500 ls-2 lh-16">Guest</h4>
+              <div class="guest-wraper">
+                  <div class="guest-placeholder">
+                  <span class="js-count-adults">2</span> adults ·
+                  <span class="js-count-children">0</span> children ·
+                  <span class="js-count-rooms">1</span> room
+                  </div>
+              </div>     
+         </div>
+          <div class="searchMenu-guests__field shadow-2" data-x-dd="searchMenu-guests" data-x-dd-toggle="-is-active">
+            <div class="bg-white">
+
+              <!-- Adults -->
+              <div class="gs-row">
+                <div class="gs-label-col">
+                  <div class="gs-label">Adults</div>
+                  <div class="gs-sub">Age 18+</div>
+                </div>
+                <div class="gs-counter" data-key="adults" data-min="1" data-max="30">
+                  <button type="button" class="gs-btn gs-down" aria-label="Decrease adults">
+                    <i class="fa fa-minus"></i>
+                  </button>
+                  <span class="gs-num js-count-adults">2</span>
+                  <button type="button" class="gs-btn gs-up" aria-label="Increase adults">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Children -->
+              <div class="gs-row">
+                <div class="gs-label-col">
+                  <div class="gs-label">Children</div>
+                  <div class="gs-sub">Ages 0–17</div>
+                </div>
+                <div class="gs-counter" data-key="children" data-min="0" data-max="10">
+                  <button type="button" class="gs-btn gs-down" aria-label="Decrease children">
+                    <i class="fa fa-minus"></i>
+                  </button>
+                  <span class="gs-num js-count-children">0</span>
+                  <button type="button" class="gs-btn gs-up" aria-label="Increase children">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Child age selectors (dynamically rendered) -->
+              <div class="gs-child-ages" id="gs-child-ages"></div>
+
+              <!-- Rooms -->
+              <div class="gs-row" style="border-bottom:none;">
+                <div class="gs-label-col">
+                  <div class="gs-label">Rooms</div>
+                </div>
+                <div class="gs-counter" data-key="rooms" data-min="1" data-max="30">
+                  <button type="button" class="gs-btn gs-down" aria-label="Decrease rooms">
+                    <i class="fa fa-minus"></i>
+                  </button>
+                  <span class="gs-num js-count-rooms">1</span>
+                  <button type="button" class="gs-btn gs-up" aria-label="Increase rooms">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pets -->
+              <div class="gs-divider"></div>
+              <div class="gs-pets-row">
+                <span class="gs-label">Travelling with pets?</span>
+                <label class="gs-toggle">
+                  <input type="checkbox" id="gs-pets-toggle">
+                  <span class="gs-toggle-slider"></span>
+                </label>
+              </div>
+              <p class="gs-pets-note">Assistance animals aren't considered pets.</p>
+              <a href="#" class="gs-pets-link">Read more about travelling with assistance animals</a>
+
+              <!-- Done -->
+              <button type="button" class="gs-done-btn js-guests-done">Done</button>
+            </div>
+          </div>
+        </div>
+
+
+                <div class="button-item">
+                  <button class="mainSearch__submit button -dark-1 py-15 px-40 col-12 rounded-100 bg-blue-1 text-white">
+                    <i class="icon-search text-20 mr-10"></i>
+                    Search
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-pt-md layout-pb-md bg-light-2">
+      <div class="container">
+        <div class="row y-gap-30">
+
+          <div class="col-lg-4 col-md-6">
+            <div class="d-flex pr-30">
+              <img class="size-50" src="assets/img/featureicons/1.svg" alt="image">
+
+              <div class="ml-15">
+                <h4 class="text-18 fw-500">Best Price Guarantee</h4>
+                <p class="text-15 mt-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="d-flex pr-30">
+              <img class="size-50" src="assets/img/featureicons/2.svg" alt="image">
+
+              <div class="ml-15">
+                <h4 class="text-18 fw-500">Easy & Quick Booking</h4>
+                <p class="text-15 mt-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="d-flex pr-30">
+              <img class="size-50" src="assets/img/featureicons/3.svg" alt="image">
+
+              <div class="ml-15">
+                <h4 class="text-18 fw-500">Customer Care 24/7</h4>
+                <p class="text-15 mt-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-pt-lg layout-pb-md">
+      <div data-anim-wrap class="container">
+        <div data-anim-child="slide-up delay-1" class="row justify-center text-center">
+          <div class="col-auto">
+            <div class="sectionTitle -md">
+              <h2 class="sectionTitle__title">Special Offers</h2>
+              <p class=" sectionTitle__text mt-5 sm:mt-0">These popular destinations have a lot to offer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row y-gap-20 pt-40">
+          <div data-anim-child="slide-up delay-2" class="col-lg-4 col-sm-6">
+
+            <div class="ctaCard -type-1 rounded-4 -no-overlay">
+              <div class="ctaCard__image ratio ratio-41:35">
+                <img class="img-ratio js-lazy" src="#" data-src="assets/img/features/1.png" alt="image">
+              </div>
+
+              <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+
+                <h4 class="text-30 xl:text-24 text-white">Things To Do On<br class='lg:d-none'> Your Trip</h4>
+
+                <div class="d-inline-block mt-30">
+                  <a href="#" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Experiences</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div data-anim-child="slide-up delay-3" class="col-lg-4 col-sm-6">
+
+            <div class="ctaCard -type-1 rounded-4 -no-overlay">
+              <div class="ctaCard__image ratio ratio-41:35">
+                <img class="img-ratio js-lazy" src="#" data-src="assets/img/features/2.png" alt="image">
+              </div>
+
+              <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+                <div class="text-15 fw-500 text-white mb-10">Enjoy Summer Deals</div>
+
+
+                <h4 class="text-30 xl:text-24 text-white">Up To 70% Discount!</h4>
+
+                <div class="d-inline-block mt-30">
+                  <a href="#" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Learn More</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div data-anim-child="slide-up delay-4" class="col-lg-4 col-sm-6">
+
+            <div class="ctaCard -type-1 rounded-4 -no-overlay">
+              <div class="ctaCard__image ratio ratio-41:35">
+                <img class="img-ratio js-lazy" src="#" data-src="assets/img/features/3.png" alt="image">
+              </div>
+
+              <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+
+                <h4 class="text-30 xl:text-24 text-white">Let Your Vuriosity Do Yhe Booking</h4>
+
+                <div class="d-inline-block mt-30">
+                  <a href="#" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Learn More</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-pt-md layout-pb-md">
+        <div data-anim-wrap class="container">
+          <div data-anim-child="slide-up delay-1" class="row justify-center text-center">
+            <div class="col-auto">
+              <div class="sectionTitle -md">
+                <h2 class="sectionTitle__title">Top Destinations</h2>
+                <p class=" sectionTitle__text mt-5 sm:mt-0">These popular destinations have a lot to offer</p>
+              </div>
+            </div>
+          </div>
+  
+          <div class="row y-gap-40 justify-between pt-40 sm:pt-20">
+  
+            <div data-anim-child="slide-up delay-3" class="col-xl-3 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 ">
+                <div class="citiesCard__image ratio ratio-1:1">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/1.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Perhentian Island</h4>
+                  <div class="text-15 text-white">514 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+            <div data-anim-child="slide-up delay-4" class="col-xl-6 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 h-full">
+                <div class="citiesCard__image ">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/2.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Petronas Twin Towers</h4>
+                  <div class="text-15 text-white">700 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+            <div data-anim-child="slide-up delay-5" class="col-xl-3 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 ">
+                <div class="citiesCard__image ratio ratio-1:1">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/3.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Kota Kinabula</h4>
+                  <div class="text-15 text-white">30 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+            <div data-anim-child="slide-up delay-6" class="col-xl-6 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 h-full">
+                <div class="citiesCard__image ">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/4.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Cameron Highlands</h4>
+                  <div class="text-15 text-white">214 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+            <div data-anim-child="slide-up delay-7" class="col-xl-3 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 ">
+                <div class="citiesCard__image ratio ratio-1:1">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/5.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Batu Cave Temple</h4>
+                  <div class="text-15 text-white">320 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+            <div data-anim-child="slide-up delay-8" class="col-xl-3 col-md-4 col-sm-6">
+  
+              <a href="#" class="citiesCard -type-3 d-block rounded-4 ">
+                <div class="citiesCard__image ratio ratio-1:1">
+                  <img class="img-ratio js-lazy" src="#" data-src="assets/img/destinations/6.png" alt="image">
+                </div>
+  
+                <div class="citiesCard__content px-30 py-30">
+                  <h4 class="text-26 fw-600 text-white">Melaka Ancient Architecture</h4>
+                  <div class="text-15 text-white">130 properties</div>
+                </div>
+              </a>
+  
+            </div>
+  
+          </div>
+        </div>
+      </section>
+    
+      <section class="layout-pt-md layout-pb-md">
+        <div data-anim-wrap class="container">
+          <div data-anim-child="slide-up delay-1" class="row y-gap-20 justify-between items-end">
+            <div class="col-auto">
+              <div class="sectionTitle -md">
+                <h2 class="sectionTitle__title">Discover The Beauty Of Malaysia</h2>
+                <p class=" sectionTitle__text mt-5 sm:mt-0">These popular destinations have a lot to offer</p>
+              </div>
+            </div>
+  
+            <div class="col-auto">
+  
+              <div class="d-flex x-gap-15 items-center justify-center pt-40 sm:pt-20">
+                <div class="col-auto">
+                  <button class="d-flex items-center text-24 arrow-left-hover js-places-prev">
+                    <i class="icon icon-arrow-left"></i>
+                  </button>
+                </div>
+  
+                <div class="col-auto">
+                  <div class="pagination -dots text-border js-places-pag"></div>
+                </div>
+  
+                <div class="col-auto">
+                  <button class="d-flex items-center text-24 arrow-right-hover js-places-next">
+                    <i class="icon icon-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+  
+            </div>
+          </div>
+  
+          <div class="pt-40 overflow-hidden js-section-slider" data-gap="30" data-slider-cols="xl-5 lg-3 md-2 sm-2 base-1" data-nav-prev="js-places-prev" data-pagination="js-places-pag" data-nav-next="js-places-next">
+            <div class="swiper-wrapper">
+  
+              <div data-anim-child="slide-left delay-4" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/johor.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Johor</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-5" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/kedah.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Kedah</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-6" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/Kelantan.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Kelantan</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-7" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/kuala-lampur.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Kuala Lampur</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-8" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/melaka.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Melaka</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-9" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/negeri-sembilan.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Negeri Sembilan</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-10" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/pahang.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Pahang</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+              <div data-anim-child="slide-left delay-11" class="swiper-slide">
+  
+                <a href="#" class="citiesCard -type-2 ">
+                  <div class="citiesCard__image rounded-4 ratio ratio-3:4">
+                    <img class="img-ratio rounded-4 js-lazy" data-src="assets/img/beauty/penang.jpg" src="#" alt="image">
+                  </div>
+  
+                  <div class="citiesCard__content mt-10">
+                    <h4 class="text-18 lh-13 fw-500 text-dark-1">Penang</h4>
+                    <div class="text-14 text-light-1">147,681 travellers</div>
+                  </div>
+                </a>
+  
+              </div>
+  
+            </div>
+          </div>
+        </div>
+      </section>  
+
+    <section class="layout-pt-md layout-pb-md">
+      <div class="container">
+        <div class="row justify-center text-center">
+          <div class="col-auto">
+            <div class="sectionTitle -md">
+              <h2 class="sectionTitle__title">Adventure &amp; Activity</h2>
+              <p class=" sectionTitle__text mt-5 sm:mt-0">Interdum et malesuada fames ac ante ipsum</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row y-gap-30 pt-40 sm:pt-20">
+
+          <div class="col-xl col-md-4 col-sm-6">
+
+            <a href="tour-single.html" class="tourTypeCard -type-1 d-block rounded-4 bg-white border-light rounded-4">
+              <div class="tourTypeCard__content text-center pt-60 pb-24 px-30">
+                <i class="icon-camping text-60 sm:text-40 text-blue-1"></i>
+                <h4 class="text-dark-1 text-18 fw-500 mt-50 md:mt-30">Camping</h4>
+                <p class="text-light-1 lh-14 text-14 mt-5">5 Tours From 550$</p>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="col-xl col-md-4 col-sm-6">
+
+            <a href="tour-single.html" class="tourTypeCard -type-1 d-block rounded-4 bg-white border-light rounded-4">
+              <div class="tourTypeCard__content text-center pt-60 pb-24 px-30">
+                <i class="icon-hiking-2 text-60 sm:text-40 text-blue-1"></i>
+                <h4 class="text-dark-1 text-18 fw-500 mt-50 md:mt-30">Trekking</h4>
+                <p class="text-light-1 lh-14 text-14 mt-5">5 Tours From 550$</p>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="col-xl col-md-4 col-sm-6">
+
+            <a href="tour-single.html" class="tourTypeCard -type-1 d-block rounded-4 bg-white border-light rounded-4">
+              <div class="tourTypeCard__content text-center pt-60 pb-24 px-30">
+                <i class="icon-fire text-60 sm:text-40 text-blue-1"></i>
+                <h4 class="text-dark-1 text-18 fw-500 mt-50 md:mt-30">Camp Fire</h4>
+                <p class="text-light-1 lh-14 text-14 mt-5">5 Tours From 550$</p>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="col-xl col-md-4 col-sm-6">
+
+            <a href="tour-single.html" class="tourTypeCard -type-1 d-block rounded-4 bg-white border-light rounded-4">
+              <div class="tourTypeCard__content text-center pt-60 pb-24 px-30">
+                <i class="icon-jeep text-60 sm:text-40 text-blue-1"></i>
+                <h4 class="text-dark-1 text-18 fw-500 mt-50 md:mt-30">Off Road</h4>
+                <p class="text-light-1 lh-14 text-14 mt-5">5 Tours From 550$</p>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="col-xl col-md-4 col-sm-6">
+
+            <a href="tour-single.html" class="tourTypeCard -type-1 d-block rounded-4 bg-white border-light rounded-4">
+              <div class="tourTypeCard__content text-center pt-60 pb-24 px-30">
+                <i class="icon-traveller text-60 sm:text-40 text-blue-1"></i>
+                <h4 class="text-dark-1 text-18 fw-500 mt-50 md:mt-30">Exploring</h4>
+                <p class="text-light-1 lh-14 text-14 mt-5">5 Tours From 550$</p>
+              </div>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section-bg layout-pt-lg layout-pb-lg bg-light-2">
+        <div class="section-bg__item col-12">
+          <img src="assets/img/testimonials/background.jpg" alt="image">
+        </div>
+  
+        <div class="container">
+            <div data-anim-child="slide-up delay-1" class="row justify-center text-center is-in-view">
+                <div class="col-auto">
+                  <div class="sectionTitle -md">
+                    <h2 class="sectionTitle__title text-white">Testimonials</h2>
+                    <p class=" sectionTitle__text mt-5 sm:mt-0 text-white">Interdum et malesuada fames ac ante ipsum</p>
+                  </div>
+                </div>
+              </div>  
+          <div class="row justify-center pt-50 md:pt-30">
+            <div class="col-xl-7 col-lg-10">
+              <div class="overflow-hidden js-section-slider" data-pagination="js-testimonials-pag" data-slider-cols="base-1">
+                <div class="swiper-wrapper">
+  
+                  <div class="swiper-slide">
+                    <div class="text-center">
+                      <div class="mb-40">
+                        <img src="assets/img/testimonials/quote-2.svg" alt="quote">
+                      </div>
+  
+                      <div class="text-22 md:text-18 fw-600 text-white">
+                        "Our family was traveling via bullet train between cities in Japan with our luggage - the location for this hotel made that so easy. Agoda price was fantastic."
+                      </div>
+  
+                      <div class="text-white mt-40 sm:mt-30">
+                        <h5 class="text-15 lh-15 fw-500">Ali Tufan</h5>
+                        <div class="text-14">Product Manager, Apple Inc</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <div class="text-center">
+                      <div class="mb-40">
+                        <img src="assets/img/testimonials/quote-2.svg" alt="quote">
+                      </div>
+  
+                      <div class="text-22 md:text-18 fw-600 text-white">
+                        "Our family was traveling via bullet train between cities in Japan with our luggage - the location for this hotel made that so easy. Agoda price was fantastic."
+                      </div>
+  
+                      <div class="text-white mt-40 sm:mt-30">
+                        <h5 class="text-15 lh-15 fw-500">Ali Tufan</h5>
+                        <div class="text-14">Product Manager, Apple Inc</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <div class="text-center">
+                      <div class="mb-40">
+                        <img src="assets/img/testimonials/quote-2.svg" alt="quote">
+                      </div>
+  
+                      <div class="text-22 md:text-18 fw-600 text-white">
+                        "Our family was traveling via bullet train between cities in Japan with our luggage - the location for this hotel made that so easy. Agoda price was fantastic."
+                      </div>
+  
+                      <div class="text-white mt-40 sm:mt-30">
+                        <h5 class="text-15 lh-15 fw-500">Ali Tufan</h5>
+                        <div class="text-14">Product Manager, Apple Inc</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <div class="text-center">
+                      <div class="mb-40">
+                        <img src="assets/img/testimonials/quote-2.svg" alt="quote">
+                      </div>
+  
+                      <div class="text-22 md:text-18 fw-600 text-white">
+                        "Our family was traveling via bullet train between cities in Japan with our luggage - the location for this hotel made that so easy. Agoda price was fantastic."
+                      </div>
+  
+                      <div class="text-white mt-40 sm:mt-30">
+                        <h5 class="text-15 lh-15 fw-500">Ali Tufan</h5>
+                        <div class="text-14">Product Manager, Apple Inc</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <div class="text-center">
+                      <div class="mb-40">
+                        <img src="assets/img/testimonials/quote-2.svg" alt="quote">
+                      </div>
+  
+                      <div class="text-22 md:text-18 fw-600 text-white">
+                        "Our family was traveling via bullet train between cities in Japan with our luggage - the location for this hotel made that so easy. Agoda price was fantastic."
+                      </div>
+  
+                      <div class="text-white mt-40 sm:mt-30">
+                        <h5 class="text-15 lh-15 fw-500">Ali Tufan</h5>
+                        <div class="text-14">Product Manager, Apple Inc</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                </div>
+  
+                <div class="pt-40 lg:pt-40 sm:pt-30">
+  
+                  <div class="d-flex x-gap-15 items-center justify-center pt-30">
+                    <div class="col-auto">
+                      <button class="d-flex items-center text-24 arrow-left-hover text-white js-prev">
+                        <i class="icon icon-arrow-left"></i>
+                      </button>
+                    </div>
+  
+                    <div class="col-auto">
+                      <div class="pagination -dots text-white-50 js-testimonials-pag"></div>
+                    </div>
+  
+                    <div class="col-auto">
+                      <button class="d-flex items-center text-24 arrow-right-hover text-white js-next">
+                        <i class="icon icon-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+
+    <section class="layout-pt-md layout-pb-md">
+      <div data-anim-wrap class="container">
+        <div data-anim-child="slide-up delay-1" class="row justify-center text-center">
+          <div class="col-auto">
+            <div class="sectionTitle -md">
+              <h2 class="sectionTitle__title">Get inspiration for your next trip</h2>
+              <p class=" sectionTitle__text mt-5 sm:mt-0">Interdum et malesuada fames</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row y-gap-30 pt-40">
+
+          <div data-anim-child="slide-up delay-2" class="col-lg-6">
+            <a href="blog-single-1.html" class="row y-gap-20 items-center">
+              <div class="col-auto">
+                <img class="size-250 rounded-4" src="assets/img/blog/1.jpg" alt="image">
+              </div>
+
+              <div class="col">
+                <div class="text-15 text-light-1">October 15, 2023</div>
+                <h4 class="text-22 fw-600 text-dark-1 mt-10">10 European ski destinations you should visit this winter</h4>
+                <p class="mt-10">Ut enim ad minim veniam, quis nostrud exerc ullamco laboris nisi ut aliquip.</p>
+              </div>
+            </a>
+          </div>
+
+          <div data-anim-child="slide-up delay-3" class="col-lg-6">
+            <a href="blog-single-1.html" class="row y-gap-20 items-center">
+              <div class="col-auto">
+                <img class="size-250 rounded-4" src="assets/img/blog/2.jpg" alt="image">
+              </div>
+
+              <div class="col">
+                <div class="text-15 text-light-1">October 18, 2023</div>
+                <h4 class="text-22 fw-600 text-dark-1 mt-10">Booking travel during Corona: good advice in an uncertain time</h4>
+                <p class="mt-10">Ut enim ad minim veniam, quis nostrud exerc ullamco laboris nisi ut aliquip.</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-pt-md layout-pb-md partners">
+        <div class="container">
+          <div class="row justify-center text-center">
+            <div class="col-auto">
+                <h2 class="sectionTitle__title">Our Supporting Partners</h2>
+              <div class="sectionTitle__text mt-5 sm:mt-0">Trusted by the world’s best</div>
+            </div>
+          </div>
+  
+          <div class="relative overflow-hidden pt-40 sm:pt-20 js-section-slider" data-gap="30" data-scrollbar data-slider-cols="xl-5 lg-4 md-3 sm-2 base-1" data-nav-prev="js-tour-prev" data-pagination="js-tour-pag" data-nav-next="js-tour-next">
+            <div class="swiper-wrapper text-center">
+  
+              <div  class="swiper-slide">
+                <img src="assets/img/partners/1.jpg">
+  
+              </div>
+  
+              <div class="swiper-slide">
+                <img src="assets/img/partners/2.png">
+  
+              </div>
+              <div  class="swiper-slide">
+                <img src="assets/img/partners/3.png">
+  
+              </div>
+              <div class="swiper-slide">
+                <img src="assets/img/partners/1.jpg">
+  
+              </div>
+              <div class="swiper-slide">
+                <img src="assets/img/partners/2.png">
+  
+              </div>
+              <div class="swiper-slide">
+                <img src="assets/img/partners/3.png">
+  
+              </div>
+              <div  class="swiper-slide">
+                <img src="assets/img/partners/1.jpg">
+  
+              </div>
+              
+  
+            </div>
+          </div>
+          <div class="d-flex x-gap-15 items-center justify-center pt-30">
+            <div class="col-auto">
+              <button class="d-flex items-center text-24 arrow-left-hover js-tour-prev">
+                <i class="icon icon-arrow-left"></i>
+              </button>
+            </div>
+
+            <div class="col-auto">
+              <div class="pagination -dots text-border js-tour-pag"></div>
+            </div>
+
+            <div class="col-auto">
+              <button class="d-flex items-center text-24 arrow-right-hover js-tour-next">
+                <i class="icon icon-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+    <footer class="footer -type-2 bg-dark-2 text-white">
+        <div class="container">
+            <div class="pt-60 pb-60">
+              <div class="row y-gap-40 justify-between xl:justify-start">
+                <div class="col-xl-3 col-sm-6">
+                  <h5 class="text-20 fw-500 mb-30">Contact Us</h5>
+    
+                  <div class="mt-30">
+                    <div class="text-14 mt-30">Toll Free Customer Care</div>
+                    <a href="#" class="text-18 fw-500 text-blue-1 mt-5">+(1) 123 456 7890</a>
+                  </div>
+    
+                  <div class="mt-35">
+                    <div class="text-14 mt-30">Need live support?</div>
+                    <a href="#" class="text-18 fw-500 text-blue-1 mt-5">hi@gotrip.com</a>
+                  </div>
+                </div>
+    
+                <div class="col-xl-3 col-sm-6">
+                  <h5 class="text-20 fw-500 mb-30">Company</h5>
+                  <div class="d-flex y-gap-10 flex-column">
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Press</a>
+                    <a href="#">Gift Cards</a>
+                    <a href="#">Magazine</a>
+                  </div>
+                </div>
+    
+                <div class="col-xl-3 col-sm-6">
+                  <h5 class="text-20 fw-500 mb-30">Support</h5>
+                  <div class="d-flex y-gap-10 flex-column">
+                    <a href="#">Contact</a>
+                    <a href="#">Legal Notice</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms and Conditions</a>
+                    <a href="#">Sitemap</a>
+                  </div>
+                </div>
+    
+                <div class="col-xl-3 col-sm-6">
+                  <h5 class="text-20 fw-500 mb-30">Other Services</h5>
+                  <div class="d-flex y-gap-10 flex-column">
+                    <a href="#">Car hire</a>
+                    <a href="#">Activity Finder</a>
+                    <a href="#">Tour List</a>
+                    <a href="#">Flight finder</a>
+                    <a href="#">Cruise Ticket</a>
+                    <a href="#">Holiday Rental</a>
+                    <a href="#">Travel Agents</a>
+                  </div>
+                </div>    
+              </div>
+            </div>
+    
+            <div class="py-20 border-top-light">
+              <div class="row justify-between items-center y-gap-10">
+                <div class="col-auto">
+                  <div class="row x-gap-30 y-gap-10">
+                    <div class="col-auto">
+                      <div class="d-flex items-center copyright">
+                        © 2023 Malaysia Welcomes You. All rights reserved.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+    
+                <div class="col-auto">
+                  <div class="row y-gap-10 items-center">    
+                    <div class="col-auto">
+                      <div class="d-flex x-gap-20 items-center">
+                        <a href="https://www.facebook.com/malaysiawelcomeyou/" target="_blank"><i class="icon-facebook text-14"></i></a>
+                        <a href="#"><i class="icon-twitter text-14"></i></a>
+                        <a href="https://www.instagram.com/malaysiawelcomesyou/" target="_blank"><i class="icon-instagram text-14"></i></a>
+                        <a href="https://www.youtube.com/channel/UCVjMYPcbuf_H1_l2Ln7wdAg" target="_blank"><i class="icon-play text-14"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<!-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAAz77U5XQuEME6TpftaMdX0bBelQxXRlM"></script>
+<script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script> -->
+
+
+<script src="assets/js/vendors.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.1/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.7/dist/autoComplete.min.js"></script>
+<script type="text/javascript" src="assets/js/daterangepicker.js"></script>
+<!-- autocomplete hotel search-->
+<script>
+// The autoComplete.js Engine instance creator
+const autoCompleteJS = new autoComplete({
+data: {
+  src: async () => {
+    try {
+      // Loading placeholder text
+      document
+        .getElementById("autoComplete")
+        .setAttribute("placeholder", "Loading...");
+      // Fetch External Data Source
+      const source = await fetch(
+        "https://tarekraafat.github.io/autoComplete.js/demo/db/generic.json"
+      );
+      const data = await source.json();
+      // Post Loading placeholder text
+      document
+        .getElementById("autoComplete")
+        .setAttribute("placeholder", autoCompleteJS.placeHolder);
+      // Returns Fetched data
+      return data;
+    } catch (error) {
+      return error;
+    }
+  },
+  keys: ["food", "cities", "animals"],
+  cache: true,
+  filter: (list) => {
+    // Filter duplicates
+    // incase of multiple data keys usage
+    const filteredResults = Array.from(
+      new Set(list.map((value) => value.match))
+    ).map((food) => {
+      return list.find((value) => value.match === food);
+    });
+
+    return filteredResults;
+  }
+},
+placeHolder: "Search Your Hotel and Flights",
+resultsList: {
+  element: (list, data) => {
+    const info = document.createElement("p");
+    if (data.results.length > 0) {
+      info.innerHTML = `Displaying <strong>${data.results.length}</strong> out of <strong>${data.matches.length}</strong> results`;
+    } else {
+      info.innerHTML = `Found <strong>${data.matches.length}</strong> matching results for <strong>"${data.query}"</strong>`;
+    }
+    list.prepend(info);
+  },
+  noResults: true,
+  maxResults: 15,
+  tabSelect: true
+},
+resultItem: {
+  element: (item, data) => {
+    // Modify Results Item Style
+    item.style = "display: flex; justify-content: space-between;";
+    // Modify Results Item Content
+    item.innerHTML = `
+    <span style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">
+      <i class="fa-solid fa-location-dot"></i>      
+      ${data.match}
+    </span>`;
+  },
+  highlight: true
+},
+events: {
+  input: {
+    focus: () => {
+      if (autoCompleteJS.input.value.length) autoCompleteJS.start();
+    }
+  }
+}
+});
+
+
+
+autoCompleteJS.input.addEventListener("selection", function (event) {
+const feedback = event.detail;
+autoCompleteJS.input.blur();
+// Prepare User's Selected Value
+const selection = feedback.selection.value[feedback.selection.key];
+// Render selected choice to selection div
+document.querySelector(".selection").innerHTML = selection;
+// Replace Input value with the selected value
+autoCompleteJS.input.value = selection;
+// Console log autoComplete data feedback
+console.log(feedback);
+});
+
+// autoCompleteJS.input.addEventListener("close", function (event) {
+//   console.log(event.detail);
+// });
+
+// Toggle Search Engine Type/Mode
+document.querySelector(".toggler").addEventListener("click", () => {
+// Holds the toggle button selection/alignment
+const toggle = document.querySelector(".toggle").style.justifyContent;
+
+if (toggle === "flex-start" || toggle === "") {
+  // Set Search Engine mode to Loose
+  document.querySelector(".toggle").style.justifyContent = "flex-end";
+  document.querySelector(".toggler").innerHTML = "Loose";
+  autoCompleteJS.searchEngine = "loose";
+} else {
+  // Set Search Engine mode to Strict
+  document.querySelector(".toggle").style.justifyContent = "flex-start";
+  document.querySelector(".toggler").innerHTML = "Strict";
+  autoCompleteJS.searchEngine = "strict";
+}
+});
+
+// Blur/unBlur page elements
+const action = (action) => {
+const title = document.querySelector("h1");
+const mode = document.querySelector(".mode");
+const selection = document.querySelector(".selection");
+const footer = document.querySelector(".footer");
+
+if (action === "dim") {
+  title.style.opacity = 1;
+  mode.style.opacity = 1;
+  selection.style.opacity = 1;
+} else {
+  title.style.opacity = 0.3;
+  mode.style.opacity = 0.2;
+  selection.style.opacity = 0.1;
+}
+};
+
+// Blur/unBlur page elements on input focus
+["focus", "blur"].forEach((eventType) => {
+autoCompleteJS.input.addEventListener(eventType, () => {
+  // Blur page elements
+  if (eventType === "blur") {
+    action("dim");
+  } else if (eventType === "focus") {
+    // unBlur page elements
+    action("light");
+  }
+});
+});
+</script>
+
+<!-- date range picker -->
+<script>
+$(function() {
+  var isMobile = window.innerWidth <= 991;
+  var fmt = 'ddd, MMM DD';
+  var start = moment();
+  var end   = moment().add(7, 'days');
+
+  $('input[name="daterange"]').daterangepicker({
+    opens: 'center',
+    autoUpdateInput: false,
+    minDate: moment(),
+    startDate: start,
+    endDate: end,
+    numberOfMonths: isMobile ? 1 : 2,
+    locale: {
+      cancelLabel: 'Cancel',
+      applyLabel: 'Apply',
+      format: fmt
+    }
+  });
+
+  // Set default value on load
+  $('input[name="daterange"]').val(
+    start.format(fmt) + '  —  ' + end.format(fmt)
+  );
+
+  $('input[name="daterange"]').on('apply.daterangepicker', function(ev, picker) {
+    $(this).val(
+      picker.startDate.format(fmt) + '  —  ' + picker.endDate.format(fmt)
+    );
+  });
+
+  $('input[name="daterange"]').on('cancel.daterangepicker', function() {
+    $(this).val(start.format(fmt) + '  —  ' + end.format(fmt));
+  });
+
+  $(window).on('resize', function() {
+    var picker = $('input[name="daterange"]').data('daterangepicker');
+    if (picker) picker.linkedCalendars = window.innerWidth > 991;
+  });
+});
+</script>
+
+<!-- guest counter and dropdown -->
+<script>
+(function () {
+
+  /* ══════════════════════════════════════
+     DROPDOWN OPEN/CLOSE
+  ══════════════════════════════════════ */
+  const targets = document.querySelectorAll(".js-form-dd");
+
+  function closeAllDropdowns() {
+    document.querySelectorAll(".-is-dd-wrap-active").forEach(el => {
+      el.classList.remove('-is-dd-wrap-active');
+    });
+    targets.forEach(el => {
+      const eventElement = el.querySelector('[data-x-dd]');
+      const eventTarget  = el.querySelector('[data-x-dd-click]');
+      if (!eventTarget) return;
+      eventTarget.getAttribute('data-x-dd-click').split(', ').forEach(key => {
+        if (eventElement) eventElement.classList.remove('-is-active');
+        const target = el.querySelector(`[data-x-dd=${key}]`);
+        if (target) target.classList.remove(target.getAttribute('data-x-dd-toggle'));
+      });
+    });
+  }
+
+  targets.forEach(el => {
+    const eventTarget = el.querySelector('[data-x-dd-click]');
+    if (!eventTarget) return;
+    eventTarget.getAttribute('data-x-dd-click').split(', ').forEach(key => {
+      const target = el.querySelector(`[data-x-dd=${key}]`);
+      if (!target) return;
+      const toggleClass = target.getAttribute('data-x-dd-toggle');
+
+      eventTarget.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (target.classList.contains(toggleClass)) {
+          target.classList.remove(toggleClass);
+          el.classList.remove("-is-dd-wrap-active");
+        } else {
+          closeAllDropdowns();
+          target.classList.add(toggleClass);
+          el.classList.add("-is-dd-wrap-active");
+          if (key === 'searchMenu-guests') setTimeout(initCounters, 10);
+        }
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.js-form-dd')) closeAllDropdowns();
+  });
+
+  /* ══════════════════════════════════════
+     GUEST COUNTERS
+  ══════════════════════════════════════ */
+  const gstate    = { adults: 2, children: 0, rooms: 1 };
+  const childAges = [];
+  const AGE_LABELS = [
+    'Under 1','1','2','3','4','5','6','7',
+    '8','9','10','11','12','13','14','15','16','17'
+  ];
+
+  function updateSummary() {
+    const wrap = document.querySelector('.searchMenu-guests');
+    if (!wrap) return;
+    const sa = wrap.querySelector('.js-count-adults');
+    const sc = wrap.querySelector('.js-count-children');
+    const sr = wrap.querySelector('.js-count-rooms');
+    if (sa) sa.textContent = gstate.adults;
+    if (sc) sc.textContent = gstate.children;
+    if (sr) sr.textContent = gstate.rooms;
+  }
+
+  function setBtn(counter, key) {
+    counter.querySelector('.gs-down').disabled = gstate[key] <= +counter.dataset.min;
+    counter.querySelector('.gs-up').disabled   = gstate[key] >= +counter.dataset.max;
+    counter.querySelector('.gs-num').textContent = gstate[key];
+  }
+
+  function renderChildAges() {
+    const container = document.getElementById('gs-child-ages');
+    if (!container) return;
+    container.innerHTML = '';
+    if (gstate.children === 0) return;
+
+    const hint = document.createElement('p');
+    hint.className   = 'gs-age-hint';
+    hint.textContent = 'To find a place for your whole group with correct prices, we need to know how old your children will be at check-out.';
+    container.appendChild(hint);
+
+    for (let i = 0; i < gstate.children; i++) {
+      const row = document.createElement('div');
+      row.className = 'gs-age-row';
+
+      const lbl = document.createElement('label');
+      lbl.textContent = 'Child ' + (i + 1) + ' age';
+      lbl.setAttribute('for', 'gs-child-age-' + i);
+
+      const sel = document.createElement('select');
+      sel.className   = 'gs-age-select' + (childAges[i] === undefined ? ' gs-invalid' : '');
+      sel.id          = 'gs-child-age-' + i;
+      sel.dataset.idx = i;
+
+      const ph = document.createElement('option');
+      ph.value = ''; ph.textContent = 'Age needed';
+      sel.appendChild(ph);
+
+      AGE_LABELS.forEach((label, j) => {
+        const opt = document.createElement('option');
+        opt.value = j; opt.textContent = label;
+        if (childAges[i] === j) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      sel.addEventListener('change', (e) => {
+        const idx = +e.target.dataset.idx;
+        childAges[idx] = e.target.value === '' ? undefined : +e.target.value;
+        e.target.classList.toggle('gs-invalid', e.target.value === '');
+      });
+
+      row.appendChild(lbl);
+      row.appendChild(sel);
+      container.appendChild(row);
+    }
+  }
+
+  function initCounters() {
+    document.querySelectorAll('.searchMenu-guests .gs-counter').forEach(counter => {
+      const key = counter.dataset.key;
+
+      const freshDown = counter.querySelector('.gs-down').cloneNode(true);
+      const freshUp   = counter.querySelector('.gs-up').cloneNode(true);
+      counter.querySelector('.gs-down').replaceWith(freshDown);
+      counter.querySelector('.gs-up').replaceWith(freshUp);
+
+      freshDown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (gstate[key] > +counter.dataset.min) {
+          gstate[key]--;
+          if (key === 'children') childAges.splice(gstate[key], 1);
+          setBtn(counter, key);
+          renderChildAges();
+          updateSummary();
+        }
+      });
+
+      freshUp.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (gstate[key] < +counter.dataset.max) {
+          gstate[key]++;
+          setBtn(counter, key);
+          renderChildAges();
+          updateSummary();
+        }
+      });
+
+      setBtn(counter, key);
+    });
+  }
+
+  /* Done button */
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.js-guests-done')) closeAllDropdowns();
+  });
+
+  initCounters();
+  updateSummary();
+
+})();
+</script>
+
+<!-- nationality dropdown -->
+ <script>
+  /* ══════════════════════════════════════
+   NATIONALITY PICKER
+══════════════════════════════════════ */
+(function () {
+  const natList = document.querySelector('.nat-list');
+  const natPlaceholder = document.querySelector('.nat-placeholder');
+  const natSelect = document.getElementById('nationality-value');
+  if (!natList) return;
+
+  natList.querySelectorAll('li').forEach(function (li) {
+    li.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const val = li.dataset.value;
+      const label = li.textContent.trim();
+
+      // Update placeholder text (keep the arrow icon)
+      natPlaceholder.innerHTML = label + ' <i class="fa fa-chevron-down nat-arrow"></i>';
+
+      // Sync hidden select
+      if (natSelect) natSelect.value = val;
+
+      // Mark selected
+      natList.querySelectorAll('li').forEach(function (el) {
+        el.classList.remove('is-selected');
+      });
+      li.classList.add('is-selected');
+
+      // Close dropdown
+      document.querySelectorAll('.-is-dd-wrap-active').forEach(function (el) {
+        el.classList.remove('-is-dd-wrap-active');
+      });
+      const field = document.querySelector('.searchMenu-nationality__field');
+      if (field) field.classList.remove('-is-active');
+    });
+  });
+})();
+</script> 
+</body>
+
+</html>

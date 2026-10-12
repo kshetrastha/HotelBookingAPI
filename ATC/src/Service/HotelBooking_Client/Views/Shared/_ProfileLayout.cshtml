@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] - MWY</title>
+    <meta content="" name="description" />
+    <meta content="" name="keywords" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="agd-partner-manual-verification" />
+    <link rel="icon" type="image/x-icon" href="~/assets/img/favicon.png" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HotelBooking_Client.styles.css" asp-append-version="true" />
+    <link href="~/assets/css/daterangepicker.css" rel="stylesheet" />
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link href="~/assets/css/daterangepicker.css" rel="stylesheet" />
+    <link href="~/assets/css/vendors.css" rel="stylesheet" />
+    <link href="~/assets/css/main.css" rel="stylesheet" />
+</head>
+<body>
+    @await Html.PartialAsync("_partialPreLoader")
+
+    <div class="header-margin"></div>
+    @await Html.PartialAsync("_partialProfileNavBar")
+
+
+    <div class="dashboard" data-x="dashboard" data-x-toggle="-is-sidebar-open">
+        
+        
+        @* sidebar*@
+        @await Html.PartialAsync("_partialProfileSidebar")
+
+        <div class="dashboard__main">
+            <div class="dashboard__content bg-light-2">
+
+                @RenderBody()
+
+                @* Footer Section  *@
+
+                <footer class="footer -dashboard mt-60">
+                    <div class="footer__row row y-gap-10 items-center justify-between">
+                        <div class="col-auto">
+                            <div class="row y-gap-20 items-center">
+                                <div class="col-auto">
+                                    <div class="text-14 lh-14 mr-30">© @DateTime.Now.Year Asia Travel Cafe. All rights reserved</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/vendors.js"></script>
+    <script src="~/assets/js/main.js"></script>
+    <script src="~/js/sharedmain.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.1/moment.min.js"></script>
+    <script src="~/assets/js/daterangepicker.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,68 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Hotel.CountryGroup
+@model HotelCountryGroupModal
+@{
+    ViewData["Title"] = " CountryGroup";
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+}
+<style>
+    .select2-container {
+        z-index: 1500 !important;
+    }
+</style>
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Country Group")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.CountryGroup)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="countryGroupConfig" role="tabpanel" aria-labelledby="countryGroupConfig">
+                        <div class="inner-item align-items-start border-bottom">
+                            <div class="d-flex p-1 align-items-center justify-content-between">
+                                <ul class="nav nav-pills align-items-center border-0" role="tablist">
+                                    <li class="nav-item">
+                                        <a id="countryGroup-tab" href="#countryGroupContent" data-bs-toggle="tab" class="nav-link rounded-pill d-flex align-items-center justify-content-center active px-3 px-md-3">
+                                            <span class="font-weight-medium">Country Group</span>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </div>
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="countryGroupContent" role="tabpanel">
+                                    @await Html.PartialAsync("_partialCountryGroup", Model.GroupData)
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/countrygroup/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var countryGroup = new CountryGroup();
+            countryGroup.init();
+        });
+    </script>
+}

@@ -1,0 +1,37 @@
+﻿@using Application.Models.SuperAdmin.Tenant
+@model TenantsModel
+@{
+    ViewData["Title"] = "Tenants";
+}
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Tenants</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">Tenants</li>
+        </ol>
+    </div>
+   
+</div>
+<div class="container-fluid" id="dataListContainer">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" id="dataListDiv">
+                    @await Html.PartialAsync("_partialList", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/tenant/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var tenant = new tenantSetting();
+            tenant.init();
+        });
+    </script>
+}

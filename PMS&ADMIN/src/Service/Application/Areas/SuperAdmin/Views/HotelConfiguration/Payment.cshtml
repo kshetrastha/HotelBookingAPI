@@ -1,0 +1,52 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.Hotel.HotelPayment
+@model HotelNamePaymentModel
+@{
+    ViewData["Title"] = "Payment";
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+}
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Payment")
+
+<div class="email-app todo-box-container">
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Master)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <!-- Item 1 -->
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active" id="hotelMasterConfigs" role="tabpanel" aria-labelledby="hotelMasterConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+
+                            @await Html.PartialAsync("_partialHotelMasterTopBar", (int)HotelMasterTopBar.Payment)
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="hotelPaymentContent" role="tabpanel">
+                                    @await Html.PartialAsync("_partialPaymentConfiguration", Model.PaymentConfig)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ./Item 1 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotelconfiguration/payment.js"></script>
+    <script>
+        $(document).ready(function () {
+            var config = new HotelPayment();
+            config.init();
+        });
+    </script>
+}
+

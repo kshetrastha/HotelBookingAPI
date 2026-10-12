@@ -1,0 +1,31 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@await Html.PartialAsync("_partialBanner", new HotelSearchModel())
+
+@await Html.PartialAsync("_partialFeatures")
+
+@await Html.PartialAsync("_partialSpecialOffers")
+
+@await Html.PartialAsync("_partialTopDestinations")
+
+@await Html.PartialAsync("_partialBeautyOfMalaysia")
+
+@await Html.PartialAsync("_partialActivity")
+
+@await Html.PartialAsync("_partialTestimonials")
+
+@await Html.PartialAsync("_partialTripDetail")
+
+@await Html.PartialAsync("_partialSupportingPartners")
+@section Scripts {
+    <script>
+        var sh = new SearchHotel();
+        sh.initialSearchKey = '@Model.City';
+        sh.start = '@Model.CheckInDate';
+        sh.end = '@Model.CheckOutDate';
+        sh.init();
+    </script>
+}

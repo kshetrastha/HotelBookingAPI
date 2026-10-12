@@ -1,0 +1,140 @@
+@using Application.Models.SuperAdmin.Settings
+@using Application.Enum
+@using Application.Helpers
+@model JobSchedulesViewModel
+
+<div class="row">
+    <div class="row mb-3">
+        <div class="col-md-11 pull-left">
+            <a href="/superadmin/JobSchedule/create" class="btn btn-info m-t-10">
+                <i class="fa fa-plus"></i>
+                Add New
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-bottom border-top">Job Name</th>
+                            <th class="border-bottom border-top">Job Key</th>
+                            <th class="border-bottom border-top">Cron Expression</th>
+                            <th class="border-bottom border-top">Description</th>
+                            <th class="border-bottom border-top">Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            foreach (var job in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@job.JobName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@job.JobKey</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@job.CronExpression</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@job.Description</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@(job.IsActive ? "Active" : "Inactive")</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+                                                <li>
+                                                    <a class="dropdown-item" href="/superadmin/JobSchedule/update?id=@job.Id">
+                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="javascript:void(0)" onclick="triggerJobSchedule('@job.JobKey')">
+                                                        <i class="fa-regular fa-play"></i> Trigger
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="javascript:void(0)" onclick="deleteJobSchedule('@job.Id')">
+                                                        <i class="fa-regular fa-trash-can"></i> Delete
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function triggerJobSchedule(id) {
+        if (confirm('Are you sure you want to trigger this job now?')) {
+            ajaxCall({
+                url: '/SuperAdmin/JobSchedule/Trigger',
+                type: 'POST',
+                data: { Id: id },
+                dataType: 'json',
+                success: function (data) {
+                    showTopBarMessage(data.iconType, data.message);
+                }
+            });
+        }
+    }
+
+    function deleteJobSchedule(id) {
+        if (confirm('Are you sure you want to delete this job schedule?')) {
+            ajaxCall({
+                url: '/SuperAdmin/JobSchedule/Delete',
+                type: 'POST',
+                data: { Id: id },
+                dataType: 'json',
+                success: function (data) {
+                    if (data.succeeded) {
+                        showTopBarMessage(data.iconType, data.message);
+                        setTimeout(function () {
+                            window.location.href = "/superadmin/JobSchedule";
+                        }, 3000);
+                    } else {
+                        showTopBarMessage(data.iconType, data.message);
+                    }
+                }
+            });
+        }
+    }
+</script>

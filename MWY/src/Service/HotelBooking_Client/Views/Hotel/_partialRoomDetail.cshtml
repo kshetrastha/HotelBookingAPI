@@ -1,0 +1,179 @@
+﻿@using HotelBooking_Client.Models.Hotel
+@model RoomDetailSearchModel
+@{
+    Layout = null;
+}
+
+<div class="showroom-info" id="showroom_info_@Model.Id" data-x="showroom_info_@Model.Id" data-x-toggle="-is-active">
+    <div class="showroom-info_overlay"></div>
+
+    <div class="showroom-info_close">
+        <button class="button -blue-1 size-40 bg-white shadow-2" data-x-click="showroom_info_@Model.Id" onclick="CloseRoomDetail('@Model.Id')">
+            <i class="icon-close text-15"></i>
+        </button>
+    </div>
+
+    <div class="showroom-info_grid showroom_infogrid" data-x="showroom_info_grid" data-x-toggle="-filters-hidden">
+
+        <div class="showroom-info_gallery scroll-bar-1">
+            <div class="col-auto">
+                <div class="cruiseSlider">
+                    <div class="cruiseSlider-slider relative">
+                        <div class="d-flex js-cruise-slider">
+                            <div class="swiper-wrapper">
+                                @foreach (var (index, item) in Model.Images.Select((item, index) => (index, item)))
+                                {
+                                    if (index == 4)
+                                    {
+                                        continue;
+                                    }
+                                    <div class="swiper-slide">
+                                        <img src="@item.FileURL" alt="image" class="rounded-4">
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="cruiseSlider__nav -prev js-prev">
+                                <button class="button -outline-white size-50 flex-center text-white rounded-full">
+                                    <i class="icon-arrow-left"></i>
+                                </button>
+                            </div>
+
+                            <div class="cruiseSlider__nav -next js-next">
+                                <button class="button -outline-white size-50 flex-center text-white rounded-full">
+                                    <i class="icon-arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="absolute h-full col-12 px-20 py-20 d-flex justify-end items-end">
+                                @foreach (var (index, item) in Model.Images.Select((item, index) => (index, item)))
+                                {
+                                    if (index == 4)
+                                        continue;
+
+                                    if (index == 0)
+                                    {
+                                        <a href="@item.FileURL" class="button px-24 py-15 -blue-1 bg-white z-2 js-gallery" data-gallery="gallery2">
+                                            See All @Model.Images.Count Photos
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@item.FileURL" class="js-gallery" data-gallery="gallery2"></a>
+                                    }
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cruiseSlider-slides row x-gap-10 y-gap-10 pt-10 js-cruise-slides">
+                        @foreach (var img in Model.Images)
+                        {
+                            <div class="col-auto w-max-120">
+                                <div class="cruiseSlider-slides__item h-full rounded-4 -is-active js-item">
+                                    <img src="@img.FileURL" alt="image" class="h-full object-cover">
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="showroom-info_details scroll-bar-1">
+            <div class="row y-gap-20">
+                <div class="col-lg-12">
+                    <h3 class="text-22 fw-500">@Model.Name</h3>
+                </div>
+
+                <div id="overview" class="col-12">
+                    <h3 class="text-22 fw-500 border-top-light">Overview</h3>
+                    @* <p class="text-dark-1"><strong>Room size :</strong> 23 m²</p>
+                    <div class="d-flex x-gap-15 y-gap-15 items-center">
+                    <i class="icon-bed text-24 "></i>
+                    <div class="text-15"><strong>1 double bed</strong></div>
+                    </div> *@
+                    <p class="text-dark-1 text-15">
+                        @Model.Description
+                    </p>
+                </div>
+
+                @if (Model.Attributes != null && Model.Attributes.Any())
+                {
+                    <div class="col-12">
+                        <h3 class="text-22 fw-500">Room attributes :</h3>
+
+                        <div class="row x-gap-40 y-gap-40 pt-20">
+                            @foreach (var attr in Model.Attributes)
+                            {
+                                <div class="col-xl-4">
+                                    <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-solid fa-check" style="color: #63E6BE;"></i>
+                                        @attr.Name
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.Facilities != null && Model.Facilities.Any())
+                {
+                    <div class="col-12">
+                        <h3 class="text-22 fw-500">Room facilities :</h3>
+
+                        <div class="row x-gap-40 y-gap-40 pt-20">
+                            @foreach (var facility in Model.Facilities)
+                            {
+                                <div class="col-xl-4">
+                                    <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-solid fa-check" style="color: #63E6BE;"></i>
+                                        @facility.Name
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.Amenities != null && Model.Amenities.Any())
+                {
+                    <div class="col-12">
+                        <h3 class="text-22 fw-500">Room amenities :</h3>
+
+                        <div class="row x-gap-40 y-gap-40 pt-20">
+                            @foreach (var amenity in Model.Amenities)
+                            {
+                                <div class="col-xl-4">
+                                    <div class="d-flex items-center text-16 fw-500">
+                                        <i class="fa-solid fa-check" style="color: #63E6BE;"></i>
+                                        @amenity.Name
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* <div class="col-12">
+                    <div class="px-24 py-20 rounded-4 bg-green-1">
+                        <div class="row x-gap-20 y-gap-20 items-center">
+                            <div class="col-auto">
+                                <div class="flex-center size-60 rounded-full bg-white">
+                                    <i class="icon-star text-yellow-1 text-30"></i>
+                                </div>
+                            </div>
+
+                            <div class="col-auto">
+                                <h4 class="text-18 lh-15 fw-500">This property is in high demand!</h4>
+                                <div class="text-15 lh-15">7 travelers have booked today.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div> *@
+
+            </div>
+        </div>
+    </div>
+</div>

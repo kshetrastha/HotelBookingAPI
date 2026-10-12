@@ -1,0 +1,78 @@
+﻿@using FrontDesk.Models.Booking
+@model HotelTransactionPaginationModel
+@{
+    ViewData["Title"] = "Booking";
+}
+<link href="~/css/datatables.bootstrap4.min.css" rel="stylesheet" />
+<div class="container-fluid">
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Booking</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Booking </li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body" id="dataListContainer">
+                    <h3 class="card-title mb-2">Booking</h3>
+                    <form method="POST" asp-controller="Booking" asp-action="Index" id="dataListForm">
+                        @Html.HiddenFor(x=> x.HotelId)
+                        <div class="row mb-2">
+
+                            <div class="col-sm-12">
+                                <div class="search-box me-2 mb-2 d-inline-block">
+                                    <div class="position-relative">
+                                        <input class="form-control date-pick" asp-for="startDate" placeholder="Start Date" type="text">
+                                        <i class="fa-regular fa-calendar-days search-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="search-box me-2 mb-2 d-inline-block">
+                                    <div class="position-relative">
+                                        <input class="form-control date-pick" asp-for="endDate" placeholder="End Date" type="text">
+                                        <i class="fa-regular fa-calendar-days search-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="search-box me-2 mb-2 d-inline-block">
+                                    <div class="position-relative">
+                                        <button type="button" id="btn-search" class="btn btn-primary">
+                                            <i class="fa fa-search"></i>
+                                            Search
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <div class="dataTables_wrapper dt-bootstrap4 no-footer" id="dataListDiv">
+                                @await Html.PartialAsync("_partialBookingList", Model)
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end row -->
+</div>
+<script src="~/js/paginationobject.js"></script>
+<script src="~/pagescripts/booking/index.js"></script>
+@section Scripts {
+    <script>
+        var bk = new Booking();
+        bk.init();
+    </script>
+}

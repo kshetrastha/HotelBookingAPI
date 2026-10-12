@@ -1,0 +1,79 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.HotelRestriction
+@using Application.ServiceExtension
+@model List<HotelRestrictionDetailModel>
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-hover mb-0 v-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Room Category</th>
+                        <th>Period</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var restriction in Model)
+                        {
+                            @Html.HiddenFor(x => restriction.HotelRoomTypeId)
+                            <tr>
+                                <td>
+                                    <div class="">
+                                        <input type="checkbox" id="@restriction.Id" class="material-inputs filled-in chk-col-light-blue"
+                                               name="selectedCheckbox" value="@restriction.Id" data-id="@restriction.Id">
+                                        <label for="@restriction.Id"></label>
+                                    </div>
+                                </td>
+                                <td>@restriction.Name</td>
+                                <td>@restriction.RoomTypeName</td>
+                                <td>@(restriction.StartDate.FormatDate() + " - " + restriction.EndDate.FormatDate())</td>
+                                <td>
+                                    <div class="dropdown dropstart">
+                                        <a href="#"
+                                           class="link"
+                                           id="dropdownMenuButton"
+                                           data-bs-toggle="dropdown"
+                                           aria-expanded="false">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </a>
+                                        <ul class="dropdown-menu"
+                                            aria-labelledby="dropdownMenuButton">
+                                            <li>
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateRestriction)))
+                                                {
+                                                    <a href="javascript:void(0);" onclick="editHotelRestrictionDetail('@restriction.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Edit
+                                                    </a>
+                                                }
+                                            </li>
+                                            <li>
+                                                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Delete, DefaultResource.RateRestriction)))
+                                                {
+                                                    <a href="javascript:void(0);" onclick="deleteHotelRestrictionDetail('@restriction.Id')"
+                                                       class="btn btn-light-primary dropdown-item">
+                                                        Delete
+                                                    </a>
+                                                }
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-center" colspan="5">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,164 @@
+﻿@using Application.Models.Users
+@model UserPaginationModel
+
+@{
+    Layout = null;
+}
+<div class="row">
+    <div class="row mb-3">
+        <div class="col-md-11 pull-left">
+
+            @*             <button type="button" class="btn btn-info m-t-10" onclick="openCreateModel()">
+            <i class="fa fa-plus"></i>
+            Add User
+            </button> *@
+
+        </div>
+
+        <div class="col-md-1 pull-right">
+            <div class="page-size-selector">
+                @Html.RenderPageSize("pageSize", Model.PaginationSetting.PageSize)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table customize-table table-bordered mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-bottom border-top">First Name</th>
+                            <th class="border-bottom border-top">Last Name</th>
+                            <th class="border-bottom border-top">UserName</th>
+                            <th class="border-bottom border-top">Email</th>
+                            <th class="border-bottom border-top">Status</th>
+                            <th class="border-bottom border-top">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            @foreach (var user in Model.DataList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@user.FirstName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@user.LastName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@user.UserName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-normal">@user.Email</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge bg-light-@user.IsLockedClass text-@user.IsLockedClass fw-normal">@user.IsLockedText</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="dropdown dropstart">
+                                            <a href="#"
+                                               class="link"
+                                               id="dropdownMenuButton"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+                                            <ul class="dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton">
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.AssignRole)))
+                                                    {
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="assignRoles('@user.AspNetUserId')">
+                                                            <i class="fa-solid fa-masks-theater"></i> Assign role
+                                                        </a>
+                                                    }
+                                                </li>
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.AssignHotel)))
+                                                    {
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="assignHotels('@user.AspNetUserId')">
+                                                            <i class="fa-solid fa-masks-theater"></i> Assign Hotel
+                                                        </a>
+                                                    }
+                                                </li>
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.User)))
+                                                    {
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="updateUser('@user.AspNetUserId')">
+                                                            <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                        </a>
+
+                                                    }
+                                                </li>
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.ChangePassword)))
+                                                    {
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="changePassword('@user.AspNetUserId')">
+                                                            <i class="fa-regular fa-pen-to-square"></i> Change Password
+                                                        </a>
+
+                                                    }
+                                                </li>
+                                                <li>
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.LockedUser)))
+                                                    {
+                                                        <a class="dropdown-item" href="javascript:void(0);" onclick="lockedUnLockedUser('@user.AspNetUserId', '@(!user.IsLocked)')">
+                                                            <i class="fa-regular fa-pen-to-square"></i> @(user.IsLocked ? "UnLocked User" : "Locked User")
+                                                        </a>
+
+                                                    }
+                                                </li>
+
+
+                                                @* @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Delete, DefaultResource.Roles)))
+                                        {
+                                        <li>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="deleteConfirmation('@user.Id')">
+                                        <i class="fa-regular fa-trash-can"></i> Delete
+                                        </a>
+                                        </li>
+                                        } *@
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="no-results-found text-center" colspan="6"> Result not found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9" id="amenitiesPaginationBar">
+        @Html.RenderPager(Model.PaginationSetting.PageNum, Model.PaginationSetting.TotalPage, "pagination mt-4")
+        <input asp-for="PaginationSetting.PageNum" type="hidden">
+        <input asp-for="PaginationSetting.TotalPage" type="hidden" value="@Model.PaginationSetting.TotalPage">
+        <input asp-for="PaginationSetting.PageSize" type="hidden">
+        <input asp-for="PaginationSetting.OrderBy" type="hidden">
+        <input asp-for="PaginationSetting.OrderByAscending" type="hidden">
+    </div>
+    <div class="col-lg-3 mt-4">
+        @Html.DisplayRecordRange(Model.PaginationSetting.PageNum, Model.PaginationSetting.PageSize, Model.PaginationSetting.TotalRows)
+    </div>
+</div>

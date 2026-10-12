@@ -1,0 +1,132 @@
+﻿@using HotelBooking_Client.Models.Package
+@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model PackageSearchModel
+@{
+    ViewData["Title"] = "Checkout";
+    ViewData["UserNormalHeader"] = "No";
+    var userLoyalty = User.GetLoyaltyPoint();
+}
+<style>
+    .disabled-room-option {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+</style>
+<section class="pt-40 layout-pb-md">
+    <div class="container">
+
+        <div class="row y-gap-20 justify-between items-end">
+            <div class="col-auto">
+                <div class="row x-gap-20  items-center">
+                    <div class="col-auto">
+                        <h1 class="text-30 sm:text-25 fw-600">@Model.Detail.Name (@Model.Detail.Code)</h1>
+                    </div>
+                </div>
+
+                <div class="row x-gap-20 y-gap-20 items-center">
+                    <div class="col-auto">
+                        <div class="d-flex items-center text-15 text-light-1">
+                            <i class="icon-location-2 text-16 mr-5"></i>
+                            @Model.Detail.CountryName, @Model.Detail.Destination
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row pt-30">
+            @await Html.PartialAsync("_partialUserDetailPackage", Model)
+
+            <div class="col-xl-4 col-lg-4">
+                <div class="lg:ml-40 md:ml-0">
+                    <div class="px-30 py-30 border-light rounded-4">
+                        <div class="text-20 fw-500 mb-30">Your booking details</div>
+
+
+                        <div class="row x-gap-15 y-gap-20">
+                            <div class="col-auto">
+                                <img src="@Model.Detail.FileURL" alt="image" class="size-140 rounded-4 object-cover">
+                            </div>
+
+                            <div class="col">
+                                <div class="lh-17 fw-500">@Model.Detail.Name</div>
+                                <div class="text-14 lh-15 mt-5">@Model.Detail.CountryName, @Model.Detail.Destination</div>
+                            </div>
+                        </div>
+
+                        <div class="row y-gap-20 justify-between items-center">
+                            <div class="col-auto">
+                                <div class="text-15">You selected:</div>
+                                <div id="selectedRoomDiv">
+                                </div>
+                            </div>
+
+                            <div class="col-auto">
+                                <div class="text-15">
+                                    @Model.Room room, @Model.Adult adult @(Model.Child > 0 ? @Model.Child + " child" : "")
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row y-gap-20 justify-between">
+                            <div class="col-auto">
+                                <div class="text-15">Date</div>
+                                <div class="fw-500">@Model.CheckInDate.DayMonthFormat()</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    @if (userLoyalty > 0)
+                    {
+                        <div class="px-30 py-30 border-light rounded-4 mt-30" id="useLoyaltyDiv">
+                            <div class="text-20 fw-500 mb-20">Loyalty</div>
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="text-15 form-group">
+                                        @Html.DropDownListFor(m => m.UseLoyaltyPoint, Html.GetEnumSelectList<LoyaltyDropdown>(), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <input style="border: 1px solid #ced4da !important;" class="form-control" type="number" asp-for="LoyaltyPoint" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-4 mt-20">
+                                <div class="row justify-between">
+                                    <div class="col-auto">
+                                        <button type="button" class="button h-40 px-24 -dark-1 bg-blue-1 text-white" id="applyLoyaltyButton">
+                                            Apply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="px-30 py-30 border-light rounded-4 mt-30" id="totalPriceDiv" style="display:none;">
+                        @* @await Html.PartialAsync("_partialCalculateTotalPrice", Model) *@
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    <script src="~/pagescript/package/checkout.js"></script>
+    <script>
+        const modelData = @Json.Serialize(Model);
+        var pco = new PackageCheckout();
+        pco.init();
+    </script>
+}

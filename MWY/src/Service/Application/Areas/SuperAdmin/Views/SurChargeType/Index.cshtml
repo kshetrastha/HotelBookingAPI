@@ -1,0 +1,67 @@
+﻿@using Application.Models.SuperAdmin.Master.SurChargeType
+@model SurChargeTypePaginationModel
+
+@{
+    ViewData["Title"] = "SurCharge Type";
+}
+
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">SurCharge Type</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">Home</a>
+            </li>
+            <li class="breadcrumb-item active">SurCharge Type</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid" id="surChargeTypeListContainer">
+    <form method="post" action="@Url.Action("Index","SurChargeType")" id="surChargeTypeListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <button type="button" id="btn-search" class="btn btn-success">
+                                            <i class="fa fa-search"></i>
+                                            Search
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="surChargeTypeListDiv">
+                        @await Html.PartialAsync("_partialSurChargeTypeList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/pagescript/superadmin/surchargetype/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var surChargeType = new SurChargeType();
+            surChargeType.init();
+        });
+    </script>
+}

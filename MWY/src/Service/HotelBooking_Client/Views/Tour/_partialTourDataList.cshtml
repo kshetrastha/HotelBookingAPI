@@ -1,0 +1,33 @@
+﻿@using HotelBooking_Client.Models.Tour
+@model TourListPaginationModel
+@{
+    var maxWords = 450;
+}
+@foreach (var item in Model.DataList)
+{
+    <div class="col-lg-4 col-sm-6">
+        <a href="/Tour/ViewContent?Id=@item.Id" class="blogCard -type-1 d-block ">
+            <div class="blogCard__image">
+                <div class="ratio ratio-4:3 rounded-8">
+                    <img data-src="@item.FileUrl" class="lazyload img-ratio js-lazy" alt="@item.Title" />
+                </div>
+            </div>
+
+            <div class="pt-20">
+                <div class="text-light-1 text-15 lh-14 mt-5">@item.CreatedDate.ToString("MMM dd yyyy")</div>
+                <h4 class="text-dark-1 text-18 fw-500">@item.Title</h4>
+                <p style="text-align:justify;">
+                    @{
+                        var desc = string.IsNullOrWhiteSpace(item.Description) ? "N/A" : item.Description;
+                        if (desc.Length >= maxWords)
+                        {
+                            desc = string.Join("", desc.Take(maxWords)) + "...";
+                        }
+                    }
+                    @desc
+                </p>
+
+            </div>
+        </a>
+    </div>
+}

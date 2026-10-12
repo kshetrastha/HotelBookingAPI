@@ -1,0 +1,114 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.MarketRestriction
+@using Application.Enum
+@inject IUtilitiesService utilitiesService
+@model MarketRestrictionModel
+@{
+    ViewData["Title"] = "Market Restriction";
+    ViewData["RatePlanId"] = Model.RatePlanId;
+    ViewData["HotelId"] = Model.HotelId;
+    ViewData["HotelName"] = Model.HotelName;
+}
+
+@await Html.PartialAsync("_partialHotelDetailBreadCrumb", "Market Restriction")
+
+<div class="email-app todo-box-container">
+    <!-- Left Part -->
+    @await Html.PartialAsync("_partialHotelDetailSidebar", (int)DetailSidebar.Rate)
+
+    <!-- -------------------------------------------------------------- -->
+    <!-- Right Part -->
+    <!-- -------------------------------------------------------------- -->
+    <div class="right-part mail-list bg-white">
+        @Html.Hidden("HotelId", Model.HotelId, new { @id = "HotelId" })
+
+        <div id="todo-list-container">
+            <div class="todo-listing">
+                <div class="p-1 tab-content" id="v-pills-tabContent">
+                    <div class="todo-item all-todo-list p-3 position-relative tab-pane fade show active"
+                         id="hotelRatesConfigs" role="tabpanel" aria-labelledby="hotelRatesConfigs">
+                        <div class="inner-item align-items-start border-bottom">
+                            @await Html.PartialAsync("_partialHotelRateTopBar", (int)RatePlanType.MarketRestriction)
+
+                            <div class="tab-content border mt-2 bg-white">
+                                <div class="tab-pane p-3 active show" id="marketRestrictionTab" role="tabpanel">
+                                    <div id="marketRestrictionContainer" class="mt-3">
+                                        <div class="inner-item align-items-start">
+
+                                            <formhelper id="marketRestrictionForm" asp-AddDOMContentLoaded="false" method="post"
+                                                        asp-controller="MarketRestriction" asp-action="Update"
+                                                        asp-area="SuperAdmin" accesskeyclass="form-horizontal">
+                                                <div class="row">
+                                                    <div class="col-md-5 table-responsive">
+                                                        <table class="table customize-table table-hover mb-0 v-middle">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th></th>
+                                                                    <th>Group</th>
+                                                                    <th>Surcharge</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @if (Model.DataList != null && Model.DataList.Any())
+                                                                {
+                                                                    for (int i = 0; i < Model.DataList.Count; i++)
+                                                                    {
+                                                                        @Html.HiddenFor(x => x.DataList[i].Id)
+                                                                        @Html.HiddenFor(x => x.DataList[i].GroupNameId)
+                                                                        @Html.HiddenFor(x => x.DataList[i].RatePlanId)
+                                                                        @Html.HiddenFor(x => x.DataList[i].Name)
+                                                                        <tr>
+                                                                            <td>
+                                                                                @Html.CheckBoxFor(x => x.DataList[i].IsSelected, new { @class = "form-check-input" })
+                                                                            </td>
+                                                                            <td>
+                                                                                @Model.DataList[i].Name
+                                                                            </td>
+                                                                            <td>
+                                                                                <div class="input-group">
+                                                                                    @Html.TextBoxFor(x => x.DataList[i].Surcharge, new { @class = "form-control currency-amoun" })
+                                                                                    <div class="input-group-addon">
+                                                                                        @Html.DropDownListFor(x => x.DataList[i].IsSurchargePercentage, utilitiesService.MarkupDropdown(), new { @class = "form-control form-select addon-dropdown" })
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    }
+                                                                }
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateMarketRestriction)))
+                                                    {
+                                                        <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                                            Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                                                        </button>
+
+                                                    }
+                                                </div>
+                                            </formhelper>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/marketrestriction/index.js"></script>
+    <script>
+        var makrRest = new MarketRestriction();
+        makrRest.init();
+    </script>
+}

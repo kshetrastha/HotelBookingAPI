@@ -1,0 +1,186 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.HotelRestriction
+@model HotelRestrictionCreateModel
+
+<formhelper id="hotelRestrictionForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="SelectedDays" id="SelectedDays">
+    @Html.HiddenFor(x => x.RatePlanId)
+    <div class="row">
+        <h3> Apply to Room categories</h3>
+        <div class="m-lg-0 row ">
+            @if (Model.RoomTypeList.Any())
+            {
+                foreach (var room in Model.RoomTypeList)
+                {
+                    <div class="col-md-2">
+                        <div class="row">
+                            <input type="checkbox" name="@room.Name" id="@room.Id" class="material-inputs filled-in chk-col-light-blue room-checkbox">
+                            <label for="@room.Id">@room.Name</label>
+                        </div>
+                    </div>
+                }
+                <span asp-validation-for="HotelRoomTypeIds" class="text-danger"></span>
+            }
+        </div>
+
+        <div class="mt-lg-5 row">
+            <div class="col-md-5">
+                <div class="row">
+                    <input type="hidden" name="SelectedDays" id="SelectedDays">
+                    <div class="col-md-6">
+                        <label>Start Date*</label>
+                        <div class="input-group">
+                            <input class="form-control date-pick" data-val="true" data-val-required="The StartDate field is required." id="StartDate" name="StartDate"
+                                   placeholder="Start Date" type="text" value="@Model.StartDate">
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label>End Date*</label>
+                        <div class="input-group">
+                            <input class="form-control date-pick" data-val="true" data-val-required="The EndDate field is required."
+                                   id="EndDate" name="EndDate" placeholder="End Date" type="text" value="@Model.EndDate">
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="row mt-4">
+                    @await Html.PartialAsync("~/Views/Shared/_daysCheckboxPartial.cshtml", RatePlanType.HotelRestriction)
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-12">
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Name</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="Name" class="form-control" />
+                </div>
+                <span asp-validation-for="Name" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Books within days</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="DaysWithinArrival" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>arrival</span>
+                </div>
+                <span asp-validation-for="DaysWithinArrival" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Book at least</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="DaysBeforeArrival" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>days before arrival</span>
+                </div>
+                <span asp-validation-for="DaysBeforeArrival" class="text-danger col-md-12"></span>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Stay a minimum of</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="MinNight" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>nights</span>
+                </div>
+                <span asp-validation-for="MinNight" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Book a minimum of</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="MinRoom" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>rooms in one booking</span>
+                </div>
+                <span asp-validation-for="MinRoom" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Book a maximum of</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="MaxRoom" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>rooms in one booking</span>
+                </div>
+                <span asp-validation-for="MaxRoom" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Has a minimum of</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="MinAdult" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>adults(s) in one booking</span>
+                </div>
+                <span asp-validation-for="MinAdult" class="text-danger col-md-12"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <label class="">Has a minimum of</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" asp-for="MinChild" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <span>child in one booking</span>
+                </div>
+                <span asp-validation-for="MinChild" class="text-danger col-md-12"></span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="pt-3 row">
+        <div class="col-sm-6">
+            <button class="btn btn-info waves-effect" type="button" onclick="showRatePlanList()">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                Back
+            </button>
+            <button class="btn btn-info waves-effect" type="button" id="clearRestrictionFields">
+                Clear<div class="icon-arrow-top-right ml-15"></div>
+            </button>
+        </div>
+
+        <div class="d-flex justify-content-end col-sm-6">
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.RateRestriction)))
+            {
+                <button class="btn btn-info waves-effect" type="button" id="submithotelRestrictionButton">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            }
+        </div>
+
+    </div>
+</formhelper>

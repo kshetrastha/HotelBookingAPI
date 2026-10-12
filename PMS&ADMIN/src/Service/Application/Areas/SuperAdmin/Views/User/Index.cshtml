@@ -1,0 +1,74 @@
+﻿@using Application.Models.Users
+@model UserPaginationModel
+
+@{
+    ViewData["Title"] = "User";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Dashboard</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="javascript:void(0)">User</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid h-100" id="dataListContainer">
+    <form method="post" action="@Url.Action("Index","User")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                            <button type="button" id="btn-search" class="btn btn-success">
+                                                <i class="fa fa-search"></i>
+                                                Search
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 Float-right">
+                                        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Create, DefaultResource.User)))
+                                        {
+                                            <button type="button" class="btn btn-info m-t-10" onclick="openCreateModel()">
+                                                <i class="fa fa-plus"></i>
+                                                Add User
+                                            </button>
+
+                                        }
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialUserList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/hotel/shared.js"></script>
+    <script src="~/pagescript/superadmin/user/index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var ui = new userIndex();
+            ui.init();
+        });
+    </script>
+}

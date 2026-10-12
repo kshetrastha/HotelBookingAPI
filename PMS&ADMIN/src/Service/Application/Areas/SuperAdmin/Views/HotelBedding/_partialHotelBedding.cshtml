@@ -1,0 +1,29 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelBedding
+@model HotelBeddingCreateListModel
+@{
+    Layout = null;
+}
+<div class="row">
+    <div class="table-responsive">
+        <table class="table customize-table table-hover mb-0 v-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Provided</th>
+                    <th>Shared?</th>
+                    <th>Occupancy</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.BeddingList.Any()){
+                @Html.EditorFor(x => x.BeddingList)
+                }else{
+                    <tr>
+                        <td class="text-center" colspan="4">Beddings not found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,70 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.Configuration
+@model BeddingConfigurationModel
+
+<div class="inner-item align-items-start">
+    <formhelper id="hotelRoomConfigurationForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="HotelRoom"
+                asp-action="SaveConfiguration" class="form-horizontal">
+        @Html.HiddenFor(x => x.HotelDetailsId)
+
+        <div class="inner-item align-items-start mb-4">
+            <div class="input-group row">
+                <label class="col-sm-2 col-form-label">
+                    Total Extra Bed
+                </label>
+                <div class="col-sm-2">
+                    @Html.TextBoxFor(x => x.TotalExtraBed, new { @class = "form-control", @type = "number" })
+                </div>
+            </div>
+        </div>
+
+        <div class="inner-item align-items-start mb-4">
+            <div class="row mt-2">
+                <div class="col-sm-12">
+                    <h2 class="heading">Room Type</h2>
+                </div>
+                @if (Model.RoomTypeList != null && Model.RoomTypeList.Any())
+                {
+                    for (int i = 0; i < Model.RoomTypeList.Count(); i++)
+                    {
+                        @Html.HiddenFor(x => x.RoomTypeList[i].Id)
+                        @Html.HiddenFor(x => x.RoomTypeList[i].Name)
+                        <div class="col-md-3 mb-2">
+                            @Html.CheckBoxFor(x => x.RoomTypeList[i].IsProvided, new { @class = "material-inputs filled-in chk-col-light-blue" })
+                            <label asp-for="RoomTypeList[i].IsProvided">@Model.RoomTypeList[i].Name</label>
+                        </div>
+                    }
+                }
+
+            </div>
+        </div>
+
+        <div class="inner-item align-items-start mb-4">
+            <div class="row mt-2">
+                <div class="col-sm-12">
+                    <h2 class="heading">Bedding Type</h2>
+                </div>
+                @if (Model.BeddingTypeList != null && Model.BeddingTypeList.Any())
+                {
+                    for (int i = 0; i < Model.BeddingTypeList.Count(); i++)
+                    {
+                        @Html.HiddenFor(x => x.BeddingTypeList[i].Id)
+                        @Html.HiddenFor(x => x.BeddingTypeList[i].Name)
+                        <div class="col-md-3 mb-2">
+                            @Html.CheckBoxFor(x => x.BeddingTypeList[i].IsProvided, new { @class = "material-inputs filled-in chk-col-light-blue" })
+                            <label asp-for="BeddingTypeList[i].IsProvided">@Model.BeddingTypeList[i].Name</label>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRoom)))
+        {
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+
+    </formhelper>
+</div>

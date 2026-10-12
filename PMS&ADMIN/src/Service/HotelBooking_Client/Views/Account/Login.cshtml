@@ -1,0 +1,64 @@
+﻿@using HotelBooking_Client.Models.Account
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["UserNormalHeader"] = "Yes";
+}
+
+<section class="layout-pt-md layout-pb-md bg-blue-2">
+    <div class="container">
+        <div class="row justify-center">
+            <div class="col-xl-6 col-lg-7 col-md-9">
+                <div class="px-50 py-50 sm:px-20 sm:py-20 bg-white shadow-4 rounded-4">
+
+                    <form method="post" asp-action="Login" asp-controller="Account">
+                        @Html.HiddenFor(x=> x.ReturnURL)
+                        <div class="row y-gap-20">
+                            <div class="col-12">
+                                <h1 class="text-22 fw-500">Welcome back</h1>
+                                <p class="mt-10">
+                                    Don't have an account yet?
+                                    <a href="@Url.Action("SignUp", "Account")" class="text-blue-1">
+                                        Sign up for free
+                                    </a>
+                                </p>
+                            </div>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="col-12">
+
+                                <div class="form-input ">
+                                    <input type="text" required asp-for="UserName">
+                                    <label class="lh-1 text-14 text-light-1">Email or username</label>
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="form-input ">
+                                    <input type="password" required asp-for="Password">
+                                    <label class="lh-1 text-14 text-light-1">Password</label>
+                                </div>
+
+                            </div>
+
+                            @* <div class="col-12">
+                                <a href="#" class="text-14 fw-500 text-blue-1 underline">Forgot your password?</a>
+                            </div> *@
+
+                            <div class="col-12">
+
+                                <button class="wd-100 button py-20 -dark-1 bg-blue-1 text-white" type="submit">
+                                    Sign In <div class="icon-arrow-top-right ml-15"></div>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

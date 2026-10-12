@@ -1,0 +1,140 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@using Application.Repository.Common
+@model MealPlanDetailModel
+@inject IUtilitiesService utilitiesService
+@{
+    int i = 0;
+    int c = 0;
+}
+<div class="row">
+    <form id="mealPlanAddUpdateForm" method="post" class="form-horizontal" action="">
+        @Html.HiddenFor(x => x.StartDate)
+        @Html.HiddenFor(x => x.EndDate)
+        <input type="hidden" name="SelectedDays" id="SelectedDays">
+        @Html.HiddenFor(x => x.BeddingRoomTypeMatrixIdList)
+        <input type="hidden" name="Id" id="@Model.RatePlanId" value="@Model.RatePlanId">
+
+        @if (Model.MealTypeList.Any())
+        {
+            @if (Model.RateList.Any())
+            {
+                <div class="row m-0">
+                    <h3>Apply to beding category. </h3>
+                    @foreach (var roombedding in Model.RateList)
+                    {
+                        <div class="col-md-3 mt-2">
+                            <div class="row">
+                                <input type="checkbox" name="@roombedding.BeddingTypeName" id="@roombedding.BeddingRoomTypeMatrixId" class="material-inputs filled-in chk-col-light-blue room-checkbox">
+                                <label for="@roombedding.BeddingRoomTypeMatrixId">@roombedding.BeddingTypeName</label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            foreach (var item in Model.MealTypeList)
+            {
+                <input type="hidden" name="MealPlan[@i].MealTypeId" id="@item.Id" value="@item.Id">
+                <input type="hidden" name="MealPlan[@i].BeddingRoomTypeMatrixIds" id="@item.Id" value="@item.Id">
+
+                <div class="row mt-3">
+                    <div class="col-md-3 mt-3">
+                        @Html.DisplayFor(x => item.Name) Included ?
+                    </div>
+
+                    <div class="col-md-3 mt-3">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input mealIsIncluded" type="radio" name="MealPlan[@i].IsIncluded" id="yes-@item.Id" value="true" autocomplete="off">
+                            <label class="form-check-label" for="yes-@item.Id">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input mealIsIncluded" type="radio" name="MealPlan[@i].IsIncluded" id="no-@item.Id" value="false" autocomplete="off">
+                            <label class="form-check-label" for="no-@item.Id">No</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Number of @item.Name</label>
+                        <div class="input-group">
+                            <input class="form-control" type="text" name="MealPlan[@i].Pax" id="MealPlan[@i].Pax" autocomplete="off" value="@Model.Pax" disabled>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-3 mt-4">
+                        <label>Adult Extra Change</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Charge</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input class="form-control" type="text" name="MealPlan[@i].Charge" id="Pax" autocomplete="off" value="@Model.AdCharge">
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Markup</label>
+                        <div class="input-group">
+                            <input class="form-control" type="text" name="MealPlan[@i].Markup" id="@Model.AdMarkup" autocomplete="off" value="@Model.AdMarkup">
+                            <div class="input-group-addon">
+                                @Html.DropDownList($"MealPlan[{i}].IsMarkupPercentage", new SelectList(utilitiesService.MarkupDropdown(), "Value", "Text"), new { @class = "form-select addon-dropdown" })
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.ChildList != null && Model.ChildList.Any())
+                {
+                    foreach (var childItem in Model.ChildList)
+                    {
+                        <div class="row mt-2">
+                            <div class="col-md-3 mt-4">
+                                <div class="input-group">
+                                    @Html.DisplayFor(x => childItem.Name)
+                                </div>
+                            </div>
+                            @await Html.PartialAsync("_partialChildMealPlanAddUpdate", new MealPlanChildDetailModel() { counter = i, Id = @childItem.Id, childCounter = c })
+                        </div>
+                        c++;
+                    }
+                }
+                @if (item != Model.MealTypeList.Last())
+                {
+                    i = i + 1;
+                    c = 0;
+                    <!---- reset the value of c for next mealtype -->
+                    <hr /> <!-- Add a horizontal line as a gap between forms -->
+                }
+
+
+            }
+
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="d-flex justify-content-end col-sm-6">
+                    <button class="btn btn-info waves-effect m-2" type="button" onclick="clearMealPlanAddUpdateForm('@Model.RatePlanId')">
+                        Clear
+                    </button>
+                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateParameter)))
+                    {
+                        <button class="btn btn-info waves-effect m-2" type="button" id="submitMealPlanAddUpdateForm">
+                            Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                        </button>
+                    }
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <h5 class="text-danger text-center"> Data not found, please contact admin.</h5>
+        }
+
+
+
+    </form>
+</div>

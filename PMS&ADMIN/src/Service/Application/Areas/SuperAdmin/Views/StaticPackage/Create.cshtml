@@ -1,0 +1,205 @@
+﻿@using Application.Models.SuperAdmin.Package
+@inject IUtilitiesService _utilities;
+@model StaticPackageCreateModel
+@{
+    ViewData["Title"] = "Static Package";
+    var listUrl = Url.Action("Index", "StaticPackage", new { Area = "SuperAdmin" });
+    var newGUIDValue = new Guid();
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Tour</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@listUrl">
+                    Static Package
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <formhelper method="post" action="@Url.Action("Create","StaticPackage")" id="createDataForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label>Country</label>
+                                    @Html.DropDownListFor(model => model.CountryId, new SelectList(Model.CountryList, "Id", "Text"), new { @class = "form-control" })
+                                    <span asp-validation-for="CountryId" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Destination</label>
+                                    @Html.DropDownListFor(model => model.CityId, new SelectList(Model.CountryList, "Id", "Text"),
+                                             new { @class = "form-control", @multiple = "multiple" })
+                                    <span asp-validation-for="Destination" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Code</label>
+                                    <input asp-for="Code" type="text" class="form-control" placeholder="Package Code" />
+                                    <span asp-validation-for="Code" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label>Name</label>
+                                    <input asp-for="Name" type="text" class="form-control" placeholder="Package Name" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>StartDate</label>
+                                    <input asp-for="StartDate" type="text" class="form-control dateInitializer" placeholder="Start Date" />
+                                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>End Date</label>
+                                    <input asp-for="EndDate" type="text" class="form-control dateInitializer" placeholder="End Date" />
+                                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label>Sale Start Date</label>
+                                    <input asp-for="SaleStartDate" type="text" class="form-control dateInitializer" placeholder="Sale Start Date" />
+                                    <span asp-validation-for="SaleStartDate" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Sale End Date</label>
+                                    <input asp-for="SaleEndDate" type="text" class="form-control dateInitializer" placeholder="Sale End Date" />
+                                    <span asp-validation-for="SaleEndDate" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Travel Start Date</label>
+                                    <input asp-for="TravelStart" type="text" class="form-control dateInitializer" placeholder="Travel Start Date" />
+                                    <span asp-validation-for="TravelStart" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Travel End Date</label>
+                                    <input asp-for="TravelEnd" type="text" class="form-control dateInitializer" placeholder="Travel End Date" />
+                                    <span asp-validation-for="TravelEnd" class="text-danger"></span>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <label>Days</label>
+                                    <input asp-for="Days" type="number" class="form-control" placeholder="Days" value="" />
+                                    <span asp-validation-for="Days" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Night</label>
+                                    <input asp-for="Night" type="number" class="form-control" placeholder="Night" value="" />
+                                    <span asp-validation-for="Night" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Min Adult</label>
+                                    <input asp-for="MinAdt" type="number" class="form-control" placeholder="Min Adult" value="" />
+                                    <span asp-validation-for="MinAdt" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Max Adult</label>
+                                    <input asp-for="MaxAdt" type="number" class="form-control" placeholder="Max Adult" value="" />
+                                    <span asp-validation-for="MaxAdt" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Min Cihld</label>
+                                    <input asp-for="MinChld" type="number" class="form-control" placeholder="Min Cihld" value="" />
+                                    <span asp-validation-for="MinChld" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Max Child</label>
+                                    <input asp-for="MaxChld" type="number" class="form-control" placeholder="Max Child" value="" />
+                                    <span asp-validation-for="MaxChld" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Description</label>
+                                    <textarea asp-for="Description" type="text" class="form-control initializeTinyMce" placeholder="Description"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Highlight</label>
+                                    <textarea asp-for="Highlight" type="text" class="form-control initializeTinyMce" placeholder="Highlight"></textarea>
+                                    <span asp-validation-for="Highlight" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Inclusion</label>
+                                    <textarea asp-for="Inclusion" type="text" class="form-control initializeTinyMce" placeholder="Inclusion"></textarea>
+                                    <span asp-validation-for="Inclusion" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Exclusion</label>
+                                    <textarea asp-for="Exclustion" type="text" class="form-control initializeTinyMce" placeholder="Exclusion"></textarea>
+                                    <span asp-validation-for="Exclustion" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>ImportantNote</label>
+                                    <textarea asp-for="ImportantNote" type="text" class="form-control initializeTinyMce" placeholder="Important Note"></textarea>
+                                    <span asp-validation-for="ImportantNote" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Terms And Condition</label>
+                                    <textarea asp-for="TermsAndCondition" type="text" class="form-control initializeTinyMce" placeholder="Terms And Condition"></textarea>
+                                    <span asp-validation-for="TermsAndCondition" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-sm-12">
+                            <button id="createPackageButton" class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </formhelper>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/shared/address.js"></script>
+    <script src="~/pagescript/superadmin/package/create.js"></script>
+    <script>
+        $(document).ready(function () {
+            var cp = new CreatePackage();
+            cp.init();
+        });
+    </script>
+}

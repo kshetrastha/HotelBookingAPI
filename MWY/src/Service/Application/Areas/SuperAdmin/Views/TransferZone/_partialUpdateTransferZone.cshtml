@@ -1,0 +1,86 @@
+﻿@using Application.Models.SuperAdmin.Transfer.TransferZone
+@model TransferZoneDto
+@{
+    var cityDropdown = new List<SelectListItem>();
+    cityDropdown.Add(new SelectListItem { Text = Model.CityName, Value = Model.CityId.ToString() });
+    var selectedPlaces = string.Join(",", Model.Places);
+}
+
+<div id="updateDataModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title">
+                    Update Zone
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <formhelper id="updateDataFrom" method="post" asp-action="/SuperAdmin/TransferZone/Update" class="form-horizontal form-material">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @Html.HiddenFor(x=> x.Id)
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="col-md-12">
+                                    <label>Name</label>
+                                    <input type="text" asp-for="Name" class="form-control" placeholder="Name" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Time zone offset</label>
+                                    <input type="text" asp-for="TimeOffset" class="form-control" placeholder="Time zone offset" />
+                                    <span asp-validation-for="TimeOffset" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-12 my-2">
+                                    <input type="checkbox" asp-for="IsActive" class="material-inputs filled-in chk-col-light-blue" />
+                                    <label for="IsActive">IsActive</label>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>City</label>
+                                    @Html.DropDownListFor(x => x.CityId, cityDropdown, new { @class = "form-control" })
+                                    <span asp-validation-for="CityId" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Add Place</label>
+                                    @Html.TextBox("PlaceSearchField", "", new { @class = "form-control" })
+                                    <input type="hidden" asp-for="Places" value="@selectedPlaces" />
+                                    <span asp-validation-for="Places" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="d-flex">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input primary check-outline outline-primary" type="checkbox" id="checkAllPlace">
+                                                <label class="form-check-label" for="checkAllPlace">Select / Unselect All</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input primary check-outline outline-primary" type="checkbox">
+                                                <label class="form-check-label" for="selectedPlaceList" id="selectedPlaceList">
+                                                    Selected List (@Model.Places.Count)
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="border p-2" id="placeSearchDiv">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </formhelper>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="updateDataButton">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

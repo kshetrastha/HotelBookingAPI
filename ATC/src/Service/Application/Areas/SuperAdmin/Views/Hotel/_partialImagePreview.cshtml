@@ -1,0 +1,18 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelModel
+@model List<FileListModel>;
+
+@if (Model.Any())
+{
+    @foreach (var i in Model)
+    {
+        <div class="col-lg-2 col-md-4 text-center uploaded-image m-2">
+            <img src="@i.FileURL" alt="Picture" class="img-responsive radius equal-size-image d-sm-table" />
+            @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Delete, DefaultResource.HotelPhotos)))
+            {
+                <input name="DeleteImage" type="checkbox" id="@(i.Id)" value="@i.Id" />
+                <label for="DeleteImage-@i.Id">Remove</label>
+            }
+            <br>
+        </div>
+    }
+}

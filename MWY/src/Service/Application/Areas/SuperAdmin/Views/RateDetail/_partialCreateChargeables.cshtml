@@ -1,0 +1,107 @@
+﻿@using Application.Enum
+@using Application.Models.SuperAdmin.HotelRate.Chargeables
+@model ChargeablesAddUpdateModel
+
+<div class="row">
+    <formhelper id="chargeablesAddUpdateForm" method="post" class="form-horizontal" action="/SuperAdmin/HotelBedding/SaveBeddings">
+        @Html.HiddenFor(x => x.Id)
+        @Html.HiddenFor(x => x.RatePlanId)
+        <div class="row">
+            <div class="col-md-4">
+                <label>Start Date*</label>
+                <div class="input-group">
+                    <input class="form-control date-pick" autocomplete="off" data-val="true" data-val-required="StartDate is required." id="StartDate"
+                           name="StartDate" placeholder="StartDate" type="text" value="@(Model.Id != new Guid() ? Model.StartDate : "")">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>End Date*</label>
+                <div class="input-group">
+                    <input class="form-control date-pick" autocomplete="off" data-val="true" data-val-required="End Date is required." id="EndDate"
+                           name="EndDate" placeholder="EndDate" type="text" value="@(Model.Id != new Guid() ? Model.EndDate : "")">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Name*</label>
+                <div class="input-group">
+                    <input type="text" asp-for="Name" class="form-control" placeholder="Name">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-3 mt-4">
+                @Html.CheckBoxFor(m => m.IsChargedUpfront, new { @class = "material-inputs filled-in chk-col-light-blue" })
+                @Html.LabelFor(m => m.IsChargedUpfront)
+            </div>
+            <div class="col-md-3 mt-4">
+                @Html.CheckBoxFor(m => m.IsPerNightPerPax, new { @class = "material-inputs filled-in chk-col-light-blue" })
+                @Html.LabelFor(m => m.IsPerNightPerPax)
+            </div>
+        </div>
+        <div class="row mb-3 mt-3">
+            <div class="col-md-3">
+                <label>Charge For</label>
+                @Html.DropDownListFor(m => m.ChargeFor, Html.GetEnumSelectList<ChargeFor>(), new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                <label>Amount*</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="text" asp-for="Amount" class="form-control" placeholder="Amount">
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Markup*</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="text" asp-for="Markup" class="form-control" placeholder="Markup">
+                    <span asp-validation-for="Markup" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        @* <div class="row mb-3 mt-3">
+        <div class="col-md-3">
+        @Html.CheckBoxFor(m => m.IsChargedUpfront, new { @class = "material-inputs filled-in chk-col-light-blue" })
+        @Html.LabelFor(m => m.IsChargedUpfront)
+        </div>
+        <div class="col-md-3">
+        @Html.CheckBoxFor(m => m.IsPerNightPerPax, new { @class = "material-inputs filled-in chk-col-light-blue" })
+        @Html.LabelFor(m => m.IsPerNightPerPax)
+        </div>
+        </div> *@
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-12 mb-3">
+                    <label>Description</label>
+                    @Html.TextAreaFor(x => x.Description, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+            </div>
+            <div class="d-flex justify-content-end col-sm-6">
+                <button class="btn btn-info waves-effect m-2" type="button" onclick="clearChargeablesAddUpdateForm('@Model.RatePlanId')">
+                    Clear
+                </button>
+                @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateParameter)))
+                {
+                    <button class="btn btn-info waves-effect m-2" type="button" id="submitChargeablesAddUpdateForm">
+                        Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                    </button>
+                }
+
+            </div>
+        </div>
+    </formhelper>
+</div>

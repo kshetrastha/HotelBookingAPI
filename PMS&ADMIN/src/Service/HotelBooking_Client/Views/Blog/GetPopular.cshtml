@@ -1,0 +1,48 @@
+﻿@using HotelBooking_Client.Models.Blog
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model List<BlogListViewModel>
+
+
+@if (Model != null && Model.Any())
+{
+    <section class="layout-pt-md">
+        <div data-anim-wrap="" class="container animated">
+            <div data-anim-child="slide-up delay-1" class="row justify-center text-center is-in-view">
+                <div class="col-auto">
+                    <div class="sectionTitle -md">
+                        <h2 class="sectionTitle__title">Get inspiration for your next trip</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row y-gap-30 pt-40">
+
+                @foreach (var item in Model)
+                {
+                    var detailURL = Url.Action("Detail", "Blog", new { Id = item.Id });
+                    <div data-anim-child="slide-up delay-2" class="col-lg-6 is-in-view">
+                        <a href="@detailURL" class="row y-gap-20 items-center">
+                            <div class="col-auto">
+                                <img class="size-250 rounded-4" src="@item.FileUrl" alt="image">
+                            </div>
+
+                            <div class="col">
+                                <div class="text-15 text-light-1">
+                                    @item.CreatedDate.MMMddYYYYFormat()
+                                    <span class="mr-10 ml-10">|</span>
+                                    <span>
+                                        <i class="icon-eye"></i> @item.TotalView views
+                                    </span>
+                                </div>
+
+                                <h4 class="text-22 fw-600 text-dark-1 mt-10">@item.Title</h4>
+                                <p class="mt-10">@item.Description</p>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+}

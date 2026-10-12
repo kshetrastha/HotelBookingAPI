@@ -1,0 +1,32 @@
+﻿@using Application.Models.SuperAdmin.Hotel.HotelAmenities
+@model HotelAmenitiesCreateListModel
+
+<div class="inner-item align-items-start">
+    <formhelper id="hotelAmenitiesForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="HotelAmenities" asp-action="SaveAmenities" class="form-horizontal">
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table customize-table table-hover mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Amenity</th>
+                            <th>Provided</th>
+                            <th>Chargeable</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @Html.EditorFor(x => x.AmenitiesList)
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.Hotel)))
+        {
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+    </formhelper>
+</div>

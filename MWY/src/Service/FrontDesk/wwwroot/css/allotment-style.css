@@ -1,0 +1,155 @@
+.scheduler-container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.room-type-scheduler-table {
+    font-size: 14px;
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+    .room-type-scheduler-table th,
+    .room-type-scheduler-table td {
+        border: 1px solid #ccc;
+        padding: 6px;
+        text-align: center;
+    }
+
+    .room-type-scheduler-table th {
+        font-weight: 400;
+        font-size: 13px;
+    }
+
+.room-type-label {
+    font-weight: bold;
+    background-color: #f3f4f6;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.allotment-cell {
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.2s;
+}
+
+.blocked {
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.scheduler-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    font-size: 1rem;
+}
+
+.toolbar-button {
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.toolbar-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.legend-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 10px;
+    font-size: 0.875rem;
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-box {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.selected-range {
+    background-color: #93c5fd !important;
+    outline: 2px solid #3b82f6;
+}
+
+
+
+.diagonal-header {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    padding: 0;
+    background: #f3f4f6;
+    border: 1px solid #ccc;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+    .diagonal-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        /* border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ccc; */
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+        z-index: 1;
+    }
+
+.corner-text {
+    position: absolute;
+    line-height: 14px;
+    z-index: 2;
+    padding: 4px;
+}
+
+.top-right {
+    top: 0;
+    right: 0;
+    text-align: right;
+    padding-right: 8px;
+    padding-top: 8px;
+}
+
+.bottom-left {
+    bottom: 0;
+    left: 0;
+    text-align: left;
+}
+
+td.room-type-label {
+    text-align: left;
+    font-weight: 600;
+}
+
+.room-type-scheduler-table th::first-line, .room-type-scheduler-table th.diagonal-header {
+    font-weight: 600;
+    font-size: 14px;
+}
+.btn-primary {
+    color: #fff;
+    background-color: #2672B9;
+    border-color: #2672B9;
+}

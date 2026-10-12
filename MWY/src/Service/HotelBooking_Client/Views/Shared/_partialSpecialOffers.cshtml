@@ -1,0 +1,82 @@
+﻿@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@{
+    string dateRange = DateTime.Now.MMDDYYYYFormat() + "-" + DateTime.Now.AddDays(1).MMDDYYYYFormat();
+    var searchURL = Url.Action("SearchHotel", "Hotel", new { adult = 2, room = 1, DateRange = dateRange });
+}
+
+<section class="layout-pt-lg layout-pb-md">
+    <div data-anim-wrap class="container">
+        <div data-anim-child="slide-up delay-1" class="row justify-center text-center">
+            <div class="col-auto">
+                <div class="sectionTitle -md">
+                    <h2 class="sectionTitle__title">Special Offers</h2>
+                    <p class=" sectionTitle__text mt-5 sm:mt-0">These popular destinations have a lot to offer</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row y-gap-20 pt-40">
+            <div data-anim-child="slide-up delay-2" class="col-lg-4 col-sm-6">
+
+                <div class="ctaCard -type-1 rounded-4 -no-overlay">
+                    <div class="ctaCard__image ratio ratio-41:35">
+                        <img class="img-ratio js-lazy" src="" data-src="/assets/img/features/1.png" alt="image">
+                    </div>
+
+                    <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+
+                        <h4 class="text-30 xl:text-24 text-white">Things To Do On<br class='lg:d-none'> Your Trip</h4>
+
+                        <div class="d-inline-block mt-30">
+                            <a href="@searchURL" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Experiences</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div data-anim-child="slide-up delay-3" class="col-lg-4 col-sm-6">
+
+                <div class="ctaCard -type-1 rounded-4 -no-overlay">
+                    <div class="ctaCard__image ratio ratio-41:35">
+                        <img class="img-ratio js-lazy" src="" data-src="/assets/img/features/2.png" alt="image">
+                    </div>
+
+                    <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+                        <div class="text-15 fw-500 text-white mb-10">Enjoy Summer Deals</div>
+
+
+                        <h4 class="text-30 xl:text-24 text-white">Up To 70% Discount!</h4>
+
+                        <div class="d-inline-block mt-30">
+                            <a href="@searchURL" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div data-anim-child="slide-up delay-4" class="col-lg-4 col-sm-6">
+
+                <div class="ctaCard -type-1 rounded-4 -no-overlay">
+                    <div class="ctaCard__image ratio ratio-41:35">
+                        <img class="img-ratio js-lazy" src="" data-src="/assets/img/features/3.png" alt="image">
+                    </div>
+
+                    <div class="ctaCard__content py-50 px-50 xl:py-30 xl:px-30">
+
+
+                        <h4 class="text-30 xl:text-24 text-white">Let Your Vuriosity Do The Booking</h4>
+
+                        <div class="d-inline-block mt-30">
+                            <a href="@searchURL" class="button px-48 py-15 -blue-1 -min-180 bg-white text-dark-1">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

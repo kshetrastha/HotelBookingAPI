@@ -1,0 +1,67 @@
+﻿@using HotelBooking_Client.Interface
+@using HotelBooking_Client.Models.Hotel
+@inject IUtilitiesService _utilitiesService;
+@{
+    ViewData["Title"] = "Malaysia Welcomes You";
+    ViewData["RemoveHeaderMargin"] = "Yes";
+}
+<link href="~/assets/css/autocomplete.css" rel="stylesheet" />
+<style>
+    select, input:not([type="range"]), textarea {
+        color: #999;
+        font-size: 15px;
+    }
+
+    .daterangepicker {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+</style>
+
+@* @* Banner Section *@
+@await Html.PartialAsync("_partialBanner", new HotelSearchModel())
+
+@* Features Section *@
+@await Html.PartialAsync("_partialFeatures")
+
+@* Offer Section *@
+@await Html.PartialAsync("_partialSpecialOffers")
+
+@* Destination Section *@
+<section id="topDestinationSection">
+</section>
+
+@* Beauty of Malaysia *@
+<section id="beautyOfMalaysiaDiv">
+</section>
+@* Adventure & Activity Section *@
+@await Html.PartialAsync("_partialActivity")
+
+@* Testimonials Section *@
+@await Html.PartialAsync("_partialTestimonials")
+
+@* Featured Package*@
+
+<section class="layout-pt-md" id="packageListDiv">
+</section>
+
+@* Trip Section *@
+@await Html.PartialAsync("_partialTripDetail")
+
+@* Our Supporting Partners Section *@
+@await Html.PartialAsync("_partialSupportingPartners")
+
+<script src="~/lib/autocomplete/autocomplete.min.js"></script>
+<script src="~/pagescript/dashboard/index.js"></script>
+@* <script src="~/pagescript/dashboard/travelprologue.js"></script> *@
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var dsh = new Dashboard();
+            dsh.init();
+
+        // var pr = new prologue();
+        // pr.init();
+        });
+    </script>
+}

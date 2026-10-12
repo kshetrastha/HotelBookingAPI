@@ -1,0 +1,68 @@
+﻿@using Application.Models.SuperAdmin.TourGuide.TourModel
+@model TourCreateUpdateModel
+@{
+    var createEdit = Model.Id == Guid.NewGuid() ? "Create" : "Edit";
+    ViewData["Title"] = $"{createEdit} Tour";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Tour</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Tour",new{Area="SuperAdmin"})">
+                    Tour
+                </a>
+            </li>
+            <li class="breadcrumb-item active">@createEdit</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid" id="dataListContainer">
+    <form enctype="multipart/form-data" method="post" action="@Url.Action("Create","Tour")" id="dataListForm">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+
+                            <div class="col-sm-12">
+                                <div class="row mb-2">
+                                    @Html.HiddenFor(x => x.Id)
+                                    <div class="col-sm-6">
+                                        <div class="mb-2">
+                                            <label>Title</label>
+                                            <input type="text" asp-for="Title" class="form-control"></input>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label>Description</label>
+                                    <textarea asp-for="Description" type="text" class="form-control" placeholder="Description"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <label for="Image">Upload Image:</label>
+                            <input type="file" name="FormImages" />
+                        </div>
+
+                        <div class="col-sm-12">
+                            <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                                Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

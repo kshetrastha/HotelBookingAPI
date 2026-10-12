@@ -1,0 +1,106 @@
+﻿@using Application.Models.SuperAdmin.Hotel.SelfBooking
+@model HotelDetailSearchModel
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table customize-table table-bordered mb-0 v-middle">
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="border-bottom border-top">Name</th>
+                        <th class="border-bottom border-top">Occupancy</th>
+                        <th class="border-bottom border-top">Availabe Room</th>
+                        <th class="border-bottom border-top">Price</th>
+                        <th class="border-bottom border-top">Room</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                    @if (Model.BeddingList != null && Model.BeddingList.Any())
+                    {
+                        foreach (var room in Model.BeddingList)
+                        {
+                            <tr>
+                                <td class="border-bottom" rowspan="@room.Rates.Count">
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-normal">@room.Name</span>
+                                    </div>
+                                </td>
+                                @foreach (var rates in room.Rates.Select((value, i) => new { i, value }))
+                                {
+                                    @if (rates.i == 0)
+                                    {
+                                        <td>
+                                            @rates.value.MaxAdultOccupancy ADT
+                                            @rates.value.MaxChildOccupancy CHD
+                                        </td>
+                                        <td>
+                                            @rates.value.Allotments
+                                        </td>
+                                        <td>
+                                            @rates.value.Amount
+                                        </td>
+                                        <td>
+                                            <select class="hotelRateSelectionClass form-control" onchange="getTotalInitialize()">
+                                                @for (int i = 0; i <= Model.Room; i++)
+                                                {
+                                                    <option value="@i" data-beddingId="@room.Id"
+                                                            data-roomTypeId="@room.HotelRoomTypeId" data-roomName="@room.Name" data-hotelId="@room.HotelDetailsId"
+                                                            data-ratePlanId="@rates.value.RateplanId" data-amount="@rates.value.Amount">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                    <tr>
+                                        <td>
+                                            @rates.value.MaxAdultOccupancy ADT
+                                            @rates.value.MaxChildOccupancy CHD
+                                        </td>
+                                        <td>
+                                            @rates.value.Allotments
+                                        </td>
+                                        <td>
+                                            @rates.value.Amount
+                                        </td>
+                                        <td>
+                                            <select class="hotelRateSelectionClass form-control" onchange="getTotalInitialize()">
+                                                @for (int i = 0; i <= Model.Room; i++)
+                                                {
+                                                    <option value="@i" data-beddingId="@room.Id"
+                                                            data-roomTypeId="@room.HotelRoomTypeId" data-roomName="@room.Name" data-hotelId="@room.HotelDetailsId"
+                                                            data-ratePlanId="@rates.value.RateplanId" data-amount="@rates.value.Amount">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <p class="card-text">
+                                    Please search before booking.
+                                </p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="pt-3 row">
+            <div class="d-flex justify-content-end col-sm-12">
+                <button class="btn btn-info waves-effect" type="button" id="GetTotalPrice">
+                    Total
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@using Application.Models.SuperAdmin.HotelRoom.HotelRoomInventory
+@model List<InventoryDto>
+
+<div id="hotelInventoryListContainer">
+    <formhelper id="hotelInventoryForm" asp-AddDOMContentLoaded="false" method="post" asp-controller="HotelBedding" asp-action="SaveBeddings" class="form-horizontal">
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table customize-table table-hover mb-0 v-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Room Type</th>
+                            <th>Bedding Type</th>
+                            <th>Enabled</th>
+                            <th>Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @Html.EditorForModel()
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.HotelRoomInventory)))
+        {
+            <div class="col-sm-12">
+                <button class="button h-50 px-24 dark-1 bg-blue-1 text-white mt-3" type="submit">
+                    Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                </button>
+            </div>
+        }
+    </formhelper>
+</div>
+<div id="hotelInventoryUpdateContainer" style="display:none;">
+</div>

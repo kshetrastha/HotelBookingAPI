@@ -1,0 +1,605 @@
+﻿using HotelBooking_Client.Enum
+@using HotelBooking_Client.Models.Hotel
+@using HotelBooking_Client.ServiceExtension
+@using HotelBooking_Client.ServiceExtension.DataTypeExtension
+@model HotelDetailSearchDto
+@{
+    ViewData["Title"] = "Detail";
+    ViewData["UserNormalHeader"] = "No";
+
+    var cityUrl = Url.Action("SearchHotel", "Hotel", new
+    {
+        City = Model.CityName,
+        SearchKey = Model.CityName,
+        DateRange = Model.DateRange,
+        Adult = Model.Adult,
+        Child = Model.Child,
+        Room = Model.Room
+    });
+    Model.Currency = !string.IsNullOrEmpty(Model.Currency) ? Model.Currency : "MYR";
+    var nights = (Model.CheckOutDate.ToDateTime(TimeOnly.MinValue) - Model.CheckInDate.ToDateTime(TimeOnly.MinValue)).Days;
+    var minPrice = 0.0;
+    var isthirdparty = false;
+    if (Model.LstRooms != null && Model.LstRooms.Count > 0)
+    {
+        minPrice = (double)(Model.LstRooms.Min(x => x.LstRoomDetails.Min(x => x.TotalCostInclusive))) / (double)nights;
+        isthirdparty = true;
+    }
+    if (Model.BeddingList != null && Model.BeddingList.Count > 0)
+    {
+        minPrice = Model.BeddingList.Any() ? Model.BeddingList.Min(x => x.Rates.Min(x => x.DisplayAmount)) : 0;
+
+    }
+
+}
+<style>
+    .roomGrid__header_mobile-display {
+        display: none;
+    }
+
+    .roomGrid__header {
+        display: grid;
+        grid-template-columns: 180px 180px 110px 188px 270px 0;
+    }
+
+    .roomGrid__content {
+        display: grid;
+        grid-template-columns: 180px 110px 188px 150px;
+        gap: 30px;
+    }
+
+    /* ── Sticky sidebars ── */
+
+    /* First sidebar: booking widget */
+    .col-xl-4.sticky-wrapper {
+        position: relative;
+    }
+
+    /* Second sidebar: Reserve box in roomGrid */
+    .roomGrid__grid {
+        position: relative;
+    }
+
+    @@media (min-width: 1202px) {
+        .roomGrid__grid {
+            display: grid;
+            gap: 0 30px;
+            grid-template-columns: 1fr 270px;
+            align-items: start;
+        }
+
+            .roomGrid__grid > .room-wrapper-grid {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .roomGrid__grid > .sticky-wrapper {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: stretch;
+                background: #f0f2f5;
+                border-radius: 8px;
+                padding: 20px 15px;
+            }
+
+            .roomGrid__grid > .sticky-stopper {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                height: 0;
+            }
+    }
+    @@media (min-width: 1199px) and (max-width: 1400px) {
+        .roomGrid__grid {
+            grid-template-columns: 1fr 238px;
+        }
+
+        .roomGrid__content {
+            grid-template-columns: 120px 230px 160px !important;
+        }
+
+        .roomGrid__header {
+            grid-template-columns: 180px 120px 230px 160px 238px !important;
+        }
+    }
+    @@media (max-width: 1201px) {
+        .roomGrid__grid {
+            display: block;
+        }
+
+            .roomGrid__grid > .sticky-wrapper {
+                background: #f0f2f5;
+                border-radius: 8px;
+                padding: 20px 15px;
+                margin-top: 20px;
+            }
+    }
+
+    @@media (max-width: 991px) {
+        .no-display991 {
+            display: none;
+        }
+
+        .mobile-display {
+            display: block;
+        }
+
+        .roomGrid .roomGrid__header {
+            display: flex;
+            width: 100%;
+        }
+
+        .roomGrid__header_mobile-display {
+            grid-template-columns: 40% 15% 40%;
+            display: grid;
+            gap: 10px;
+            background-color: #5484e9;
+            color: white;
+            font-weight: 500;
+            padding: 10px 15px;
+        }
+
+        .roomGrid__content {
+            display: grid;
+            grid-template-columns: 40% 15% 40%;
+            gap: 10px;
+        }
+    }
+
+</style>
+<section class="py-10 d-flex items-center bg-light-2">
+    <div class="container">
+        <div class="row y-gap-10 items-center justify-between">
+            <div class="col-auto">
+                <div class="row x-gap-10 y-gap-5 items-center text-14 text-light-1">
+                    <div class="col-auto">
+                        <div class="">Home</div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">></div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">@Model.CityName</div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="">></div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="text-dark-1">@Model.HotelName</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-auto">
+                <a href="@cityUrl" target="_blank" class="text-14 text-blue-1 underline">All Hotel in @Model.CityName</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<div class="singleMenu js-singleMenu">
+    <div class="singleMenu__content">
+        <div class="container">
+            <div class="row y-gap-20 justify-between items-center">
+
+                <div class="col-auto">
+                    <div class="singleMenu__links row x-gap-30 y-gap-10">
+                        <div class="col-auto">
+                            <a href="#overview">Overview</a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="#rooms">Rooms</a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="#reviews">Reviews</a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="#facilities">Facilities</a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="#faq">Faq</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <div class="row x-gap-15 y-gap-15 items-center">
+                        <div class="col-auto">
+                            <div class="text-14">
+                                From @minPrice
+                                <span class="text-22 text-dark-1 fw-500">@Model.Currency </span>
+                            </div>
+                        </div>
+
+                        <div class="col-auto">
+
+                            <a href="#rooms" class="button h-50 px-24 -dark-1 bg-blue-1 text-white">
+                                Select  <div class="icon-arrow-top-right ml-15"></div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@{
+}
+
+@await Html.PartialAsync("_partialHotelImagesSection", Model)
+
+@await Html.PartialAsync("_partialHotelDetails", Model)
+
+<section id="rooms" class="pt-30">
+    <div class="container">
+        <div class="row pb-20">
+            <div class="col-auto">
+                <h3 class="text-22 fw-500">Available Rooms</h3>
+            </div>
+        </div>
+        <input type="hidden" id="Address" value="@($"{Model.AddressLine1}")" />
+        <input type="hidden" id="Currency" value="@Model.Currency" />
+        <input type="hidden" id="isthirdparty" value="@isthirdparty.ToString().ToLower()" />
+        <div class="border-light rounded-4 px-30 py-30 sm:px-20 sm:py-20">
+            <div class="row y-gap-20">
+                <div class="col-12">
+                    <div class="roomGrid">
+
+                        <div class="roomGrid__header">
+                            <div>Room Type</div>
+                            <div class="no-display991">Cancellation </div>
+                            @if (!isthirdparty)
+                            {
+                                <div class="no-display991">Sleeps</div>
+
+                            }
+                            else
+                            {
+                                <div class="no-display991"></div>
+                            }
+                            <div class="no-display991">Price for @nights nights @(isthirdparty ? "Per Room" : "")</div>
+                            <div class="no-display991">Select Rooms</div>
+                            <div class="no-display991"></div>
+                        </div>
+
+                        @if (Model.BeddingList != null && Model.BeddingList.Any())
+                        {
+                            <div class="roomGrid__grid" @* style="position: relative;" *@>
+                                <div class="room-wrapper-grid">
+                                    @foreach (var (room, index) in Model.BeddingList.Select((room, index) => (room, index)))
+                                    {
+                                        @if (index != 0)
+                                        {
+                                            <hr>
+                                        }
+                                        <h3 class="text-18 fw-500 mb-15">
+                                            @room.Name
+                                        </h3>
+                                        <div class="room-type-grid">
+                                            <div>
+                                                <div class="ratio ratio-1:1">
+                                                    <img src="@room.FileURL" alt="image" class="img-ratio rounded-4">
+                                                </div>
+                                                @if (room.Facilities != null && room.Facilities.Any())
+                                                {
+                                                    <div class="y-gap-5 mt-20">
+                                                        @foreach (var fac in room.Facilities.Take(4))
+                                                        {
+                                                            <div class="d-flex items-center">
+                                                                <i class="fa-solid fa-check mr-10" style="color: #63E6BE;"></i>
+                                                                <div class="text-15">@fac.Name</div>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                }
+                                                <a href="javascript:void(0);" onclick="RoomDetail('@room.Id')"
+                                                   class="d-block text-15 fw-500 underline text-blue-1 mt-15">
+                                                    Show Room Information
+                                                </a>
+                                            </div>
+
+                                            <div class="y-gap-30">
+
+                                                @foreach (var rates in room.Rates)
+                                                {
+                                                    <div class="roomGrid__header_mobile-display">
+
+                                                        <div>Cancellation</div>
+                                                        <div>Sleep</div>
+                                                        <div>Price for @nights nights @(isthirdparty ? "Per Room" : "")</div>
+
+                                                    </div>
+                                                    <div class="roomGrid__content">
+                                                        <div>
+                                                            <div class="text-15 fw-500 mb-10">Cancellation policies includes:</div>
+
+                                                            <div class="y-gap-8">
+                                                                @foreach (var cancellation in rates.DisplayCancellation(Model.CheckInDate))
+                                                                {
+                                                                    <div class="d-flex">
+                                                                        <i class="icon-check text-12 mr-10 pt-2"></i>
+                                                                        <div class="text-15">@cancellation</div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+
+                                                        <div>
+                                                            <div class="d-flex items-center text-light-1">
+                                                                @rates.MaxAdultOccupancy X <div class="icon-man text-24"></div>                                                             
+
+                                                            </div>
+                                                        </div>
+
+                                                        <div>
+                                                            <div class="text-18 lh-15 fw-500">@Model.Currency @rates.DisplayAmount</div>
+                                                            <div class="text-14 lh-18 text-light-1">Includes taxes and charges</div>
+                                                        </div>
+
+                                                        <div>
+                                                            <select data-beddingId="@room.Id" data-roomTypeId="@room.HotelRoomTypeId" data-roomName="@room.Name"
+                                                                    data-hotelId="@room.HotelDetailsId" data-ratePlanId="@rates.RateplanId"
+                                                                    class="form-select hotelRateSelectionClass" name="rate_@rates.RateplanId"
+                                                                    id="rate_@rates.RateplanId" onchange="selectionChange()">
+                                                                <option value="">-- Select --</option>
+                                                                @for (int i = 1; i <= Model.Room; i++)
+                                                                {
+                                                                    <option value="@i" data-currency="@Model.Currency" data-selectedPrice="@(rates.Amount * i)" data-displayPrice="@(rates.DisplayAmount * i)"
+                                                                            class="d-block js-dropdown-link">
+                                                                        @i (@Model.Currency @(rates.DisplayAmount* i))
+                                                                    </option>
+                                                                }
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                                <div id="selectedRoomTypesReservation" class="sticky-wrapper">
+                                    @await Html.PartialAsync("_partialRoomConfirmation", new HotelCheckoutModel())
+                                </div>
+
+                            </div>
+                        }
+                        else if (Model.LstRooms != null && Model.LstRooms.Any())
+                        {
+                            var allRooms = Model.LstRooms.SelectMany(x => x.LstRoomDetails).ToList();
+                            <div class="roomGrid__grid" style="position: relative;">
+                                <div class="room-wrapper-grid">
+                                    @foreach (var (room, index) in allRooms.Select((room, index) => (room, index)))
+                                    {
+                                        @if (index != 0)
+                                        {
+                                            <hr>
+                                        }
+                                        <h3 class="text-18 fw-500 mb-15">
+                                            @room.RoomCategory @(string.IsNullOrEmpty(room.RoomType) ? "" : $"/ {room.RoomType}")
+                                        </h3>
+                                        <div class="room-type-grid">
+                                            <div>
+                                                @Html.Raw(room.Description)
+                                                @*  <a href="javascript:void(0);" onclick="RoomDetail('@room.TpHotelId')"
+                                                   class="d-block text-15 fw-500 underline text-blue-1 mt-15">
+                                                    Show Room Information
+                                                </a> *@
+                                                @Html.Raw(room.PromotionText)
+                                                @if(room.isbreakfast)
+                                                {
+                                                    <span>- Break fast available</span>
+                                                }
+                                            </div>
+
+                                            <div class="y-gap-30">
+                                                <div class="roomGrid__header_mobile-display">
+
+                                                    <div>Cancellation</div>
+                                                    <div></div>
+                                                    <div>Price for @nights nights @(isthirdparty ? "Per Room" : "")</div>
+
+                                                </div>
+
+                                                <div class="roomGrid__content">
+                                                    <div>
+                                                        <div class="text-15 fw-500 mb-10">Cancellation policies includes:</div>
+
+                                                        <div class="y-gap-8">
+
+                                                            @if (room.FreeCancellable)
+                                                            {
+                                                                <span>Free Cancellable up to</span>
+                                                                @if (room.CancellUpto != null)
+                                                                {
+                                                                    <span>@room.CancellUpto</span>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                @if (room.CancellUpto != null)
+                                                                {
+                                                                    <span>Cancellable up to</span>
+
+                                                                    <span>@room.CancellUpto</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>N/A</span>
+                                                                }
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div></div>
+
+
+                                                    <div>
+                                                        @{
+                                                            float surcharge = 0.0f;
+                                                            float surchargePerNight = 0.0f;
+                                                            float surchargePerRoom = 0.0f;
+                                                            int RoomCategory = TPRoomHelper.GetRoomCategory(room.RoomCategory);
+
+
+                                                        }
+
+                                                        @if (Model.ExternalSurcharges != null)
+                                                        {
+                                                            surcharge = SurchargeHelper.CalculateTotalSurcharge(Model.ExternalSurcharges@* .Where(a => a.RoomCategory == RoomCategory).ToList() *@, Model.CheckInDate, Model.CheckOutDate, Model.Adult, Model.Child, Model.Room, (double)room.TotalCostInclusive);
+
+                                                        }
+                                                        <div class="text-18 lh-15 fw-500">@Model.Currency   @((int)Math.Round((room.TotalCostInclusive + (decimal)surcharge), MidpointRounding.AwayFromZero))</div>
+                                                        <div class="text-14 lh-18 text-light-1">Includes taxes and charges</div>
+                                                    </div>
+
+                                                    <div>
+                                                        <select data-hotelId="@room.TpHotelId"
+                                                                data-requestcode="@room.RequestCode"
+                                                                data-availtoken="@room.availToken"
+                                                                data-providercode="@room.ProviderCode"
+                                                                data-roomno="@room.RoomNo"
+                                                                data-description=" @($"{room.RoomCategory} {(string.IsNullOrEmpty(room.RoomType) ? "" : $"/ {room.RoomType}")}")"
+                                                                data-totalcostinclusive="@room.TotalCostInclusive"
+                                                                data-roomtypecode="@room.RoomTypeCode"
+                                                                data-roomcategorycode="@room.RoomCategoryCode"
+                                                                data-roomcode="@room.RoomCode"
+                                                                data-source="@Model.Source"
+                                                                class="form-select hotelRateSelectionClassTp" onchange="selectionChangeTP(this)">
+                                                            <option value="">-- Select --</option>
+                                                            @{
+                                                                int i = Model.Room;
+                                                                surcharge = 0.0f;
+
+                                                                if (Model.ExternalSurcharges != null)
+                                                                {
+                                                                    surcharge = SurchargeHelper.CalculateTotalSurcharge(Model.ExternalSurcharges
+                                                        @* .Where(a => a.RoomCategory == RoomCategory).ToList() *@
+                                                                    , Model.CheckInDate, Model.CheckOutDate, Model.Adult, Model.Child, Model.Room, (double)(room.TotalCostInclusive * i));
+                                                                    surchargePerNight = surcharge / nights; // pernight
+                                                                    surchargePerRoom = surcharge / i;
+                                                                }
+
+                                                                var total = (int)Math.Round(((@room.TotalCostInclusive * i) + (decimal)(surcharge)), MidpointRounding.AwayFromZero);
+
+                                                                <option value="@i" data-noofrooms="@i" data-surcharge="@surcharge" data-selectedPrice="@(total)"
+                                                                        class="d-block js-dropdown-link">
+                                                                    @i (@Model.Currency @(total))
+                                                                </option>
+                                                            }
+                                                        </select>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                                <div id="selectedRoomTypesReservation" class="sticky-wrapper">
+                                    @await Html.PartialAsync("_partialRoomConfirmation", new HotelCheckoutModel())
+                                </div>
+
+                            </div>
+
+                        }
+                        else
+                        {
+
+                            <div class="roomGrid__grid">
+                                <div class="room-wrapper-grid">
+                                    Price not found for @Model.Adult Adult and @Model.Child Child
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<div class="sticky-stopper">
+</div>
+@if (Model.Facilities != null && Model.Facilities.Any())
+{
+    <section class="mt-20">
+        <div class="container">
+            <div class="row x-gap-40 y-gap-40">
+                <div class="col-12">
+                    <h3 class="text-22 fw-500">Facilities of @Model.HotelName </h3>
+                    <div class="row x-gap-40 y-gap-15 pt-20 facilities">
+                        @foreach (var facility in Model.Facilities)
+                        {
+                            <div class="col-lg-4 col-md-6 col-sm-12 facilities-list">
+                                <div class="d-flex items-center text-16 fw-500">
+                                    <i class="fa-solid fa-check text-20 mr-10" style="color: #63E6BE;"></i>
+                                    @(facility.IsPaid? facility.Name + "($)" : facility.Name)
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Amenities != null && Model.Amenities.Any())
+{
+    <section class="mt-20">
+        <div class="container">
+            <div class="row x-gap-40 y-gap-40">
+                <div class="col-12">
+                    <h3 class="text-22 fw-500">Amenities of @Model.HotelName </h3>
+                    <div class="row x-gap-40 y-gap-15 pt-20 facilities">
+                        @foreach (var amenity in Model.Amenities)
+                        {
+                            <div class="col-lg-4 col-md-6 col-sm-12 facilities-list">
+                                <div class="d-flex items-center text-16 fw-500">
+                                    <i class="fa-solid fa-check text-20 mr-10" style="color: #63E6BE;"></i>
+                                    @(amenity.IsPaid? amenity.Name + "($)" : amenity.Name)
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.PopularLandmarks != null && Model.PopularLandmarks.Any())
+{
+    @await Html.PartialAsync("_partialHotelSurrounding", Model.PopularLandmarks)
+}
+
+@section Scripts {
+        
+    <script src="~/pagescript/hotel/Detail.js"></script>
+    <script>
+                $(document).ready(function () {
+            $('.facilities').masonry({
+                itemSelector: '.facilities-list',
+                percentPosition: 'true',
+                fitWidth: true,
+            });
+
+            // Sticky Sidebars
+            stickyInit();
+
+        });
+        var selectedRoom = [];
+        var hd = new HotelDetail();
+        hd.start = '@Model.CheckInDate';
+        hd.end = '@Model.CheckOutDate';
+        hd.Nationality = '@Model.Nationality';
+        hd.DateRange = '@Model.DateRange';
+        hd.Room = '@Model.Room';
+        hd.Adult = '@Model.Adult';
+        hd.Child = '@Model.Child';
+        hd.init();
+    </script>
+}

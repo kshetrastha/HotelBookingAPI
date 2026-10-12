@@ -1,0 +1,129 @@
+﻿@using Application.Models.SuperAdmin.HotelRate.RatePlan
+@model ExtraBedDetailModel
+@inject IUtilitiesService utilitiesService
+
+@{
+    int i = 0;
+    int c = 0;
+    int m = 0;
+}
+
+
+<div class="row">
+    <form id="ExtraBedAddUpdateForm" method="post" class="form-horizontal" action="">
+        @Html.HiddenFor(x => x.StartDate)
+        @Html.HiddenFor(x => x.EndDate)
+        <input type="hidden" name="SelectedDays" id="SelectedDays">
+        @Html.HiddenFor(x => x.BeddingRoomTypeMatrixIdList)
+        <input type="hidden" name="Id" id="@Model.RatePlanId" value="@Model.RatePlanId">
+        @if (Model.MealTypeList.Any())
+        {
+            @if (Model.RateList.Any())
+            {
+                <div class="row m-0">
+                    <h3>Apply to bed type. </h3>
+                    @foreach (var bedding in Model.RateList)
+                    {
+                        <div class="form-group mt-2 col-md-3">
+                            <input type="checkbox" name="extrbed_@bedding.BeddingTypeName" id="extrabed_@bedding.BeddingRoomTypeMatrixId" class="material-inputs filled-in chk-col-light-blue extraBed-room-checkbox" )>
+                            <label class="form-check-label" for="extrabed_@bedding.BeddingRoomTypeMatrixId">@bedding.BeddingTypeName</label>
+                        </div>
+                    }
+                </div>
+            }
+            <div class="row">
+                @foreach (var item in Model.MealTypeList)
+                {
+                    <div class="col-md-6">
+                        <input type="hidden" name="EBConfig[@m].MealTypeId" id="@item.Id" value="@item.Id">
+                        <div class="row mt-4">
+                            <div class="col-md-6 mt-4">
+                                <strong>Extrabed Includes @Html.DisplayFor(x => item.Name) ? </strong>
+                            </div>
+
+                            <div class="col-md-6 mt-4">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="EBConfig[@m].IsIncluded" id="yes-@item.Id" value="true" data-mealtype-id="@item.Id" data-policy-name="@item.Name" autocomplete="off">
+                                    <label class="form-check-label" for="yes-@item.Id">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="EBConfig[@m].IsIncluded" id="no-@item.Id" value="false" data-mealtype-id="@item.Id" data-policy-name="@item.Name" autocomplete="off">
+                                    <label class="form-check-label" for="no-@item.Id">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    m += 1;
+                }
+            </div>
+
+            <div>
+                <hr /> <!-- Add a horizontal line as a gap between forms -->
+            </div>
+
+
+
+            <div class="row mt-4">
+                <div class="col-md-3 mt-4">
+                    <label>Adult Extra Change</label>
+                </div>
+                <div class="col-md-3">
+                    <label>Charge</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input class="form-control" type="text" name="EBConfig[@i].Charge" id="Charge" autocomplete="off" value="@Model.Charge">
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Markup</label>
+                    <div class="input-group">
+                        <input class="form-control currency-amount" type="text" name="EBConfig[@i].Markup" id="@Model.Markup" autocomplete="off" value="@Model.Markup">
+                        <div class="input-group-addon">
+                            @Html.DropDownList($"EBConfig[{i}].IsMarkupPercentage", new SelectList(utilitiesService.MarkupDropdown(), "Value", "Text"), new { @class = "form-select addon-dropdown" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @if (Model.ChildList != null && Model.ChildList.Any())
+            {
+                foreach (var childItem in Model.ChildList)
+                {
+                    <div class="row mt-2">
+                        <div class="col-md-3 mt-4">
+                            <div class="input-group">
+                                @Html.DisplayFor(x => childItem.Name)
+                            </div>
+                        </div>
+                        @await Html.PartialAsync("_partialChildExtraBedAddUpdate", new ExtraBedChildDetailModel() { counter = i, ChildEBId = @childItem.Id, childCounter = c })
+                    </div>
+                    c++;
+                }
+            }
+
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="d-flex justify-content-end col-sm-6">
+                    <button class="btn btn-info waves-effect m-2" type="button" onclick="clearExtraBedAddUpdateForm('@Model.RatePlanId')">
+                        Clear
+                    </button>
+                    @if (User.HasPermission(DefaultPermission.NameFor(DefaultActions.Update, DefaultResource.RateParameter)))
+                    {
+                        <button class="btn btn-info waves-effect m-2" type="button" id="submitExtraBedAddUpdateForm">
+                            Save Changes <div class="icon-arrow-top-right ml-15"></div>
+                        </button>
+                    }
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <h5 class="text-danger text-center"> Data not found, please contact admin.</h5>
+        }
+    </form>
+</div>

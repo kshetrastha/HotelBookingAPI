@@ -1,0 +1,63 @@
+﻿@using HotelBooking_Client.Enum
+@using HotelBooking_Client.Models.PrologueAPI
+@model Tp_HotelDetailsModel
+@{
+    // var popularLandmarks = Model.PopularLandmarks.Where(x => x.Type == (int)LandmarkEnum.PopularLandmark).ToList();
+    var minPrice = Model.LstRooms.Any() ? Model.LstRooms.Min(x => x.LstRoomDetails.Min(x => x.AverageNightlyRate)) : 0;
+}
+<section class="pt-30">
+    <div class="container">
+        <div class="row y-gap-30">
+
+            <div class="col-xl-8">
+                <div class="row y-gap-40">
+
+                    <div id="overview" class="col-12">
+                        <h3 class="text-22 fw-500 border-top-light">Overview</h3>
+                        <p class="text-dark-1 text-15 mt-10">
+                            @Html.Raw(Model.Description)
+                           
+                        </p>
+                    </div>
+
+                    
+                    @if (!string.IsNullOrWhiteSpace(Model.HotelMessage))
+                    {
+                        <div id="overview" class="col-12">
+                            <h3 class="text-22 fw-500 border-top-light">Important Notes</h3>
+                            <p class="text-dark-1 text-15 mt-20">
+                                @Html.Raw(Model.HotelMessage)
+                            </p>
+                        </div>
+                    }
+                    
+
+
+                </div>
+            </div>
+
+
+            <div class="col-xl-4">
+
+                <div class="ml-50 lg:ml-0">
+                    <div class="px-30 py-30 border-light rounded-4 shadow-4">
+                        <div class="d-flex items-center justify-between">
+                            @if (minPrice > 0)
+                            {
+                                <div class="">
+                                    <span class="text-20 fw-500">MYR @minPrice</span>
+                                    <span class="text-14 text-light-1 ml-5">nights</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="row y-gap-20 pt-30" id="searchDetailForm">
+                           
+                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

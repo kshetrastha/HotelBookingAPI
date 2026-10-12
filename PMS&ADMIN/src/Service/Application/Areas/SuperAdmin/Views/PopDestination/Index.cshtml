@@ -1,0 +1,65 @@
+﻿@using Application.Models.SuperAdmin.Destination.PopularDestination
+@model PopularDestinationPaginationModel
+
+@{
+    ViewData["Title"] = "Popular Destination";
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Tour</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard",new{Area="SuperAdmin"})">
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Popular Destination</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid" id="dataListContainer">
+    <form method="post" action="@Url.Action("Index","PopDestination")" id="dataListForm">
+        <div class="row">
+            @* <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="input-group">
+                                            <input type="text" asp-for="Keyword" class="form-control" placeholder="Search by name" />
+                                            <button type="button" id="btn-search" class="btn btn-success">
+                                                <i class="fa fa-search"></i>
+                                                Search
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> *@
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" id="dataListDiv">
+                        @await Html.PartialAsync("_partialPopDestinationList", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/pagescript/superadmin/popdestination/Index.js"></script>
+    <script>
+        $(document).ready(function () {
+            var pd = new PopDestination();
+            pd.init();
+        });
+    </script>
+}

@@ -1,0 +1,46 @@
+﻿@using Application.Models.SuperAdmin.TourGuide.TourModel
+@model TourCreateUpdateModel
+
+<div id="openUpdateModel" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myModalLabel">
+                    Edit
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form method="post" asp-action="Edit" asp-controller="Tour" asp-area="SuperAdmin" class="form-horizontal form-material" id="updateTourForm" enctype="multipart/form-data">
+                    <input hidden asp-for="Id" />
+                    <input hidden asp-for="FileMappingId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Title" class="form-control" placeholder="Title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="text" asp-for="Description" class="form-control" placeholder="Description" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="col-md-12 mb-3">
+                            <input type="file" asp-for="FormImages" class="form-control" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info waves-effect" id="updateTourBtn">Save</button>
+                <button type="button" class="btn btn-default waves-effect" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
