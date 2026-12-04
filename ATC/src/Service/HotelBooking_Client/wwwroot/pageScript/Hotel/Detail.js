@@ -308,6 +308,8 @@ var HotelDetail = function () {
         $('#DateRange').daterangepicker({
             startDate: moment(me.start),
             endDate: moment(me.end),
+            minDate: moment(),
+            maxDate: moment().add(365, 'days'),
             opens: 'left'
         });
         changeDateDetails();

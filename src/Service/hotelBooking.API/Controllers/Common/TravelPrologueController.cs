@@ -1,8 +1,9 @@
-using hotelBooking.Application.Features.TravelPrologue.Command;
+﻿using hotelBooking.Application.Features.TravelPrologue.Command;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetCities;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetHotelDetailByHotelId;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetHotelList;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetRoomRates;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace hotelBooking.API.Controllers.Common
@@ -44,11 +45,13 @@ namespace hotelBooking.API.Controllers.Common
             return Ok(await Mediator.Send(command));
         }
 
+        [Authorize]
         [HttpPost("SyncCity")]
         public async Task<IActionResult> SyncCity([FromBody] SyncCityCommand command)
         {
             return Ok(await Mediator.Send(command));
         }
+        [Authorize]
         [HttpPost("SyncHotelDetails")]
         public async Task<IActionResult> SyncHotelDetails()
         {

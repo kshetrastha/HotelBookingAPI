@@ -17,6 +17,9 @@
         public bool ThirdParty { get; set; } = false;
         public string Currency { get; set; }
         public bool IsChariot { get; set; }
+        // Travel Affiliate: Amount is the stored "starting from" price; live rates come from the detail page
+        public bool IsIndicativePrice { get; set; }
+        public bool PriceAvailable { get; set; } = true;
 
     }
 }

@@ -42,6 +42,8 @@ namespace hotelBooking.Application.Contracts.Persistence.Region
         Task UpdateCity(City entity);
         Task AddCity(City entity);
         Task<City?> getCityByName(string CityName);
+        /// <summary>Travel Prologue city ids (City.TravelAffiliatesId) of the cities with this name.</summary>
+        Task<List<int>> GetTravelAffiliateCityIds(string cityName);
         Task<ResponseModel<string>> EnableDisableTravelPrologueCountry(EnableCountryForTpCommand command);
     }
 }

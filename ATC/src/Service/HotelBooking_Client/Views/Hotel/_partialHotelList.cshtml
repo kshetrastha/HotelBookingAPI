@@ -58,17 +58,20 @@
                         <div class="text-14 lh-15 mt-20">
                             <div class="fw-500"></div>
 
-                            @if (!string.IsNullOrWhiteSpace(hotel.Description.ExtractTextFromHtml()))
+                            @{
+                                var plainDescription = hotel.Description?.ExtractTextFromHtml() ?? string.Empty;
+                            }
+                            @if (plainDescription.Length > 300)
                             {
                                 <div class="text-light-1">
-                                    @hotel.Description.ExtractTextFromHtml().Substring(0, 300)...
+                                    @plainDescription.Substring(0, 300)...
                                     <a href="@detailUrl" target="_blank" class="text-14 text-blue-1 underline">Read more</a>
                                 </div>
                             }
-                            else
+                            else if (!string.IsNullOrWhiteSpace(plainDescription))
                             {
                                 <div class="text-light-1">
-                                    @hotel.Description.ExtractTextFromHtml()
+                                    @plainDescription
                                 </div>
                             }
 
@@ -97,6 +100,14 @@
                         </div>
 
                         <div class="">
+                            @if (hotel.ThirdParty && !hotel.PriceAvailable)
+                            {
+                                @* Travel Affiliate hotel without a stored price: rates are only known after checking availability *@
+                                <div class="text-14 text-light-1 mt-50 md:mt-20">Rates for your dates</div>
+                                <div class="text-16 lh-12 fw-500 mt-5">Check availability</div>
+                            }
+                            else
+                            {
                             <div class="text-14 text-light-1 mt-50 md:mt-20">Starting from</div>
                             @if (hotel.ThirdParty)
                             {
@@ -154,10 +165,15 @@
                                 <div class="text-22 lh-12 fw-600 mt-5"> @hotel.Currency @hotel.Amount </div>
                             }
                             <div class="text-14 text-light-1 mt-5"> per Night</div>
+                            @if (hotel.IsIndicativePrice)
+                            {
+                                <div class="text-12 text-light-1 mt-5">Indicative price, live rates on the next step</div>
+                            }
+                            }
 
 
                             <a href="@detailUrl" target="_blank" class="button -md -dark-1 bg-blue-1 text-white mt-24">
-                                See Availability <div class="icon-arrow-top-right ml-15"></div>
+                                @(hotel.IsIndicativePrice ? "Check Availability" : "See Availability") <div class="icon-arrow-top-right ml-15"></div>
                             </a>
 
                         </div>
@@ -170,5 +186,9 @@
 }
 else
 {
+   @if (!string.IsNullOrWhiteSpace(Model?.SearchMessage))
+   {
+       <div class="col-12"><div class="text-15 text-red-1 py-20">@Model.SearchMessage</div></div>
+   }
    <input type="hidden" id="endOfData" value="true" /> 
 }

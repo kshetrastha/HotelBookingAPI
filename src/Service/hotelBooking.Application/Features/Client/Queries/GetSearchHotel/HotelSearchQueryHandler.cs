@@ -1,4 +1,5 @@
-﻿using hotelBooking.Application.Common.AppSession;
+﻿using hotelBooking.Application.Common.Helper;
+using hotelBooking.Application.Common.AppSession;
 using hotelBooking.Application.Common.Caching;
 using hotelBooking.Application.Common.Model;
 using hotelBooking.Application.Contracts.Persistence.Base;
@@ -6,7 +7,11 @@ using hotelBooking.Application.Contracts.Persistence.Forex;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetHotelList;
 using hotelBooking.Domain.Entities.Client.DataTransferObjects;
 using hotelBooking.Shared.ResponseMessage;
+using hotelBooking.Application.Contracts.Persistence.TravelPrologues;
+using hotelBooking.Shared.ConfigurationModels;
+using hotelBooking.Shared.TravelPrologueModel;
 using MediatR;
+using Microsoft.Extensions.Options;
 
 namespace hotelBooking.Application.Features.Client.Queries.GetSearchHotel;
 
@@ -35,19 +40,34 @@ public class HotelSearchQueryHandler : IRequestHandler<HotelSearchQuery, Respons
     private readonly IMediator _mediator;
     private readonly ICacheService _cache;
     private readonly IRequestCurrencyService _currency;
+    private readonly ITravelAffiliateHotelDetailRepository _travelAffiliateHotels;
+    private readonly TravelAffiliateSyncSettings _syncSettings;
 
-    public HotelSearchQueryHandler(IRepositoryManager repository, ICurrentUser currentUser, IMediator mediator, ICacheService cache, IRequestCurrencyService currency)
+    public HotelSearchQueryHandler(IRepositoryManager repository, ICurrentUser currentUser, IMediator mediator, ICacheService cache, IRequestCurrencyService currency,
+        ITravelAffiliateHotelDetailRepository travelAffiliateHotels, IOptions<TravelPrologueSettings> travelPrologueSettings)
     {
         _repository = repository;
         _currentUser = currentUser;
         _mediator = mediator;
         _cache = cache;
         _currency = currency;
+        _travelAffiliateHotels = travelAffiliateHotels;
+        _syncSettings = travelPrologueSettings.Value.Sync ?? new TravelAffiliateSyncSettings();
     }
 
     public async Task<ResponseModel<SearchHotelPaginatedDto>> Handle(HotelSearchQuery request, CancellationToken cancellationToken)
     {
         #region preperation
+        var dateError = SearchDateRules.Validate(request.CheckInDate, request.CheckOutDate, _syncSettings.MaxSearchDaysAhead);
+        if (dateError != null)
+        {
+            return new ResponseModel<SearchHotelPaginatedDto>
+            {
+                Succeeded = false,
+                Message = dateError,
+                Data = new SearchHotelPaginatedDto { DataList = new List<SearchDetailDto>() }
+            };
+        }
         var result = new SearchHotelPaginatedDto();
         result.DataList ??= new List<SearchDetailDto>();
         requestId = request.RequestId;
@@ -132,13 +152,17 @@ public class HotelSearchQueryHandler : IRequestHandler<HotelSearchQuery, Respons
                 )
             {
                 TPStarted = true;
-                var tpHotels = new List<SearchDetailDto>();
 
                 if (!string.IsNullOrWhiteSpace(request.City))
                 {
-                    tpHotels = await GetTravelAffiliateHotelsAsync(request, false);
+                    // listed from the hotels / prices stored by the Travel Affiliate sync: no live call here.
+                    // Live rooms and rates are fetched on the detail page (check availability).
+                    var tpHotels = await GetStoredTravelAffiliateHotelsAsync(request);
                     result.DataList.AddRange(tpHotels);
-
+                }
+                else
+                {
+                    TravelPrologueExhausted = true;
                 }
             }
         }
@@ -175,6 +199,82 @@ public class HotelSearchQueryHandler : IRequestHandler<HotelSearchQuery, Respons
             Message = MessageConstants.Fetched
         };
     }
+
+    #region Travel Affiliate hotels from the synced tables
+    private async Task<List<SearchDetailDto>> GetStoredTravelAffiliateHotelsAsync(HotelSearchQuery request)
+    {
+        var tpCityIds = await _repository.regionRepository.GetTravelAffiliateCityIds(request.City!);
+        if (tpCityIds.Count == 0)
+        {
+            TravelPrologueExhausted = true;
+            return new List<SearchDetailDto>();
+        }
+
+        // ATC and Chariot hotels are listed by their own suppliers
+        var internalHotels = await _repository.hotelSupplierSettingsRepository.GetALlSupplierInternalHotel();
+        var exclude = internalHotels
+            .Where(x => x.IsActive && (x.SupplierName.ToUpper() == AtcSupplier || x.SupplierName.ToUpper() == ChariotSupplier))
+            .SelectMany(x => x.InternalHotels ?? new List<Domain.Entities.TravelPrologue.InternalHotels>())
+            .Select(x => x.TpHotelId)
+            .Where(x => !string.IsNullOrEmpty(x))
+            .Distinct()
+            .ToList();
+
+        var take = Math.Max(0, PageSize - DataCount);
+        var page = await _travelAffiliateHotels.SearchByCity(tpCityIds, exclude, _syncSettings.ListHotelsWithoutPrice, TravelAffiliateCount, take);
+
+        var nights = Math.Max(1, request.CheckOutDate.DayNumber - request.CheckInDate.DayNumber);
+        var rooms = Math.Max(1, request.PAX?.Count ?? request.Room);
+        var hotelList = new List<SearchDetailDto>();
+        foreach (var hotel in page.Hotels)
+        {
+            var priceAvailable = hotel.MinPrice.HasValue && hotel.MinPrice > 0;
+            // stored price is per night for one room (2 adults); scale it to the searched stay as a "starting from" estimate
+            var amount = priceAvailable
+                ? await _currency.ConvertToCurrent(hotel.PriceCurrency ?? "SGD", hotel.MinPrice!.Value * nights * rooms)
+                : 0;
+            double.TryParse(hotel.StarRating, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var star);
+
+            hotelList.Add(new SearchDetailDto
+            {
+                TpHotelId = hotel.TpHotelId,
+                ThirdParty = true,
+                IsChariot = false,
+                Name = hotel.HotelName,
+                CityName = hotel.CityName,
+                CountryName = hotel.CountryName,
+                Description = hotel.Description,
+                Star = (int)Math.Round(star),
+                FileURL = FirstImage(hotel.ImagesJson),
+                Facilities = new List<FacilitiesSearchDto>(),
+                Amount = (double)amount,
+                Currency = _currency.Current.Currency,
+                IsIndicativePrice = true,
+                PriceAvailable = priceAvailable
+            });
+        }
+
+        TravelAffiliateCount += hotelList.Count;
+        DataCount += hotelList.Count;
+        TotalCount += page.Total;
+        TravelPrologueExhausted = TravelAffiliateCount >= page.Total;
+        return hotelList;
+    }
+
+    private static string FirstImage(string? imagesJson)
+    {
+        if (string.IsNullOrWhiteSpace(imagesJson)) return string.Empty;
+        try
+        {
+            var images = System.Text.Json.JsonSerializer.Deserialize<List<TravelPrologueHotelImage>>(imagesJson);
+            return images?.FirstOrDefault(i => !string.IsNullOrWhiteSpace(i.URL))?.URL ?? string.Empty;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return string.Empty;
+        }
+    }
+    #endregion
 
     #region API call and transformation logic for travel affiliate hotels
     private async Task<List<SearchDetailDto>> GetTravelAffiliateHotelsAsync(HotelSearchQuery request, bool IsChariot)

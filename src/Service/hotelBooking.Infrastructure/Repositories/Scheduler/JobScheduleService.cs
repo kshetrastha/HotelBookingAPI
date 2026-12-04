@@ -1,4 +1,5 @@
-﻿using hotelBooking.Application.Features.Scheduler;
+﻿using hotelBooking.Application.Contracts.Infrastructure.TravelPrologue;
+using hotelBooking.Application.Features.Scheduler;
 using hotelBooking.Infrastructure.Scheduler.Jobs;
 using Quartz;
 
@@ -19,10 +20,11 @@ namespace hotelBooking.Infrastructure.Repositories.Scheduler
             await scheduler.TriggerJob(new JobKey(nameof(UpdateViewJob)));
         }
 
-        public async Task TriggerHotelDetailSync()
+        public async Task TriggerTravelAffiliateSync(Guid runId)
         {
             IScheduler scheduler = await _factory.GetScheduler();
-            await scheduler.TriggerJob(new JobKey(nameof(TravelAffiliateHotelDetailJob)));
+            await scheduler.TriggerJob(new JobKey(TravelAffiliateSyncJobKeys.FullSync),
+                new JobDataMap { { TravelAffiliateSyncJob.RunIdKey, runId.ToString() } });
         }
 
         public async Task TriggerJob(string jobKey)

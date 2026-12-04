@@ -34,6 +34,8 @@ namespace HotelBooking_Client.Models.Hotel
         public List<FacilitiesSearchModel> Facilities { get; set; }
         public List<PopularLandmarkSearchModel> PopularLandmarks { get; set; }
         public List<TravelPrologueRoomGroup> LstRooms { get; set; } = new();
+        // Travel Affiliate: set when the live availability check returned no rooms
+        public string? AvailabilityMessage { get; set; }
         public List<ExternalHotelSurcharge> ExternalSurcharges { get; set; }
 
     }

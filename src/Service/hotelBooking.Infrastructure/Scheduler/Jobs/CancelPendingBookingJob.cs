@@ -29,10 +29,14 @@ namespace hotelBooking.Infrastructure.Scheduler.Jobs
             if (bookingSource == CregisBookingSource.TpHotel.ToString())
             {
                 var order = _repositoryManager.bookingOrderRepository.FindById(BookingOrderId);
-                if (order != null && (order.BookingStatus != (int)PaymentStatusEnum.Deposited || order.BookingStatus != (int)PaymentStatusEnum.Paid))
+                // only orders still on hold whose payment never arrived; paid / deposited / confirmed orders are left alone
+                if (order != null
+                    && order.BookingStatus == (int)TravelAffiliateBookingStatus.Hold
+                    && order.PaymentStatus != (int)PaymentStatusEnum.Paid
+                    && order.PaymentStatus != (int)PaymentStatusEnum.Deposited)
                 {
                     order.PaymentStatus = (int)PaymentStatusEnum.Failed;
-                    order.BookingStatus = (int)BookingStatusEnum.Canceled;
+                    order.BookingStatus = (int)TravelAffiliateBookingStatus.Canceled;
                     order.PaymentResponse = "booking Canceled as payment was not received till threshold limit";
                     await _repositoryManager.bookingOrderRepository.UpdateAsync(order);
                 }
@@ -41,7 +45,10 @@ namespace hotelBooking.Infrastructure.Scheduler.Jobs
             {
                 var data = _repositoryManager.bookingDetailRepository.FindByCondition(x => x.BookingNumber == bookingId, true)
                           .FirstOrDefault();
-                if (data != null)
+                if (data != null
+                    && data.BookingStatus == BookingStatusEnum.Hold
+                    && data.PaymentStatus != PaymentStatusEnum.Paid
+                    && data.PaymentStatus != PaymentStatusEnum.Deposited)
                 {
                     data.PaymentStatus = Shared.Enumerations.BookingEnumerations.PaymentStatusEnum.Failed;
                     data.BookingStatus = Shared.Enumerations.BookingEnumerations.BookingStatusEnum.Canceled;

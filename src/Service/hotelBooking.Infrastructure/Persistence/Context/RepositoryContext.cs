@@ -238,6 +238,9 @@ string, IdentityUserClaim<string>, IdentityUserRole<string>, IdentityUserLogin<s
         public DbSet<InternalHotels> InternalHotels => Set<InternalHotels>();
         public DbSet<TravelAffiliateHotels> TravelAffiliateHotels => Set<TravelAffiliateHotels>();
         public DbSet<TravelAffiliateHotelDetails> TravelAffiliateHotelDetails => Set<TravelAffiliateHotelDetails>();
+        public DbSet<TravelAffiliateHotelRoomPrice> TravelAffiliateHotelRoomPrices => Set<TravelAffiliateHotelRoomPrice>();
+        public DbSet<TravelAffiliateSyncRun> TravelAffiliateSyncRuns => Set<TravelAffiliateSyncRun>();
+        public DbSet<TravelAffiliateSyncRunItem> TravelAffiliateSyncRunItems => Set<TravelAffiliateSyncRunItem>();
         #endregion
 
         #region Cregis 
@@ -268,6 +271,33 @@ string, IdentityUserClaim<string>, IdentityUserRole<string>, IdentityUserLogin<s
             int result = await base.SaveChangesAsync(cancellationToken);
             await HandleAuditingAfterSaveChangesAsync(auditEntries, cancellationToken);
             return result;
+        }
+
+        /// <summary>
+        /// Saves without writing AuditTrail rows. Used by bulk scheduler jobs (Travel Affiliate sync),
+        /// where auditing every hotel row would double the writes and flood the audit table.
+        /// Created/Modified stamps are still applied.
+        /// </summary>
+        public Task<int> SaveChangesWithoutAuditAsync(CancellationToken cancellationToken = default)
+        {
+            var userId = _currentUser.GetUserId();
+            foreach (var entry in ChangeTracker.Entries<EntityBase>())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    entry.Entity.CreatedDate = DateTime.UtcNow;
+                    entry.Entity.CreatedBy = userId;
+                    entry.Entity.TenantId ??= _appClientContext.Client;
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    entry.Property(x => x.CreatedDate).IsModified = false;
+                    entry.Property(x => x.CreatedBy).IsModified = false;
+                    entry.Entity.ModifiedDate = DateTime.UtcNow;
+                    entry.Entity.ModifiedBy = userId;
+                }
+            }
+            return base.SaveChangesAsync(cancellationToken);
         }
 
         private List<AuditTrail> HandleAuditingBeforeSaveChanges(Guid userId)

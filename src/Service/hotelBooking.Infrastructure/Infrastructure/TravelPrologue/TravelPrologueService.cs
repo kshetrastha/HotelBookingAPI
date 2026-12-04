@@ -1,4 +1,4 @@
-using hotelBooking.Application.Common.Model;
+﻿using hotelBooking.Application.Common.Model;
 using hotelBooking.Application.Contracts.Infrastructure.TravelPrologue;
 using hotelBooking.Application.Contracts.Persistence.Base;
 using hotelBooking.Application.Contracts.Persistence.Forex;
@@ -274,7 +274,7 @@ namespace hotelBooking.Infrastructure.Infrastructure.TravelPrologue
                 var settings = await GetBaseSetting(IsChariot: ischariot);
                 var request = bookingOrder.SelectedRoomJson;
                 var requestData = Newtonsoft.Json.JsonConvert.DeserializeObject<BookHotelRequestModel>(request);
-                var response = await PostJsonAsync(_settings.Endpoints.Book, requestData);
+                var response = await PostJsonAsync(settings.BaseUrl + _settings.Endpoints.Book, requestData);
                 //string response = @"{""UpdatePurchasedProductDetailsRequest"":null,""UniqueTxnId"":""2026033104520908"",""Amount"":""360"",""CustomerName"":""Chancellor"",""CustomerEmail"":""turec@mailinator.com"",""BookingStatus"":""On Request"",""IsPendingProviderConfirmation"":false,""BookingId"":""4d55a45d-1978-48b1-824c-d60faedd632b"",""Currency"":""SGD"",""ErrorMsg"":null,""ProductType"":""hotel"",""BookingRef"":""ETRAON26033100042312323"",""CustomerBookingRef"":""2026033104520908"",""AgentBookingRef"":null,""MainagentBookingRef"":""ETRAON2603310004"",""ProductBookingId"":""11432"",""ObjActivitySearch"":null,""Status"":false,""IsPayLink"":false,""PaymentId"":""00000000-0000-0000-0000-000000000000"",""PaymentType"":null,""CardNumber"":null,""ExpiryDate"":null,""CreditCardUrl"":"""",""TransactionID"":null,""SourceApplication"":""B2B"",""PNRNumber"":null,""IsPromotion"":false,""AgentID"":0,""paymenttypemsg"":""CreditLimit"",""CreditBalances"":[{""Type"":""Own"",""BalanceAmount"":2547.72,""Currency"":""SGD""}],""TransPK"":0,""Provider"":""hpn"",""CancellationPolicy"":""Amount penalty of $75 charge applies if changes or cancellations are made on or after 07 Apr 2026 00:00.<br />1 night charge applies if changes or cancellations are made on or after 11 Apr 2026 00:00.<br />No show, 1 night penalty applies.<br /><br />The cancellation date and time is based on hotel local time. Please consider local time difference and allow extra time where applicable. Early Check out will be charged for the total length of stay as originally reserved."",""ImportantInformation"":""<p>PROMO / REMARKS. - UAT Agent Account , Wholesale w/BF 24-26.<br /></p><p><strong>HOTEL MESSAGE.</strong> <p>Hotel message BY SAMA Agent - 2027</p></p>"",""AdditionalInformation"":""Additional Information: - Late Check-in: If late arrival is expected please inform the booking office as some hotels have limited reception services after 21:00 hours. Failing to inform the hotel of a late arrival can result in the space being released. - Requests: Specific room types, smoking preferences and bedding types cannot be guaranteed and are subject to availability at the time of check-in. It is always guaranteed that the room provided by the hotel will accommodate the number of guests booked. - Hotel Charges: Additional hotel services, resort fees and city taxes must be paid to the hotel directly. We are not responsible for hidden hotel fees and have no control over their implementation. - Early Check-out: Any early check-out is liable to full charges. In the event of an early check-out please obtain an early check-out slip from the hotel."",""SupplierConfirmationRemarks"":null}";
                 BookingResponse? bookingResponseWithSettings = JsonSerializer.Deserialize<BookingResponse>(response, new JsonSerializerOptions
                 {
@@ -538,26 +538,22 @@ namespace hotelBooking.Infrastructure.Infrastructure.TravelPrologue
 
         private async Task<TravelAffiliateSettingModel> GetBaseSetting(bool IsChariot)
         {
-            var internalHotels = _repositoryManager.hotelSupplierSettingsRepository
-      .FindByCondition(a => a.IsActive && !a.IsDeleted, false);
+            var suppliers = _repositoryManager.hotelSupplierSettingsRepository
+                .FindByCondition(a => a.IsActive && !a.IsDeleted, false).ToList();
+            var supplier = suppliers.FirstOrDefault(a => a.SupplierName.ToUpper() == (IsChariot ? ChariotSupplier : TravelAffiliate));
 
-            if (IsChariot)
+            // fall back to appsettings (TravelPrologueSettings) when the supplier setting is missing or blank;
+            // never use the URL as the key
+            var baseUrl = string.IsNullOrWhiteSpace(supplier?.ApiEndpoint) ? _settings.BaseUrl : supplier!.ApiEndpoint;
+            var key = string.IsNullOrWhiteSpace(supplier?.ApiKey) ? _settings.Token : supplier!.ApiKey;
+            baseUrl = baseUrl.Trim();
+            if (!baseUrl.EndsWith('/')) baseUrl += "/";
+
+            return await Task.FromResult(new TravelAffiliateSettingModel
             {
-                var chariot = internalHotels.FirstOrDefault(a => a.SupplierName == ChariotSupplier);
-                return new TravelAffiliateSettingModel
-                {
-                    BaseUrl = chariot?.ApiEndpoint ?? _settings.BaseUrl,
-                    Key = chariot?.ApiKey ?? _settings.BaseUrl,
-                };
-            }
-
-            var TravelPrologue = internalHotels.FirstOrDefault(a => a.SupplierName == TravelAffiliate);
-            return new TravelAffiliateSettingModel
-            {
-                BaseUrl = TravelPrologue?.ApiEndpoint ?? _settings.BaseUrl,
-                Key = TravelPrologue?.ApiKey ?? _settings.BaseUrl,
-            };
-
+                BaseUrl = baseUrl,
+                Key = key.Trim(),
+            });
         }
 
         private async Task ScheduleCancelJobAsync(Guid bookingId)

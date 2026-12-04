@@ -8,7 +8,8 @@
             opens: 'left',
             startDate: moment(),
             endDate: moment().add(1, 'days'),
-            minDate: moment()
+            minDate: moment(),
+            maxDate: moment().add(365, 'days')
         });
         $('#country').on('change click', function () {
             if ($('#country').val() == null) {

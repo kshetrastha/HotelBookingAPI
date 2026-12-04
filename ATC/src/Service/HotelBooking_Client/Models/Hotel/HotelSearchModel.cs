@@ -4,6 +4,8 @@ namespace HotelBooking_Client.Models.Hotel
 {
     public class HotelSearchModel 
     {
+        // message from the API when the search was rejected (e.g. check-in more than a year ahead)
+        public string? SearchMessage { get; set; }
         public void InitializeDate()
         {
             if (string.IsNullOrWhiteSpace(DateRange))

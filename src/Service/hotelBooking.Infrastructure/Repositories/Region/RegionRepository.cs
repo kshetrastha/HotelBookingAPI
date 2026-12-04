@@ -477,6 +477,18 @@ namespace hotelBooking.Infrastructure.Repositories.Region
         {
             return await _repositoryContext.City.FirstOrDefaultAsync(a => a.CityName.ToLower() == CityName.ToLower());
         }
+        public async Task<List<int>> GetTravelAffiliateCityIds(string cityName)
+        {
+            var name = (cityName ?? string.Empty).Trim();
+            if (name.Length == 0) return new List<int>();
+            // the search box can send "City, Country"
+            var cityOnly = name.Split(',')[0].Trim();
+            return await _repositoryContext.City.AsNoTracking()
+                .Where(a => (a.CityName == name || a.CityName == cityOnly) && a.TravelAffiliatesId != null && a.TravelAffiliatesId > 0)
+                .Select(a => a.TravelAffiliatesId!.Value)
+                .Distinct()
+                .ToListAsync();
+        }
         public async Task<ResponseModel<string>> EnableDisableTravelPrologueCountry(EnableCountryForTpCommand command)
         {
             if(command.IsAllCountry)
@@ -503,9 +515,7 @@ namespace hotelBooking.Infrastructure.Repositories.Region
                
             await _repositoryContext.SaveChangesAsync();
 
-            var scheduler = await _schedulerFactory.GetScheduler();
-
-            await scheduler.TriggerJob(new JobKey("TravelAffiliateHotelSearchJob"));
+            // the sync for newly enabled countries is queued by EnableCountryForTpCommandHandler
             return new ResponseModel<string>()
             {
                 Succeeded= true,

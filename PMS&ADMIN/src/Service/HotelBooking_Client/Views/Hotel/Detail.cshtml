@@ -510,7 +510,14 @@
 
                             <div class="roomGrid__grid">
                                 <div class="room-wrapper-grid">
-                                    Price not found for @Model.Adult Adult and @Model.Child Child
+                                    @if (!string.IsNullOrWhiteSpace(Model.AvailabilityMessage))
+                                    {
+                                        @Model.AvailabilityMessage
+                                    }
+                                    else
+                                    {
+                                        <text>Price not found for @Model.Adult Adult and @Model.Child Child</text>
+                                    }
                                 </div>
                             </div>
                         }

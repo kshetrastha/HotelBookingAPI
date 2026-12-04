@@ -1,0 +1,149 @@
+@using Application.Models.SuperAdmin.GlobalSetting.TravelAffiliateSync
+@model TravelAffiliateSyncIndexModel
+@{
+    ViewData["Title"] = "Travel Affiliate Sync";
+}
+<div class="row page-titles">
+    <div class="col-md-8 col-12 align-self-center">
+        <h3 class="text-themecolor mb-0">Travel Affiliate Sync</h3>
+        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+            <li class="breadcrumb-item"><a href="javascript:void(0)">Home</a></li>
+            <li class="breadcrumb-item active">Travel Affiliate Sync</li>
+        </ol>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Start a sync</h4>
+                    <p class="text-muted mb-3">
+                        Fetches cities, hotels, hotel content and the cheapest price per room type from Travel Prologue and stores them.
+                        Search lists hotels from this stored data; rooms and live rates are fetched when a customer checks availability.
+                        Scheduled runs: full sync nightly, price sync daily (TravelPrologueSettings:Sync in the API settings).
+                    </p>
+                    <form id="startSyncForm">
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-label">Scope</label>
+                                <select class="form-select" name="Scope" id="syncScope">
+                                    <option value="All">All Travel Affiliate countries</option>
+                                    <option value="Country">Selected countries</option>
+                                </select>
+                            </div>
+                            <div class="col-md-5" id="syncCountryGroup" style="display:none">
+                                <label class="form-label">Countries</label>
+                                <select class="form-select" name="CountryIds" id="syncCountryIds" multiple="multiple" style="width:100%">
+                                    @foreach (var c in Model.Countries)
+                                    {
+                                        <option value="@c.Id">@c.Text</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label d-block">Steps</label>
+                                @foreach (var step in new[] { "Cities", "HotelList", "Content", "Price" })
+                                {
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" name="Steps" value="@step" id="step_@step" checked />
+                                        <label class="form-check-label" for="step_@step">@(step == "HotelList" ? "Hotel list" : step)</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-info" id="startSyncButton">Start sync</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <h4 class="card-title mb-0 me-auto">Sync runs</h4>
+                        <select class="form-select form-select-sm w-auto me-2" id="runStatusFilter">
+                            <option value="">All statuses</option>
+                            <option>Queued</option>
+                            <option>Running</option>
+                            <option>Success</option>
+                            <option>PartialSuccess</option>
+                            <option>Failed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <select class="form-select form-select-sm w-auto me-2" id="runTriggerFilter">
+                            <option value="">Cron and manual</option>
+                            <option>Cron</option>
+                            <option>Manual</option>
+                        </select>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="refreshRuns">Refresh</button>
+                    </div>
+                    <div id="runListDiv">
+                        @await Html.PartialAsync("_partialRunList", Model.Runs)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var currentPage = 1;
+            if ($.fn.select2) {
+                $('#syncCountryIds').select2({ placeholder: 'Select countries' });
+            }
+            $('#syncScope').on('change', function () {
+                $('#syncCountryGroup').toggle($(this).val() === 'Country');
+            });
+
+            function loadRuns(page) {
+                currentPage = page || currentPage;
+                $.get('/SuperAdmin/TravelAffiliateSync/Runs', {
+                    PageNumber: currentPage,
+                    PageSize: 20,
+                    Status: $('#runStatusFilter').val(),
+                    TriggerSource: $('#runTriggerFilter').val()
+                }, function (html) {
+                    $('#runListDiv').html(html);
+                });
+            }
+
+            $('#refreshRuns').on('click', function () { loadRuns(); });
+            $('#runStatusFilter, #runTriggerFilter').on('change', function () { loadRuns(1); });
+            $('#runListDiv').on('click', '.run-page', function (e) {
+                e.preventDefault();
+                loadRuns(parseInt($(this).data('page'), 10));
+            });
+
+            // keep the list fresh while a run is queued or running
+            setInterval(function () {
+                if ($('#runListDiv [data-active-run="true"]').length > 0) { loadRuns(); }
+            }, 10000);
+
+            $('#startSyncButton').on('click', function () {
+                if ($('input[name="Steps"]:checked').length === 0) {
+                    showTopBarMessage('error', 'Select at least one step.');
+                    return;
+                }
+                var btn = $(this).prop('disabled', true);
+                $.ajax({
+                    url: '/SuperAdmin/TravelAffiliateSync/Start',
+                    type: 'POST',
+                    data: $('#startSyncForm').serialize(),
+                    dataType: 'json',
+                    success: function (data) {
+                        showTopBarMessage(data.iconType || (data.succeeded ? 'success' : 'error'), data.message);
+                        loadRuns(1);
+                    },
+                    error: function () { showTopBarMessage('error', 'Could not start the sync.'); },
+                    complete: function () { btn.prop('disabled', false); }
+                });
+            });
+        });
+    </script>
+}

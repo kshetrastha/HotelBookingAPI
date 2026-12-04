@@ -6891,6 +6891,9 @@ namespace hotelBooking.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("ContentSyncedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("CountryId")
                         .HasColumnType("int");
 
@@ -6934,6 +6937,9 @@ namespace hotelBooking.API.Migrations
                     b.Property<decimal?>("MinPrice")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("MinPriceRoomName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("ModifiedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -6942,6 +6948,9 @@ namespace hotelBooking.API.Migrations
 
                     b.Property<string>("PostalCode")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PriceAdults")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("PriceCheckIn")
                         .HasColumnType("datetime2");
@@ -6955,6 +6964,9 @@ namespace hotelBooking.API.Migrations
                     b.Property<string>("PriceInfoJson")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("PriceSyncedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("RawContentJson")
                         .HasColumnType("nvarchar(max)");
 
@@ -6964,16 +6976,100 @@ namespace hotelBooking.API.Migrations
                     b.Property<int?>("TPCityId")
                         .HasColumnType("int");
 
+                    b.Property<string>("TPCountryCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Telephone")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("TenantId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("TpHotelId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("TpHotelId");
+
+                    b.HasIndex("TPCityId", "MinPrice");
+
                     b.ToTable("TravelAffiliateHotelDetails", "Prologue");
+                });
+
+            modelBuilder.Entity("hotelBooking.Domain.Entities.TravelPrologue.TravelAffiliateHotelRoomPrice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Adults")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CheckIn")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("CheckOut")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Currency")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime?>("FreeCancellationDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsBreakfastIncluded")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OnRequest")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("RateCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RatePlanCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("RoomId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("RoomName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoomType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoomTypeCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Rooms")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SyncRunId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("SyncedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TpHotelId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TpHotelId");
+
+                    b.ToTable("TravelAffiliateHotelRoomPrices", "Prologue");
                 });
 
             modelBuilder.Entity("hotelBooking.Domain.Entities.TravelPrologue.TravelAffiliateHotels", b =>
@@ -7014,6 +7110,12 @@ namespace hotelBooking.API.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<DateTime?>("LastSeenAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("LastSyncRunId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("ModifiedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -7023,16 +7125,227 @@ namespace hotelBooking.API.Migrations
                     b.Property<int?>("TPCityId")
                         .HasColumnType("int");
 
+                    b.Property<string>("TPCountryCode")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("TenantId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("TpHotelId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("TPCityId");
+
+                    b.HasIndex("TpHotelId");
+
                     b.ToTable("TravelAffiliateHotels", "Prologue");
+                });
+
+            modelBuilder.Entity("hotelBooking.Domain.Entities.TravelPrologue.TravelAffiliateSyncRun", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ApiCalls")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ApiFailures")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CitiesAdded")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CitiesFailed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CitiesFetched")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CitiesUpdated")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentFailed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentSaved")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CountriesProcessed")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CountryCodes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CountryIds")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CurrentStep")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<long?>("DurationMs")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("ErrorCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ErrorSummary")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FireInstanceId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("HotelsDeactivated")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HotelsFetched")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HotelsInserted")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HotelsPriced")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HotelsUpdated")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HotelsWithoutRates")
+                        .HasColumnType("int");
+
+                    b.Property<string>("JobName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("MachineName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("PriceRowsSaved")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PricesFailed")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProgressMessage")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("QueuedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime?>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Steps")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("TPCityId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TriggerSource")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("TriggeredBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TriggeredByName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StartedAt");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("TravelAffiliateSyncRun", "Prologue");
+                });
+
+            modelBuilder.Entity("hotelBooking.Domain.Entities.TravelPrologue.TravelAffiliateSyncRunItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("CityName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("CountryCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DurationMs")
+                        .HasColumnType("int");
+
+                    b.Property<string>("HotelName")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int?>("HttpStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Step")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("SyncRunId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("TPCityId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TpHotelId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("TpHotelId");
+
+                    b.HasIndex("SyncRunId", "Step", "Action");
+
+                    b.ToTable("TravelAffiliateSyncRunItem", "Prologue");
                 });
 
             modelBuilder.Entity("hotelBooking.Domain.Entities.UserDetail", b =>

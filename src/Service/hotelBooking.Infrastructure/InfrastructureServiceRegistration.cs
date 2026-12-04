@@ -68,7 +68,7 @@ namespace hotelBooking.Infrastructure
                 .AddConfiguration(config)
                 .AddPersistence(config)
                 .AddServices()
-                .QuartzSetup();
+                .QuartzSetup(config);
         }
 
         public static async Task InitializeDatabasesAsync(this IServiceProvider services, CancellationToken cancellationToken = default)
@@ -101,6 +101,7 @@ namespace hotelBooking.Infrastructure
             services.AddScoped<IFrontDeskService, FrontDeskService>();
             services.AddScoped<IScheduledTaskService, ScheduledTaskService>();
             services.AddScoped<ITravelPrologueService, TravelPrologueService>();
+            services.AddScoped<ITravelAffiliateSyncService, TravelAffiliateSyncService>();
             services.AddScoped<IApplicationRefreshTokenRepository, ApplicationRefreshTokenRepository>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddTransient<IEmailTemplateService, EmailTemplateService>();
@@ -110,11 +111,12 @@ namespace hotelBooking.Infrastructure
             services.AddTransient<IClientGVCTokenAddressRepository, ClientGVCTokenAddressRepository>();
             services.AddTransient<ICregisCheckoutGateway, CregisCheckoutGateway>();
             services.AddTransient<ICregisPaymentLogRepository, CregisPaymentLogRepository>();
-            services.AddTransient<ITravelAffiliateHotelRepository, TravelAffiliateHotelRepository>();
+            services.AddScoped<ITravelAffiliateHotelRepository, TravelAffiliateHotelRepository>();
             services.AddScoped<IRequestCurrencyService, RequestCurrencyService>();
             services.AddScoped<IAppClientContext, AppClientContext>();
             services.AddScoped<ITenantRepository, TenantRepository>();
             services.AddScoped<ITravelAffiliateHotelDetailRepository, TravelAffiliateHotelDetailRepository>();
+            services.AddScoped<ITravelAffiliateSyncRunRepository, TravelAffiliateSyncRunRepository>();
 
             services.AddTransient<AppClientResolutionMiddleware>();
 

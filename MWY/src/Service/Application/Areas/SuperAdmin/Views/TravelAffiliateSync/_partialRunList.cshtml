@@ -1,0 +1,74 @@
+@using Application.Models.SuperAdmin.GlobalSetting.TravelAffiliateSync
+@model TravelAffiliateSyncPageModel<TravelAffiliateSyncRunModel>
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Queued (UTC)</th>
+                <th>Status</th>
+                <th>How</th>
+                <th>Scope / Steps</th>
+                <th>Where</th>
+                <th>Duration</th>
+                <th class="text-end">Hotels new / upd / off</th>
+                <th class="text-end">Content</th>
+                <th class="text-end">Priced / no rates</th>
+                <th class="text-end">Errors</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="11" class="text-center text-muted">No sync runs yet.</td></tr>
+            }
+            @foreach (var run in Model.Items)
+            {
+                <tr data-active-run="@(run.IsActive ? "true" : "false")">
+                    <td>@run.QueuedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>
+                        <span class="badge @run.StatusCss">@run.Status</span>
+                        @if (run.IsActive && !string.IsNullOrEmpty(run.ProgressMessage))
+                        {
+                            <div class="small text-muted">@run.ProgressMessage</div>
+                        }
+                    </td>
+                    <td>
+                        @run.TriggerSource
+                        <div class="small text-muted">@(run.TriggeredByName ?? run.JobName)</div>
+                    </td>
+                    <td>
+                        @run.Scope @(string.IsNullOrEmpty(run.CountryCodes) ? "" : $"({run.CountryCodes})")
+                        <div class="small text-muted">@run.Steps</div>
+                    </td>
+                    <td>@(run.MachineName ?? "-")</td>
+                    <td>@run.Duration</td>
+                    <td class="text-end">@run.HotelsInserted / @run.HotelsUpdated / @run.HotelsDeactivated</td>
+                    <td class="text-end">@run.ContentSaved@(run.ContentFailed > 0 ? $" ({run.ContentFailed} failed)" : "")</td>
+                    <td class="text-end">@run.HotelsPriced / @run.HotelsWithoutRates</td>
+                    <td class="text-end">@(run.ErrorCount > 0 ? run.ErrorCount.ToString() : "-")</td>
+                    <td><a class="btn btn-sm btn-outline-info" href="@Url.Action("Detail", "TravelAffiliateSync", new { area = "SuperAdmin", id = run.Id })">View</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination pagination-sm">
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                if (p == 1 || p == Model.TotalPages || Math.Abs(p - Model.PageNumber) <= 2)
+                {
+                    <li class="page-item @(p == Model.PageNumber ? "active" : "")"><a class="page-link run-page" href="#" data-page="@p">@p</a></li>
+                }
+                else if (Math.Abs(p - Model.PageNumber) == 3)
+                {
+                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                }
+            }
+        </ul>
+    </nav>
+}
+<div class="small text-muted">@Model.TotalCount runs</div>

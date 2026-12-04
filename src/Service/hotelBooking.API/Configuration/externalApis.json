@@ -1,4 +1,4 @@
-{
+﻿{
   "TravelPrologueSettings": {
     "BaseUrl": " https://apitps.tripaffiliates.com/api/",
     "Token": "AA5DT94IX074K2MW54FF",
@@ -16,6 +16,21 @@
       "Book": "MSFHotels/Book",
       "Cancel": "MSFHotels/Cancel",
       "GetBooking": "MSFHotels/GetBooking"
+    },
+    "Sync": {
+      "FullSyncCron": "0 0 1 * * ?",
+      "PriceSyncCron": "0 0 13 * * ?",
+      "PriceCheckInDaysAhead": 30,
+      "PriceNights": 1,
+      "PriceAdults": 2,
+      "PriceNationality": "SG",
+      "ContentBatchSize": 50,
+      "PriceBatchSize": 25,
+      "MaxParallelRequests": 4,
+      "MaxRetries": 2,
+      "RunItemRetentionDays": 365,
+      "ListHotelsWithoutPrice": false,
+      "MaxSearchDaysAhead": 365
     }
   }
 }

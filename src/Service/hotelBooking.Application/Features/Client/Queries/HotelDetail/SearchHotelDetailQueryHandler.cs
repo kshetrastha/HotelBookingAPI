@@ -4,7 +4,12 @@ using hotelBooking.Application.Contracts.Persistence.Forex;
 using hotelBooking.Application.Features.TravelPrologue.Queries.GetHotelDetailByHotelId;
 using hotelBooking.Domain.Entities.Client.DataTransferObjects;
 using hotelBooking.Shared.ResponseMessage;
+using hotelBooking.Application.Common.Helper;
+using hotelBooking.Application.Contracts.Persistence.TravelPrologues;
+using hotelBooking.Shared.ConfigurationModels;
+using hotelBooking.Shared.TravelPrologueModel;
 using MediatR;
+using Microsoft.Extensions.Options;
 
 namespace hotelBooking.Application.Features.Client.Queries.HotelDetail
 {
@@ -13,37 +18,111 @@ namespace hotelBooking.Application.Features.Client.Queries.HotelDetail
         private readonly IRepositoryManager _repository;
         private readonly IMediator _mediator;
         private readonly IRequestCurrencyService _currency;
+        private readonly ITravelAffiliateHotelDetailRepository _travelAffiliateHotels;
+        private readonly TravelAffiliateSyncSettings _syncSettings;
 
-        public SearchHotelDetailQueryHandler(IRepositoryManager repository, IMediator mediator, IRequestCurrencyService currency)
+        public SearchHotelDetailQueryHandler(IRepositoryManager repository, IMediator mediator, IRequestCurrencyService currency,
+            ITravelAffiliateHotelDetailRepository travelAffiliateHotels, IOptions<TravelPrologueSettings> travelPrologueSettings)
         {
             _repository = repository;
             _mediator = mediator;
             _currency = currency;
+            _travelAffiliateHotels = travelAffiliateHotels;
+            _syncSettings = travelPrologueSettings.Value.Sync ?? new TravelAffiliateSyncSettings();
+        }
+
+        private async Task<HotelDetailSearchDto?> BuildFromStoredContentAsync(string tpHotelId)
+        {
+            var hotel = await _travelAffiliateHotels.GetByTpHotelId(tpHotelId);
+            if (hotel == null)
+            {
+                return null;
+            }
+            var images = new List<TravelPrologueHotelImage>();
+            try
+            {
+                images = System.Text.Json.JsonSerializer.Deserialize<List<TravelPrologueHotelImage>>(hotel.ImagesJson ?? "[]") ?? new();
+            }
+            catch (System.Text.Json.JsonException)
+            {
+            }
+            double.TryParse(hotel.StarRating, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var star);
+            return new HotelDetailSearchDto
+            {
+                Id = Guid.Empty,
+                HotelName = hotel.HotelName,
+                Description = hotel.Description,
+                Star = (int)Math.Round(star),
+                PropertyType = "Hotel",
+                CountryName = hotel.CountryName,
+                CityName = hotel.CityName,
+                AddressLine1 = hotel.Address,
+                Zip = hotel.PostalCode ?? "",
+                StateName = "",
+                Alpha2Code = hotel.TPCountryCode ?? "",
+                FileURL = images.FirstOrDefault()?.URL ?? "",
+                TotalImage = images.Count.ToString(),
+                LstRooms = new List<TravelPrologueRoomGroup>(),
+                ImageList = images.Select(a => new ImageSearchDto { OriginalName = a.Title, FileURL = a.URL }).ToList(),
+                ExternalSurcharges = await _repository.externalHotelSurchaseRepository.GetAllActive(),
+                Currency = _currency.Current.Currency
+            };
         }
 
         public async Task<ResponseModel<HotelDetailSearchDto>> Handle(SearchHotelDetailQuery request, CancellationToken cancellationToken)
         {
             if (request.ThirdParty && !string.IsNullOrEmpty(request.TpHotelId))
             {
-                var resp = await _mediator.Send(new GetHotelDetailByHotelIdQuery()
+                var dateError = SearchDateRules.Validate(request.CheckInDate, request.CheckOutDate, _syncSettings.MaxSearchDaysAhead);
+                if (dateError != null)
                 {
-                    CheckInDate = request.CheckInDate,
-                    CheckOutDate = request.CheckOutDate,
-                    HotelId = request.TpHotelId,
-                    PAX = request.PAX.Select(a => new TravelPrologue.Queries.GetHotelList.SearchPAXModel
-                    {
-                        Adult = a.Adult,
-                        Child = a.Child,
-                        RoomNumber = a.RoomNumber
-                    }).ToList(),
-                    PassportIssuanceCountry = "",
-                });
-                if (!resp.Succeeded)
+                    return new ResponseModel<HotelDetailSearchDto> { Succeeded = false, Message = dateError };
+                }
+
+                // live availability (Check availability): rooms and rates for the searched dates and guests
+                ResponseModel<TravelPrologueHotelDetailData>? resp = null;
+                try
                 {
-                    return new ResponseModel<HotelDetailSearchDto>()
+                    resp = await _mediator.Send(new GetHotelDetailByHotelIdQuery()
                     {
-                        Succeeded = false,
-                        Message = MessageConstants.Error
+                        CheckInDate = request.CheckInDate,
+                        CheckOutDate = request.CheckOutDate,
+                        HotelId = request.TpHotelId,
+                        PAX = request.PAX.Select(a => new TravelPrologue.Queries.GetHotelList.SearchPAXModel
+                        {
+                            Adult = a.Adult,
+                            Child = a.Child,
+                            RoomNumber = a.RoomNumber,
+                            ChildAges = a.ChildAges ?? new()
+                        }).ToList(),
+                        PassportIssuanceCountry = "",
+                    }, cancellationToken);
+                }
+                catch (Exception)
+                {
+                    resp = null;
+                }
+
+                if (resp == null || !resp.Succeeded || resp.Data == null)
+                {
+                    // no rooms for these dates (or supplier unavailable): show the synced hotel content without rooms
+                    var stored = await BuildFromStoredContentAsync(request.TpHotelId);
+                    if (stored == null)
+                    {
+                        return new ResponseModel<HotelDetailSearchDto>()
+                        {
+                            Succeeded = false,
+                            Message = MessageConstants.Error
+                        };
+                    }
+                    stored.AvailabilityMessage = resp == null
+                        ? "We could not check availability right now. Please try again in a moment."
+                        : "No rooms are available for the selected dates and guests. Please try different dates.";
+                    return new ResponseModel<HotelDetailSearchDto>
+                    {
+                        Data = stored,
+                        Succeeded = true,
+                        Message = stored.AvailabilityMessage
                     };
                 }
                 int.TryParse(resp.Data.StarRating, out int star);

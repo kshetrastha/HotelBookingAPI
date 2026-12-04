@@ -1,0 +1,67 @@
+@using Application.Models.SuperAdmin.GlobalSetting.TravelAffiliateSync
+@model TravelAffiliateSyncItemsViewModel
+@{
+    var itemPage = Model.Page;
+}
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Time (UTC)</th>
+                <th>Step</th>
+                <th>Action</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>Hotel</th>
+                <th>Message</th>
+                <th class="text-end">HTTP</th>
+                <th class="text-end">ms</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (itemPage.Items.Count == 0)
+            {
+                <tr><td colspan="9" class="text-center text-muted">No records.</td></tr>
+            }
+            @foreach (var item in itemPage.Items)
+            {
+                <tr class="@(item.Action == "Failed" ? "table-danger" : item.Action == "NoRates" || item.Action == "Deactivated" ? "table-warning" : "")">
+                    <td class="text-nowrap">@item.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@item.Step</td>
+                    <td>@item.Action</td>
+                    <td>@item.CountryCode</td>
+                    <td>@item.CityName @(item.TPCityId.HasValue ? $"({item.TPCityId})" : "")</td>
+                    <td>
+                        @item.HotelName
+                        @if (!string.IsNullOrEmpty(item.TpHotelId))
+                        {
+                            <div class="small text-muted">@item.TpHotelId</div>
+                        }
+                    </td>
+                    <td class="small" style="max-width:420px;word-break:break-word">@item.Message</td>
+                    <td class="text-end">@item.HttpStatus</td>
+                    <td class="text-end">@item.DurationMs</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (itemPage.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination pagination-sm">
+            @for (var p = 1; p <= itemPage.TotalPages; p++)
+            {
+                if (p == 1 || p == itemPage.TotalPages || Math.Abs(p - itemPage.PageNumber) <= 2)
+                {
+                    <li class="page-item @(p == itemPage.PageNumber ? "active" : "")"><a class="page-link item-page" href="#" data-page="@p">@p</a></li>
+                }
+                else if (Math.Abs(p - itemPage.PageNumber) == 3)
+                {
+                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                }
+            }
+        </ul>
+    </nav>
+}
+<div class="small text-muted">@itemPage.TotalCount records</div>

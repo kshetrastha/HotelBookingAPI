@@ -1,4 +1,8 @@
-﻿using hotelBooking.Infrastructure.Scheduler.Jobs;
+﻿using hotelBooking.Application.Contracts.Infrastructure.TravelPrologue;
+using hotelBooking.Infrastructure.Scheduler.Jobs;
+using hotelBooking.Shared.ConfigurationModels;
+using hotelBooking.Shared.TravelPrologueModel;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Quartz;
 
@@ -6,7 +10,7 @@ namespace hotelBooking.Infrastructure.Scheduler
 {
     public static class Startup
     {
-        public static IServiceCollection QuartzSetup(this IServiceCollection services)
+        public static IServiceCollection QuartzSetup(this IServiceCollection services, IConfiguration config)
         {
 
             services.AddQuartz(q =>
@@ -27,27 +31,26 @@ namespace hotelBooking.Infrastructure.Scheduler
                     );
 
 
-                // for Sync city and hotel from travel affiliates
-                var hotelJobKey = new JobKey("TravelAffiliateHotelSearchJob");
-                q.AddJob<TravelAffiliateHotelSearchJob>(opts => opts.WithIdentity(hotelJobKey).StoreDurably())
-                ;
+                // Travel Affiliate (Travel Prologue) sync. Schedules come from TravelPrologueSettings:Sync.
+                // Full: cities + hotel list + content + prices. Price: prices only. Manual runs use the full job key.
+                var sync = config.GetSection(nameof(TravelPrologueSettings)).Get<TravelPrologueSettings>()?.Sync
+                           ?? new TravelAffiliateSyncSettings();
 
+                var fullSyncKey = new JobKey(TravelAffiliateSyncJobKeys.FullSync);
+                q.AddJob<TravelAffiliateSyncJob>(opts => opts.WithIdentity(fullSyncKey).StoreDurably()
+                    .UsingJobData(TravelAffiliateSyncJob.StepsKey, string.Join(",", TravelAffiliateSyncStep.All)));
                 q.AddTrigger(opts => opts
-                    .ForJob(hotelJobKey)
-                    .WithIdentity("TravelAffiliateHotelSearchJob-trigger")
-                    .WithCronSchedule(
-                        "0 0 0 * * ?",
-                          //"0 0/5 * * * ?",
-                        x => x.InTimeZone(TimeZoneInfo.Local)
-                    ));
+                    .ForJob(fullSyncKey)
+                    .WithIdentity($"{TravelAffiliateSyncJobKeys.FullSync}-trigger")
+                    .WithCronSchedule(sync.FullSyncCron, x => x.InTimeZone(TimeZoneInfo.Local)));
 
-                // for sync hotel details from travel affiliates (once a week)
-                var hotelDetailJobKey = new JobKey("TravelAffiliateHotelDetailJob");
-                q.AddJob<TravelAffiliateHotelDetailJob>(opts => opts.WithIdentity(hotelDetailJobKey));
-            q.AddTrigger(opts => opts
-                .ForJob(hotelDetailJobKey)
-                .WithIdentity("TravelAffiliateHotelDetailJob-trigger")
-               .WithCronSchedule("0 0 0 1/15 * ?", x => x.InTimeZone(TimeZoneInfo.Local)));
+                var priceSyncKey = new JobKey(TravelAffiliateSyncJobKeys.PriceSync);
+                q.AddJob<TravelAffiliateSyncJob>(opts => opts.WithIdentity(priceSyncKey).StoreDurably()
+                    .UsingJobData(TravelAffiliateSyncJob.StepsKey, string.Join(",", TravelAffiliateSyncStep.PriceOnly)));
+                q.AddTrigger(opts => opts
+                    .ForJob(priceSyncKey)
+                    .WithIdentity($"{TravelAffiliateSyncJobKeys.PriceSync}-trigger")
+                    .WithCronSchedule(sync.PriceSyncCron, x => x.InTimeZone(TimeZoneInfo.Local)));
             });
 
             services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);

@@ -1,4 +1,4 @@
-namespace hotelBooking.Shared.ConfigurationModels
+﻿namespace hotelBooking.Shared.ConfigurationModels
 {
     public sealed class TravelPrologueSettings
     {
@@ -7,6 +7,7 @@ namespace hotelBooking.Shared.ConfigurationModels
         public string? SubToken { get; set; }
         public int TimeoutSeconds { get; set; } = 60;
         public TravelPrologueEndpoints Endpoints { get; set; } = new();
+        public hotelBooking.Shared.TravelPrologueModel.TravelAffiliateSyncSettings Sync { get; set; } = new();
 
     }
     public sealed class TravelPrologueEndpoints

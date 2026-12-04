@@ -24,6 +24,13 @@ public class HotelService : IHotelService
     public async Task<HotelSearchModel> GetData(HotelSearchModel model)
     {
         var data = await _clientService.PostAsync<ResponseModel<HotelSearchModel>>($"HotelSearch/Search", model);
+        if (!data.Succeeded)
+        {
+            model.SearchMessage = data.Message;
+            model.DataList = data.Data?.DataList ?? new();
+            model.TravelPrologueExhausted = model.ChariotExhausted = model.ATCExhausted = true;
+            return model;
+        }
         model.TotalRow = data.Data.TotalRow;
         model.DataList = data.Data.DataList;
         model.Room = model.PAX.Count;

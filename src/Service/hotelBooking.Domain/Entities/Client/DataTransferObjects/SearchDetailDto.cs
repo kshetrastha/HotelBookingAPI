@@ -17,5 +17,9 @@
         public bool ThirdParty { get; set; } = false;
         public string Currency { get; set; }
         public bool IsChariot { get; set; }
+        // Travel Affiliate listing: Amount is the stored "starting from" price (synced daily), not a live rate.
+        // Live rooms and prices are fetched when the user checks availability on the detail page.
+        public bool IsIndicativePrice { get; set; }
+        public bool PriceAvailable { get; set; } = true;
     }
 }

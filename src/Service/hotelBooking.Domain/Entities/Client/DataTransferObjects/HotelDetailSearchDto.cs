@@ -31,6 +31,8 @@ namespace hotelBooking.Domain.Entities.Client.DataTransferObjects
         public List<FacilitiesSearchDto> Facilities { get; set; }
         public List<LandmarkSearchDto> PopularLandmarks { get; set; }
         public List<TravelPrologueRoomGroup> LstRooms { get; set; } = new();
+        // Travel Affiliate: set when the live availability call returned no rooms (hotel content then comes from the synced tables)
+        public string? AvailabilityMessage { get; set; }
         public List<ExternalHotelSurcharge> ExternalSurcharges { get; set; } = new();
     }
 }
